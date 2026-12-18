@@ -222,22 +222,30 @@
             /* 5. 生詞閃卡：手機單欄高度適中、按鈕好點 */
             #vocab-grid .vcard { height: 245px !important; }
 
-            /* 6. 手語辭彙解析彈窗：改為「底部抽屜 (Bottom Sheet)」模式，單手操作超順 */
+            /* 6. 手語辭彙解析：改為課文詞彙旁的定位浮窗 */
             #inspector-modal {
-                align-items: flex-end !important;
+                position: fixed !important;
+                inset: 0 !important;
+                display: block !important;
                 padding: 0 !important;
+                background: transparent !important;
+                backdrop-filter: none !important;
+                pointer-events: none !important;
             }
             #inspector-modal > div {
-                max-width: 100% !important;
-                width: 100% !important;
-                max-height: 82vh !important;
-                border-radius: 1.5rem 1.5rem 0 0 !important;
-                border-bottom: 0 !important;
-                animation: slideUpSheet 0.22s ease-out;
+                position: fixed !important;
+                width: min(340px, calc(100vw - 24px)) !important;
+                max-width: calc(100vw - 24px) !important;
+                max-height: min(70vh, 520px) !important;
+                border-radius: 18px !important;
+                border: 2px solid #6ee7b7 !important;
+                box-shadow: 0 12px 36px rgba(0,0,0,.24) !important;
+                pointer-events: auto !important;
+                animation: vocabPopIn .14s ease-out;
             }
-            @keyframes slideUpSheet {
-                from { transform: translateY(100%); }
-                to { transform: translateY(0); }
+            @keyframes vocabPopIn {
+                from { opacity: 0; transform: scale(.97); }
+                to { opacity: 1; transform: scale(1); }
             }
 
             /* 7. 手動配對工具：左右欄在手機上維持合理高度與滑動 */
@@ -1889,10 +1897,42 @@
             const t = e.target.closest('[data-k]');
             if (t) inspectToken(+t.dataset.u, +t.dataset.i, t.dataset.k);
         });
+        document.addEventListener('pointerdown', e => {
+            if (window.innerWidth >= 1024) return;
+            const modal = document.getElementById('inspector-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (e.target.closest('#inspector-modal') || e.target.closest('#reader-sentences-list [data-k]')) return;
+            toggleInspectorModal(false);
+        });
         function toggleInspectorModal(show) {
             const modal = document.getElementById('inspector-modal');
             if (!modal) return;
             modal.classList.toggle('hidden', !show);
+        }
+
+        // 手機版：讓解析浮窗靠近剛點選的課文詞彙，並自動避開螢幕邊界
+        function positionInspectorNearToken(tokenEl) {
+            const modal = document.getElementById('inspector-modal');
+            const card = modal?.firstElementChild;
+            if (!modal || !card || !tokenEl) return;
+            card.style.left = '12px';
+            card.style.top = '12px';
+            card.style.right = 'auto';
+            card.style.bottom = 'auto';
+            requestAnimationFrame(() => {
+                const anchor = tokenEl.getBoundingClientRect();
+                const box = card.getBoundingClientRect();
+                const gap = 8, edge = 12;
+                let left = anchor.left + anchor.width / 2 - box.width / 2;
+                left = Math.max(edge, Math.min(left, window.innerWidth - box.width - edge));
+                let top = anchor.bottom + gap;
+                if (top + box.height > window.innerHeight - edge) {
+                    top = anchor.top - box.height - gap;
+                }
+                if (top < edge) top = Math.max(edge, Math.min(anchor.bottom + gap, window.innerHeight - box.height - edge));
+                card.style.left = `${left}px`;
+                card.style.top = `${top}px`;
+            });
         }
 
         document.getElementById('reader-inspector-panel').addEventListener('click', e => {
@@ -1977,6 +2017,8 @@
             if (modalContent) modalContent.innerHTML = panel.innerHTML;
             if (window.innerWidth < 1024) {
                 toggleInspectorModal(true);
+                const tokenEl = document.querySelector(`#reader-sentences-list [data-u="${unitNum}"][data-i="${sentenceIdx}"][data-k="${CSS.escape(tokenKey)}"]`);
+                positionInspectorNearToken(tokenEl);
             }
         }
 
