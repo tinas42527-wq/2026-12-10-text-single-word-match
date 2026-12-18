@@ -2,7 +2,8 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F9F4">
     <title id="page-title">臺灣手語第10冊：一起去郊遊｜互動學習網</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
@@ -20,7 +21,22 @@
             background-color: #F4F9F4;
             color: #1F2937;
             overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
         }
+        /* 觸控優化：移除雙擊縮放延遲、避免長字串撐破版面 */
+        button, a, select, label, [onclick], .vcard { touch-action: manipulation; }
+        img, svg, video, canvas { max-width: 100%; }
+        main, header, section { min-width: 0; }
+        #reader-sentences-list, #vocab-grid, .pair-vocab-card, .pair-img-card { overflow-wrap: anywhere; }
+        pre, table { max-width: 100%; overflow-x: auto; }
+        /* 劉海屏／圓角螢幕安全邊距 */
+        header, main, footer {
+            padding-left: max(env(safe-area-inset-left, 0px), 0px);
+            padding-right: max(env(safe-area-inset-right, 0px), 0px);
+        }
+        footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
         /* 課文手語標楷體強調 */
         .tsl-gloss {
             font-family: "BiauKai", "DFKai-SB", "標楷體", "Noto Serif TC", serif;
@@ -304,6 +320,91 @@
             .lg\:col-span-4.mobile-hide-inspector {
                 display: none !important;
             }
+        }
+
+        /* ===== 自動適應手機／平板／橫放 的版面調整 ===== */
+        @media (max-width: 767px) {
+            /* 整體字級依螢幕寬度微調（360px 時維持 16px，大螢幕手機略放大） */
+            html { font-size: clamp(16px, 3.9vw, 18px); }
+            body { font-size: 0.9375rem; }
+            /* 標題列縮小，留給內容更多空間 */
+            header .flex.flex-col { gap: 0.5rem !important; padding-top: 0.5rem !important; padding-bottom: 0.4rem !important; }
+            header h1, #header-main-title { font-size: clamp(1rem, 5.2vw, 1.3rem) !important; }
+            header .w-12.h-12 { width: 2.5rem !important; height: 2.5rem !important; flex: 0 0 2.5rem; }
+            header .cursor-pointer.gap-3 { gap: 0.6rem !important; min-width: 0; flex: 1 1 auto; }
+            header .cursor-pointer.gap-3 > div:last-child { min-width: 0; }
+            header h1, #header-main-title { line-height: 1.25 !important; margin-top: 0.2rem; }
+            header button[onclick*="toggleSymbolModal"] {
+                flex: 0 0 auto; margin-left: 0.5rem; padding: 0.4rem 0.6rem !important;
+                font-size: 0.75rem !important; line-height: 1.2; flex-direction: column; gap: 0.1rem !important; text-align: center;
+            }
+            /* 單元頁籤、詞彙篩選：單行橫向滑動，不佔多行高度 */
+            #reader-unit-tabs, #vocab-filter-tabs {
+                flex-wrap: nowrap !important;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 0.25rem;
+                margin-left: -0.25rem; margin-right: -0.25rem; padding-left: 0.25rem; padding-right: 0.25rem;
+            }
+            #reader-unit-tabs::-webkit-scrollbar, #vocab-filter-tabs::-webkit-scrollbar { display: none; }
+            #reader-unit-tabs > *, #vocab-filter-tabs > *, #main-nav > * { flex-shrink: 0; white-space: nowrap; }
+            #reader-unit-tabs button, #vocab-filter-tabs button, #main-nav button { min-height: 2.5rem; }
+            /* 輸入框至少 16px，避免 iPhone 點擊時自動放大畫面 */
+            input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+            /* 生詞閃卡：高度隨螢幕寬度調整 */
+            #vocab-grid { gap: 0.875rem !important; }
+            #vocab-grid .vcard { height: clamp(16rem, 68vw, 19rem) !important; }
+            /* 課文標題區與按鈕列換行 */
+            #reader-unit-title { font-size: 1.2rem !important; }
+            #toggle-zh-btn { width: 100%; justify-content: center; }
+            /* 彈窗：改用動態視窗高度（不被手機網址列遮住），並保留底部安全區 */
+            #symbol-modal, #lesson-modal, #img-modal, #sentence-editor-modal {
+                padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.5rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+            }
+            #symbol-modal > div, #lesson-modal > div, #img-modal > div, #sentence-editor-modal > div {
+                max-height: 94vh !important;
+                max-height: calc(100dvh - 1rem) !important;
+                width: 100% !important;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
+            /* 配對工具高度隨螢幕調整 */
+            .pair-image-grid { max-height: min(300px, 42dvh) !important; }
+            .pair-vocab-list { max-height: min(360px, 46dvh) !important; }
+            .pair-img-card img { height: 72px; }
+            /* 句子卡片內的解析彈出區塊不超出螢幕 */
+            .inline-inspector { margin-left: 0 !important; margin-right: 0 !important; max-width: 100%; }
+        }
+        /* 小螢幕手機（≤380px）再縮一點 */
+        @media (max-width: 380px) {
+            main { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+            .tsl-gloss { font-size: 1.15rem !important; }
+            .pair-image-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .pair-vocab-list { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        /* 平板直放：內容不要撐太寬、卡片間距適中 */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            html { font-size: 16.5px; }
+            #vocab-grid { gap: 1rem !important; }
+        }
+        /* 手機橫放：標題列不固定，騰出垂直空間；彈窗吃滿高度 */
+        @media (orientation: landscape) and (max-height: 500px) {
+            header { position: static !important; }
+            #symbol-modal > div, #lesson-modal > div, #img-modal > div, #sentence-editor-modal > div {
+                max-height: 100vh !important;
+                max-height: calc(100dvh - 0.75rem) !important;
+            }
+            #vocab-grid .vcard { height: 15rem !important; }
+        }
+        /* 觸控裝置：取消滑鼠專用的懸停特效，減少卡頓 */
+        @media (hover: none) {
+            .cursor-pointer:hover .animate-gentle-bounce { animation: none; }
+        }
+        /* 使用者偏好減少動態時，關閉動畫 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
         @keyframes fadeSlideDown {
             from { opacity: 0; transform: translateY(-8px) scale(0.98); }
