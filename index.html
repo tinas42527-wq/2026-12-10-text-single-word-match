@@ -69,6 +69,100 @@
         .animate-shake {
             animation: shake 0.35s ease-in-out;
         }
+
+        /* 模組 3：手動一對多圖片配對工具樣式 */
+        .pair-container {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .pair-container { grid-template-columns: 1fr; }
+        }
+        .pair-image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+            gap: 10px;
+            max-height: 540px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .pair-img-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.15s;
+        }
+        .pair-img-card:hover {
+            border-color: #7dd3fc;
+            background: #f0f9ff;
+        }
+        .pair-img-card.active {
+            border-color: #0284c7;
+            background: #e0f2fe;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25);
+        }
+        .pair-img-card img {
+            width: 100%;
+            height: 86px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+        .pair-vocab-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+            gap: 10px;
+            max-height: 540px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .pair-vocab-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+        }
+        .pair-vocab-card:hover {
+            border-color: #7dd3fc;
+            background: #f0f9ff;
+        }
+        .pair-vocab-card.paired {
+            border-color: #6ee7b7;
+            background: #ecfdf5;
+        }
+        .pair-vocab-card.same-active {
+            border-color: #0284c7;
+            background: #e0f2fe;
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+        }
+        .pair-vocab-thumb {
+            width: 100%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .pair-vocab-thumb img {
+            max-width: 100%;
+            max-height: 66px;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-900">
@@ -121,6 +215,9 @@
                     </button>
                     <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm whitespace-nowrap flex items-center gap-1.5 transition-all bg-emerald-50 text-emerald-900 hover:bg-emerald-100">
                         <i class="fa-solid fa-layer-group"></i> 生詞閃卡
+                    </button>
+                    <button data-tab="pair" onclick="switchTab('pair')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm whitespace-nowrap flex items-center gap-1.5 transition-all bg-emerald-50 text-emerald-900 hover:bg-emerald-100" title="手動一對多配對圖片與課文詞彙">
+                        <i class="fa-solid fa-link"></i> 手動配對
                     </button>
                     <button onclick="toggleSymbolModal(true)" class="hidden md:flex ml-1 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm items-center gap-1.5 border border-amber-300 transition" title="查看手語標記符號說明">
                         <i class="fa-solid fa-circle-info text-amber-600"></i> 符號說明
@@ -275,6 +372,83 @@
             </div>
         </section>
 
+
+        <!-- ========================================== -->
+        <!-- 模組 3：手動配對工具（支援一張圖配對多個詞彙） -->
+        <!-- ========================================== -->
+        <section id="tab-pair" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border-2 border-sky-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-950 flex items-center gap-2">
+                        <i class="fa-solid fa-link text-sky-600"></i> 圖片與詞彙手動配對工具（支援一對多）
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                        操作步驟：① 在左側點選一張圖片（亮藍框） → ② 在右側連續點擊多個詞彙即可套用配對，結果會<strong>即時同步</strong>到課文讀本、生詞閃卡與雲端！
+                    </p>
+                </div>
+                <div id="pair-active-status" class="px-4 py-2 rounded-full bg-sky-100 text-sky-900 border border-sky-300 text-xs sm:text-sm font-black">
+                    目前未選取圖片
+                </div>
+            </div>
+
+            <div class="pair-container">
+                <!-- 左欄：圖片總庫 -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-sky-100 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-sky-50">
+                        <h3 class="text-base font-black text-gray-800">1. 圖片庫（點選設為目前配對圖片）</h3>
+                        <label class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> 上傳新圖片
+                            <input type="file" id="pair-img-upload" accept="image/*,.zip" multiple class="hidden" onchange="handleImgFiles(this.files); this.value=''">
+                        </label>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-1 min-w-[160px]">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input type="text" id="pair-img-search" oninput="renderPairTool()" placeholder="篩選圖片名稱..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-sky-200 focus:border-sky-500 focus:outline-none text-xs font-medium bg-sky-50/40">
+                        </div>
+                        <span id="pair-img-count-badge" class="text-xs font-bold text-sky-700 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200">共 0 張</span>
+                    </div>
+                    <div id="pair-image-grid" class="pair-image-grid"></div>
+                </div>
+
+                <!-- 右欄：本冊詞彙清單 -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-emerald-100 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-emerald-50">
+                        <h3 class="text-base font-black text-gray-800">2. 本冊詞彙（點擊以套用左側選中的圖片）</h3>
+                        <span id="pair-summary-badge" class="text-xs font-black text-emerald-700 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200">已配對 0 / 0 筆</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-1 min-w-[150px]">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input type="text" id="pair-vocab-search" oninput="renderPairTool()" placeholder="篩選詞彙或單元..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-emerald-200 focus:border-emerald-500 focus:outline-none text-xs font-medium bg-emerald-50/40">
+                        </div>
+                        <select id="pair-unit-filter" onchange="renderPairTool()" class="px-2.5 py-1.5 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900 bg-white focus:outline-none">
+                            <option value="all">全部單元</option>
+                        </select>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-700 cursor-pointer bg-gray-50 px-2.5 py-1.5 rounded-xl border border-gray-200">
+                            <input type="checkbox" id="pair-only-unpaired" onchange="renderPairTool()" class="accent-emerald-600">
+                            <span>只看未配對</span>
+                        </label>
+                    </div>
+                    <div id="pair-vocab-list" class="pair-vocab-list"></div>
+                </div>
+            </div>
+
+            <!-- 底部 JSON 匯出與批次操作 -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-gray-100 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-sm font-black text-gray-800">
+                        <i class="fa-solid fa-code text-emerald-600 mr-1"></i> 配對資料輸出（JSON 格式）
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportPairJSON()" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">顯示配對 JSON</button>
+                        <button onclick="downloadPairJSON()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">下載 JSON 檔</button>
+                        <button onclick="clearManualPairings()" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">清除本冊手動指定</button>
+                    </div>
+                </div>
+                <pre id="pair-json-output" class="hidden bg-gray-900 text-emerald-100 p-3 rounded-2xl max-h-56 overflow-auto text-xs font-mono"></pre>
+            </div>
+        </section>
     </main>
 
     <!-- ========================================== -->
@@ -1495,6 +1669,7 @@
                 }
             });
             if (tabId === 'vocab' && _gridDirty) renderVocabGrid();
+            if (tabId === 'pair') renderPairTool();
             window.scrollTo({ top: 0 });
         }
 
@@ -2909,6 +3084,7 @@
             selectReaderUnit(currentUnit);
             if (lastInspected) inspectToken(lastInspected.unitNum, lastInspected.sentenceIdx, lastInspected.tokenKey);
             renderImgModal();
+            if (typeof renderPairTool === 'function' && !document.getElementById('tab-pair')?.classList.contains('hidden')) renderPairTool();
         }
 
         // ---- 匯出單檔網頁（圖片去重、逐張轉 base64，安全保留完整 CSS 樣式）----
@@ -3079,6 +3255,377 @@
 
             await loadImages();
             refreshImageViews();
+        });
+    </script>
+
+    <!-- Firebase Realtime Database 直接雲端連線模組（免裝 SDK、免填金鑰） -->
+    <script>
+        const RTDB_URL = "https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+        // 顯示右上角雲端狀態標籤
+        function showCloudBadge(statusText, isOk = true) {
+            let badge = document.getElementById('cloud-status-badge');
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.id = 'cloud-status-badge';
+                const target = document.getElementById('header-progress-badge');
+                if (target && target.parentNode) target.parentNode.appendChild(badge);
+            }
+            badge.className = `text-xs font-bold px-2 py-0.5 rounded-full border ${
+                isOk ? 'bg-sky-100 text-sky-800 border-sky-300' : 'bg-rose-100 text-rose-700 border-rose-200'
+            }`;
+            badge.innerHTML = `<i class="fa-solid ${isOk ? 'fa-cloud' : 'fa-cloud-slash'} mr-1"></i>${statusText}`;
+        }
+
+        // 將圖片 Blob 轉成 base64 字串以存入 Realtime Database
+        function blobToDataUrlSimple(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // 1. 覆寫「書櫃課文」儲存 -> 同步到雲端
+        const _origSaveBook = saveCustomBookState;
+        saveCustomBookState = async function () {
+            await _origSaveBook();
+            try {
+                showCloudBadge('同步課文中...', true);
+                const res = await fetch(`${RTDB_URL}/bookshelf.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(BOOKSHELF_DATA)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                showCloudBadge('雲端已連線', true);
+            } catch (e) {
+                console.error('課文同步失敗：', e);
+                showCloudBadge('課文同步失敗', false);
+            }
+        };
+
+        // 2. 覆寫「詞彙圖片」儲存 -> 同步到雲端
+        const _origIdbImgPut = idbImgPut;
+        idbImgPut = async function (rec) {
+            await _origIdbImgPut(rec);
+            if (!rec.blob) return;
+            try {
+                showCloudBadge('上傳圖片中...', true);
+                const dataUrl = await blobToDataUrlSimple(rec.blob);
+                const res = await fetch(`${RTDB_URL}/images/${encodeURIComponent(rec.id)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: rec.id,
+                        names: rec.names || [],
+                        src: rec.src || '',
+                        data: dataUrl,
+                        legacy: !!rec.legacy
+                    })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                showCloudBadge('雲端已連線', true);
+            } catch (e) {
+                console.error('圖片上傳失敗：', e);
+                showCloudBadge('圖片同步失敗', false);
+            }
+        };
+
+        // 3. 覆寫「刪除單張圖片」
+        const _origIdbImgDel = idbImgDel;
+        idbImgDel = async function (id) {
+            await _origIdbImgDel(id);
+            try {
+                await fetch(`${RTDB_URL}/images/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
+            } catch (e) {
+                console.warn('刪除雲端圖片警告：', e);
+            }
+        };
+
+        // 4. 覆寫「清除全部圖片」
+        const _origIdbImgClear = idbImgClear;
+        idbImgClear = async function () {
+            await _origIdbImgClear();
+            try {
+                await fetch(`${RTDB_URL}/images.json`, { method: 'DELETE' });
+            } catch (e) {
+                console.error('清除雲端圖片失敗：', e);
+            }
+        };
+
+        // 5. 覆寫「手動指定圖片對應」
+        const _origSaveAssign = saveAssign;
+        saveAssign = function () {
+            _origSaveAssign();
+            fetch(`${RTDB_URL}/imgAssign.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(IMG_ASSIGN))
+            }).catch(e => console.error('手動指定同步失敗：', e));
+        };
+
+        // 6. 網頁開啟時自動從雲端讀取最新課文與圖片
+        async function syncFromRtdbOnStart() {
+            try {
+                showCloudBadge('讀取雲端中...', true);
+
+                // 讀取書櫃
+                const bookRes = await fetch(`${RTDB_URL}/bookshelf.json`);
+                if (bookRes.ok) {
+                    const cloudShelf = await bookRes.json();
+                    if (cloudShelf && Array.isArray(cloudShelf.books) && cloudShelf.books.length) {
+                        BOOKSHELF_DATA = cloudShelf;
+                        syncActiveBookPointers();
+                        rebuildVocabularyFromLessons();
+                        await loadMasteredState();
+                    }
+                }
+
+                // 讀取圖片庫
+                const imgRes = await fetch(`${RTDB_URL}/images.json`);
+                if (imgRes.ok) {
+                    const cloudImgs = await imgRes.json();
+                    if (cloudImgs && typeof cloudImgs === 'object') {
+                        Object.values(cloudImgs).forEach(it => {
+                            if (!it || !it.data || IMG_TOMB.has(it.id)) return;
+                            const rec = {
+                                id: it.id,
+                                names: (it.names || []).filter(Boolean),
+                                src: it.src || '',
+                                url: it.data,
+                                embedded: true,
+                                legacy: !!it.legacy
+                            };
+                            IMG_BANK.set(rec.id, rec);
+                            indexRecord(rec);
+                        });
+                    }
+                }
+
+                // 讀取手動指定對應
+                const assignRes = await fetch(`${RTDB_URL}/imgAssign.json`);
+                if (assignRes.ok) {
+                    const cloudAssign = await assignRes.json();
+                    if (cloudAssign && typeof cloudAssign === 'object') {
+                        Object.entries(cloudAssign).forEach(([vid, iid]) => {
+                            if (IMG_BANK.has(iid)) IMG_ASSIGN.set(vid, iid);
+                        });
+                    }
+                }
+
+                bumpImgVersion();
+                refreshImageViews();
+                renderBookshelfUI();
+                renderReaderUnitTabs();
+                selectReaderUnit(LESSONS_DATA[0]?.unit || 1);
+                updateMasteredBadge();
+                showCloudBadge('雲端已連線', true);
+            } catch (e) {
+                console.error('從雲端讀取失敗：', e);
+                showCloudBadge('雲端讀取失敗', false);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(syncFromRtdbOnStart, 500);
+        });
+    </script>
+
+
+    <!-- 模組 3：手動一對多圖片配對工具邏輯（直接連動 IMG_BANK / IMG_ASSIGN / 雲端同步） -->
+    <script>
+        let pairSelectedImgId = null;
+
+        function selectPairImage(imgId) {
+            pairSelectedImgId = (pairSelectedImgId === imgId) ? null : imgId;
+            renderPairTool();
+        }
+
+        function assignPairToVocab(vocabId) {
+            if (!pairSelectedImgId) {
+                alert('請先在左側點選一張圖片，再點擊右側要配對的詞彙！');
+                return;
+            }
+            if (!IMG_BANK.has(pairSelectedImgId)) {
+                pairSelectedImgId = null;
+                renderPairTool();
+                return;
+            }
+            IMG_ASSIGN.set(vocabId, pairSelectedImgId);
+            saveAssign();
+            bumpImgVersion();
+            refreshImageViews();
+            renderPairTool();
+        }
+
+        function removePairFromVocab(event, vocabId) {
+            event.stopPropagation();
+            removeMatchedImg(vocabId);
+            renderPairTool();
+        }
+
+        function clearManualPairings() {
+            const curIds = VOCAB_DATA.map(v => v.id).filter(id => IMG_ASSIGN.has(id));
+            if (!curIds.length) {
+                alert('本冊目前沒有手動指定的配對。');
+                return;
+            }
+            if (!confirm(`確定要清除本冊 ${curIds.length} 筆手動指定的配對嗎？（圖片本身仍會保留在總庫中，檔名完全相同的自動配對不受影響）`)) return;
+            curIds.forEach(id => IMG_ASSIGN.delete(id));
+            saveAssign();
+            bumpImgVersion();
+            refreshImageViews();
+            renderPairTool();
+        }
+
+        function getPairExportData() {
+            const byVocab = {};
+            const byImage = {};
+            VOCAB_DATA.forEach(v => {
+                const m = imgMatchFor(v);
+                if (!m) return;
+                const imgLabel = m.rec.names[0] || m.rec.src || m.rec.id;
+                byVocab[v.id] = { image: imgLabel, mode: m.how };
+                if (!byImage[imgLabel]) byImage[imgLabel] = [];
+                byImage[imgLabel].push(v.id);
+            });
+            return {
+                book: `${BOOK_META.badge}：${BOOK_META.title}`,
+                vocab_to_image: byVocab,
+                image_to_vocabs: byImage,
+                raw_assign: Object.fromEntries(IMG_ASSIGN)
+            };
+        }
+
+        function exportPairJSON() {
+            const pre = document.getElementById('pair-json-output');
+            if (!pre) return;
+            pre.classList.remove('hidden');
+            pre.textContent = JSON.stringify(getPairExportData(), null, 2);
+        }
+
+        function downloadPairJSON() {
+            const blob = new Blob([JSON.stringify(getPairExportData(), null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `tsl_pairings_${(BOOK_META.title || 'book').replace(/[\\/:*?"<>|]/g, '_')}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+
+        function renderPairTool() {
+            const panel = document.getElementById('tab-pair');
+            if (!panel || panel.classList.contains('hidden')) return;
+
+            // 更新單元篩選下拉
+            const unitSel = document.getElementById('pair-unit-filter');
+            if (unitSel) {
+                const prevVal = unitSel.value || 'all';
+                unitSel.innerHTML = '<option value="all">全部單元</option>' +
+                    LESSONS_DATA.map(l => `<option value="${l.unit}">${esc(toChineseUnitLabel(l.unit))}</option>`).join('');
+                unitSel.value = [...unitSel.options].some(o => o.value === prevVal) ? prevVal : 'all';
+            }
+
+            // 狀態列
+            const selRec = pairSelectedImgId && IMG_BANK.get(pairSelectedImgId);
+            if (pairSelectedImgId && !selRec) pairSelectedImgId = null;
+            const statusEl = document.getElementById('pair-active-status');
+            if (statusEl) {
+                statusEl.textContent = selRec
+                    ? `目前選取圖片：${selRec.names[0] || selRec.src || '未命名圖片'}（可連點右側多個詞彙配對）`
+                    : '目前未選取圖片';
+            }
+
+            // 統計每張圖片目前配對到幾個本冊詞彙
+            const countMap = {};
+            let totalPaired = 0;
+            VOCAB_DATA.forEach(v => {
+                const m = imgMatchFor(v);
+                if (m) {
+                    totalPaired++;
+                    countMap[m.rec.id] = (countMap[m.rec.id] || 0) + 1;
+                }
+            });
+
+            // 渲染左側圖片庫
+            const imgQuery = (document.getElementById('pair-img-search')?.value || '').trim().toLowerCase();
+            const allImgs = [...IMG_BANK.values()];
+            const filteredImgs = allImgs.filter(r => {
+                if (!imgQuery) return true;
+                const label = (r.names[0] || r.src || '').toLowerCase();
+                return label.includes(imgQuery) || (r.src || '').toLowerCase().includes(imgQuery) || r.names.some(n => n.toLowerCase().includes(imgQuery));
+            });
+            const imgCountBadge = document.getElementById('pair-img-count-badge');
+            if (imgCountBadge) imgCountBadge.textContent = `共 ${allImgs.length} 張`;
+
+            const imgGrid = document.getElementById('pair-image-grid');
+            if (imgGrid) {
+                imgGrid.innerHTML = filteredImgs.map(r => {
+                    const cnt = countMap[r.id] || 0;
+                    const label = r.names[0] || r.src || '（無名稱）';
+                    const isActive = r.id === pairSelectedImgId;
+                    return `
+                        <div class="pair-img-card ${isActive ? 'active' : ''}" onclick="selectPairImage('${esc(r.id)}')">
+                            <img src="${r.url}" alt="${esc(label)}" loading="lazy" decoding="async">
+                            <div class="text-xs font-bold text-gray-800 truncate" title="${esc(r.src || label)}">${esc(label)}</div>
+                            <div class="text-[11px] mt-0.5 ${cnt > 0 ? 'text-sky-700 font-black' : 'text-gray-400'}">已配對 ${cnt} 筆</div>
+                        </div>`;
+                }).join('') || `<div class="col-span-full text-center py-8 text-xs font-bold text-gray-400">${allImgs.length === 0 ? '目前圖片庫是空的，請點右上角「上傳新圖片」' : '找不到符合的圖片'}</div>`;
+            }
+
+            // 渲染右側本冊詞彙
+            const summaryBadge = document.getElementById('pair-summary-badge');
+            if (summaryBadge) summaryBadge.textContent = `已配對 ${totalPaired} / ${VOCAB_DATA.length} 筆`;
+
+            const vocabQuery = (document.getElementById('pair-vocab-search')?.value || '').trim().toLowerCase();
+            const unitVal = document.getElementById('pair-unit-filter')?.value || 'all';
+            const onlyUnpaired = !!document.getElementById('pair-only-unpaired')?.checked;
+
+            const filteredVocab = VOCAB_DATA.filter(v => {
+                if (unitVal !== 'all' && String(v.unit) !== String(unitVal)) return false;
+                if (onlyUnpaired && imgMatchFor(v)) return false;
+                if (vocabQuery && !v.id.toLowerCase().includes(vocabQuery) && !v.word.toLowerCase().includes(vocabQuery)) return false;
+                return true;
+            });
+
+            const vocabList = document.getElementById('pair-vocab-list');
+            if (vocabList) {
+                vocabList.innerHTML = filteredVocab.map(v => {
+                    const m = imgMatchFor(v);
+                    const isSame = m && pairSelectedImgId && m.rec.id === pairSelectedImgId;
+                    const cls = isSame ? 'same-active' : (m ? 'paired' : '');
+                    const imgLabel = m ? (m.rec.names[0] || m.rec.src || '已配對') : '';
+                    return `
+                        <div class="pair-vocab-card ${cls}" data-pvid="${esc(v.id)}">
+                            <div class="w-full flex items-center justify-between text-[10px] font-bold">
+                                <span class="text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">第${esc(v.unit)}單元</span>
+                                ${m ? `<span class="px-1.5 py-0.5 rounded ${m.how === 'assign' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${m.how === 'assign' ? '手動' : '檔名相同'}</span>` : ''}
+                            </div>
+                            <div class="pair-vocab-thumb">
+                                ${m ? `<img src="${m.rec.url}" alt="${esc(v.id)}" loading="lazy" decoding="async">` : '尚未配對'}
+                            </div>
+                            <div class="text-sm font-black tsl-gloss text-emerald-950 break-words">${esc(v.id)}</div>
+                            <div class="w-full flex justify-center">
+                                ${m
+                                    ? `<button data-pact="unlink" data-pvid="${esc(v.id)}" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold truncate max-w-full" title="取消配對">取消 (${esc(imgLabel)})</button>`
+                                    : `<span class="text-[11px] font-bold text-sky-600">點擊套用圖片</span>`}
+                            </div>
+                        </div>`;
+                }).join('') || '<div class="col-span-full text-center py-8 text-xs font-bold text-gray-400">沒有符合條件的詞彙</div>';
+            }
+        }
+
+        // 使用事件委派綁定右側詞彙卡片點擊
+        document.getElementById('pair-vocab-list').addEventListener('click', e => {
+            const unlinkBtn = e.target.closest('[data-pact="unlink"]');
+            if (unlinkBtn) {
+                removePairFromVocab(e, unlinkBtn.dataset.pvid);
+                return;
+            }
+            const card = e.target.closest('.pair-vocab-card');
+            if (card) assignPairToVocab(card.dataset.pvid);
         });
     </script>
 </body>
