@@ -223,7 +223,7 @@
             #vocab-grid .vcard { height: 245px !important; }
 
             /* 6. 手語辭彙解析：改為課文詞彙旁的定位浮窗 */
-            #inspector-modal {
+            #inspector-modal:not(.hidden) {
                 position: fixed !important;
                 inset: 0 !important;
                 display: block !important;
@@ -1473,6 +1473,8 @@
             if (!activeBook) return;
             BOOK_META = activeBook.meta;
             LESSONS_DATA = activeBook.lessons;
+            // 切換教材或雲端同步後更新索引，避免浮窗查到舊單元資料。
+            if (typeof rebuildLessonIndex === 'function') rebuildLessonIndex();
         }
 
         function renderBookshelfUI() {
@@ -1780,6 +1782,11 @@
         let vocabFilterUnit = 'all';
         let masteredVocab = new Set();
         let lastInspected = null;
+        let lessonByUnit = new Map();
+        function rebuildLessonIndex() {
+            lessonByUnit = new Map(LESSONS_DATA.map(lesson => [Number(lesson.unit), lesson]));
+        }
+        rebuildLessonIndex();
 
         // ---------------------------------------------------------
         // 主分頁切換邏輯
@@ -1834,7 +1841,8 @@
         }
 
         function selectReaderUnit(unitNum) {
-            const lesson = LESSONS_DATA.find(l => l.unit === unitNum) || LESSONS_DATA[0];
+            if (lessonByUnit.size !== LESSONS_DATA.length) rebuildLessonIndex();
+            const lesson = lessonByUnit.get(Number(unitNum)) || LESSONS_DATA[0];
             if (!lesson) return;
             currentUnit = lesson.unit;
             renderReaderUnitTabs();
@@ -1895,7 +1903,7 @@
 
         document.getElementById('reader-sentences-list').addEventListener('click', e => {
             const t = e.target.closest('[data-k]');
-            if (t) inspectToken(+t.dataset.u, +t.dataset.i, t.dataset.k);
+            if (t) inspectToken(+t.dataset.u, +t.dataset.i, t.dataset.k, t);
         });
         document.addEventListener('pointerdown', e => {
             if (window.innerWidth >= 1024) return;
@@ -1953,19 +1961,26 @@
             document.getElementById('toggle-zh-text').textContent = showZh ? '隱藏中文翻譯' : '顯示中文翻譯';
         }
 
-        function inspectToken(unitNum, sentenceIdx, tokenKey) {
+        function inspectToken(unitNum, sentenceIdx, tokenKey, tokenEl = null) {
             lastInspected = { unitNum, sentenceIdx, tokenKey };
-            const lesson = LESSONS_DATA.find(l => l.unit === unitNum);
-            if (!lesson || !lesson.sentences[sentenceIdx]) return;
-            const sentence = lesson.sentences[sentenceIdx];
-            const info = sentence.highlights[tokenKey];
-            if (!info) return;
-            const panel = document.getElementById('reader-inspector-panel');
 
+            const lesson = lessonByUnit.get(Number(unitNum)) ||
+                LESSONS_DATA.find(l => Number(l.unit) === Number(unitNum));
+            if (!lesson || !lesson.sentences[sentenceIdx]) return;
+
+            const sentence = lesson.sentences[sentenceIdx];
+            const info = sentence.highlights?.[tokenKey];
+            if (!info) return;
+
+            const isMobile = window.innerWidth < 1024;
+            const panel = document.getElementById('reader-inspector-panel');
+            const modal = document.getElementById('inspector-modal');
+            const modalContent = document.getElementById('inspector-modal-content');
             const linkedVocab = findVocabByRef(info.ref || tokenKey);
+            let html = '';
 
             if (info.type === 'grammar') {
-                panel.innerHTML = `
+                html = `
                     <div class="space-y-4">
                         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">
                             <i class="fa-solid fa-spell-check"></i> 手語語法與標記解析
@@ -1980,17 +1995,15 @@
                             <div class="tsl-gloss text-lg font-bold text-emerald-900">${esc(sentence.tsl)}</div>
                             <div class="text-xs text-gray-600 mt-1">${esc(sentence.zh || '')}</div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             } else {
                 const vocab = linkedVocab;
                 if (!vocab) return;
-                const arrowBadge = getArrowBadge(vocab.arrow);
-                panel.innerHTML = `
+                html = `
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
                             <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">第 ${esc(vocab.unit)} 單元詞彙・P.${esc(vocab.page)}</span>
-                            ${arrowBadge}
+                            ${getArrowBadge(vocab.arrow)}
                         </div>
                         <div>
                             <h4 class="text-2xl font-black text-emerald-950 tsl-gloss">${esc(vocab.word)}</h4>
@@ -2009,20 +2022,20 @@
                                 <strong>💡 詞彙解釋與提醒：</strong>${esc(vocab.tip)}
                             </div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }
 
-            const modalContent = document.getElementById('inspector-modal-content');
-            if (modalContent) modalContent.innerHTML = panel.innerHTML;
-            if (window.innerWidth < 1024) {
+            // 只更新目前實際顯示的容器，避免重複解析同一份 HTML。
+            if (isMobile) {
+                if (!modal || !modalContent) return;
+                modalContent.innerHTML = html;
                 toggleInspectorModal(true);
-                const tokenEl = document.querySelector(`#reader-sentences-list [data-u="${unitNum}"][data-i="${sentenceIdx}"][data-k="${CSS.escape(tokenKey)}"]`);
                 positionInspectorNearToken(tokenEl);
+            } else if (panel) {
+                panel.innerHTML = html;
             }
         }
 
-        // ---------------------------------------------------------
         // 模組 2：生詞閃卡邏輯
         // ---------------------------------------------------------
         function getArrowBadge(arrowType) {
@@ -2198,7 +2211,7 @@
             }
             // 只更新這一張卡，不重畫整個網格
             const grid = document.getElementById('vocab-grid');
-            const el = [...grid.querySelectorAll('.vcard')].find(c => c.dataset.vid === vocabId);
+            const el = Array.from(grid.children).find(c => c.classList?.contains('vcard') && c.dataset.vid === vocabId);
             const v = _gridList.find(x => x.id === vocabId);
             if (el && v) {
                 const flipped = el.querySelector('.card-inner').classList.contains('rotate-y-180');
