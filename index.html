@@ -2752,9 +2752,9 @@
         const idbSet = (k, v) => idbRun('kv', 'readwrite', s => s.put(v, k));
         const idbDel = k => idbRun('kv', 'readwrite', s => s.delete(k));
         const idbImgAll = () => idbRun('img', 'readonly', s => s.getAll());
-        const idbImgPut = rec => idbRun('img', 'readwrite', s => s.put({ id: rec.id, names: rec.names, src: rec.src, blob: rec.blob, legacy: !!rec.legacy }));
-        const idbImgDel = id => idbRun('img', 'readwrite', s => s.delete(id));
-        const idbImgClear = () => idbRun('img', 'readwrite', s => s.clear());
+        let idbImgPut = rec => idbRun('img', 'readwrite', s => s.put({ id: rec.id, names: rec.names, src: rec.src, blob: rec.blob, legacy: !!rec.legacy }));
+        let idbImgDel = id => idbRun('img', 'readwrite', s => s.delete(id));
+        let idbImgClear = () => idbRun('img', 'readwrite', s => s.clear());
 
         let _saveAssignT = null;
         function saveAssign() {
