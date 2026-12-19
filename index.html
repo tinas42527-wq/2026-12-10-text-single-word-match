@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#F4F9F4">
-    <title id="page-title">臺灣手語第10冊：一起去郊遊｜互動學習網</title>
+    <title id="page-title">臺灣手語互動學習網</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,10 +334,8 @@
             header .cursor-pointer.gap-3 { gap: 0.6rem !important; min-width: 0; flex: 1 1 auto; }
             header .cursor-pointer.gap-3 > div:last-child { min-width: 0; }
             header h1, #header-main-title { line-height: 1.25 !important; margin-top: 0.2rem; }
-            header button[onclick*="toggleSymbolModal"] {
-                flex: 0 0 auto; margin-left: 0.5rem; padding: 0.4rem 0.6rem !important;
-                font-size: 0.75rem !important; line-height: 1.2; flex-direction: column; gap: 0.1rem !important; text-align: center;
-            }
+            header button[onclick*="openNewBookModal"] { white-space: nowrap; flex-shrink: 0; }
+            #bookshelf-switcher { min-width: 0; }
             /* 單元頁籤、詞彙篩選：單行橫向滑動，不佔多行高度 */
             #reader-unit-tabs, #vocab-filter-tabs {
                 flex-wrap: nowrap !important;
@@ -418,7 +416,7 @@
     <header class="bg-white/95 border-b-2 border-emerald-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-                <!-- 品牌標題與郊遊自然 SVG 圖示 -->
+                <!-- 品牌標題與自然 SVG 圖示 -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('reader')">
                         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md border-2 border-white animate-gentle-bounce">
@@ -435,24 +433,20 @@
                                 <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-300 rounded-full pl-2.5 pr-1.5 py-0.5 shadow-xs" onclick="event.stopPropagation()">
                                     <i class="fa-solid fa-book-bookmark text-emerald-700 text-xs"></i>
                                     <select id="bookshelf-switcher" onchange="switchBook(this.value)" title="切換教材冊別（各冊獨立保存、互不覆蓋）" class="bg-transparent text-xs font-black text-emerald-900 focus:outline-none cursor-pointer pr-1 max-w-[220px] sm:max-w-[280px] truncate">
-                                        <option value="default_book_10">教育部部編版教材 第10冊：一起去郊遊</option>
+                                        <option value="book_blank">尚未匯入教材：請先上傳課文（0單元）</option>
                                     </select>
                                     <button onclick="openNewBookModal()" title="新增新冊別（不覆蓋現有冊別）" class="px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black transition flex items-center gap-0.5">
                                         <i class="fa-solid fa-plus"></i> 新冊
                                     </button>
                                 </div>
-                                <span id="header-book-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">教育部部編版教材 第10冊</span>
+                                <span id="header-book-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">尚未匯入教材</span>
                                 <span id="header-progress-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">熟練詞彙: 0/0</span>
                             </div>
-                            <h1 id="header-main-title" class="text-xl sm:text-2xl font-black text-emerald-950 tracking-tight">一起去郊遊｜臺灣手語互動網</h1>
+                            <h1 id="header-main-title" class="text-xl sm:text-2xl font-black text-emerald-950 tracking-tight">臺灣手語互動網</h1>
                         </div>
                     </div>
 
-                    <!-- 手語符號小幫手快捷按鈕 -->
-                    <button onclick="toggleSymbolModal(true)" class="md:hidden px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm flex items-center gap-1.5 border border-amber-300 transition">
-                        <i class="fa-solid fa-hands-asl-interpreting text-amber-600"></i>
-                        <span>標記符號</span>
-                    </button>
+                    
                 </div>
 
                 <!-- 主功能分頁切換 -->
@@ -466,8 +460,8 @@
                     <button data-tab="pair" onclick="switchTab('pair')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm whitespace-nowrap flex items-center gap-1.5 transition-all bg-emerald-50 text-emerald-900 hover:bg-emerald-100" title="手動一對多配對圖片與課文詞彙">
                         <i class="fa-solid fa-link"></i> 手動配對
                     </button>
-                    <button onclick="toggleSymbolModal(true)" class="hidden md:flex ml-1 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm items-center gap-1.5 border border-amber-300 transition" title="查看手語標記符號說明">
-                        <i class="fa-solid fa-circle-info text-amber-600"></i> 符號說明
+                    <button onclick="toggleSymbolModal(true)" class="flex whitespace-nowrap ml-1 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm items-center gap-1.5 border border-amber-300 transition" title="查看手語標記符號說明">
+                        <i class="fa-solid fa-circle-info text-amber-600"></i> 標記符號
                     </button>
                     <button onclick="toggleLessonModal(true)" class="ml-1 px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-sm whitespace-nowrap flex items-center gap-1.5 border border-purple-300 transition" title="上傳或貼上其他冊別課文">
                         <i class="fa-solid fa-file-import text-purple-600"></i> 上傳課文
@@ -515,7 +509,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-dashed border-emerald-200">
                         <div class="flex items-center gap-3">
                             <span id="reader-unit-badge" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-sm shadow-sm">第 1 單元</span>
-                            <h3 id="reader-unit-title" class="text-xl sm:text-2xl font-black text-emerald-950">週末去郊遊</h3>
+                            <h3 id="reader-unit-title" class="text-xl sm:text-2xl font-black text-emerald-950"></h3>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <button onclick="openSentenceEditor(-1)" class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-xs flex items-center gap-1 transition" title="在此單元新增一筆手語課文句子">
@@ -768,7 +762,7 @@
                                 <td class="p-3 text-center font-bold text-rose-600 text-lg">⇉</td>
                                 <td class="p-3 font-bold">平行箭頭</td>
                                 <td class="p-3 text-gray-600">用在手語圖片中，表示手勢同方向的重複移動。</td>
-                                <td class="p-3 text-gray-600">如「郊遊」、「水果」的重複輕點。</td>
+                                <td class="p-3 text-gray-600">如「水果」的重複輕點。</td>
                             </tr>
                             <tr>
                                 <td class="p-3 text-center font-bold text-rose-600 text-lg">⇄</td>
@@ -801,11 +795,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-purple-50/70 p-4 rounded-2xl border border-purple-200">
                     <div>
                         <label class="block text-xs font-black text-purple-900 mb-1">教材冊別標籤</label>
-                        <input type="text" id="import-book-badge" value="教育部部編版教材 第10冊" placeholder="例如：教育部部編版教材 第5冊" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm font-bold bg-white focus:outline-none focus:border-purple-500">
+                        <input type="text" id="import-book-badge" value="" placeholder="例如：教育部部編版教材 第5冊" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm font-bold bg-white focus:outline-none focus:border-purple-500">
                     </div>
                     <div>
                         <label class="block text-xs font-black text-purple-900 mb-1">教材主標題</label>
-                        <input type="text" id="import-book-title" value="一起去郊遊" placeholder="例如：快樂上學去" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm font-bold bg-white focus:outline-none focus:border-purple-500">
+                        <input type="text" id="import-book-title" value="" placeholder="例如：快樂上學去" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm font-bold bg-white focus:outline-none focus:border-purple-500">
                     </div>
                     <div class="sm:col-span-2 flex flex-wrap items-center gap-4 pt-1">
                         <span class="text-xs font-black text-purple-900">儲存位置（不覆蓋原資料）：</span>
@@ -881,10 +875,8 @@
                 <div id="lesson-import-report" class="hidden text-sm font-bold px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950"></div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t-2 border-purple-100 bg-gray-50">
-                <button onclick="resetToDefaultBook10()" class="px-3.5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs sm:text-sm font-bold transition">
-                    <i class="fa-solid fa-rotate-left mr-1"></i>還原/重置預設第10冊
-                </button>
+            <div class="flex flex-wrap items-center justify-end gap-2 px-5 py-3.5 border-t-2 border-purple-100 bg-gray-50">
+                
                 <div class="flex gap-2">
                     <button onclick="toggleLessonModal(false)" class="px-4 py-2 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 text-sm font-bold">關閉</button>
                     <button onclick="applyPastedLessons()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-black shadow-sm transition">
@@ -940,7 +932,7 @@
     <!-- 頁尾 -->
     <footer class="bg-white border-t border-emerald-200 py-5 mt-12 text-center text-xs text-gray-500">
         <div class="max-w-7xl mx-auto px-4">
-            <p id="footer-book-info" class="font-bold text-gray-700">內容依據：教育部《臺灣手語部編版教材 第十冊：一起去郊遊（學習階段 IV）》</p>
+            <p id="footer-book-info" class="font-bold text-gray-700">尚未匯入教材，請按「上傳課文」開始</p>
             <p class="mt-1">專為臺灣手語教學、課堂互動與自主學習設計｜看見差異・孕育同理・共好社會</p>
         </div>
     </footer>
@@ -956,7 +948,7 @@
                 <div id="img-dropzone" class="rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/60 p-6 text-center cursor-pointer hover:bg-sky-50 transition" onclick="document.getElementById('img-file-input').click()">
                     <i class="fa-solid fa-cloud-arrow-up text-3xl text-sky-500 mb-2"></i>
                     <div class="font-black text-sky-900">把多張圖片或 ZIP 拖進來，或點這裡選檔</div>
-                    <div class="text-xs text-gray-600 mt-1 leading-relaxed"><strong>只比對檔名中的「中文字」</strong>，須與課文詞彙的中文完全相同才會自動配對（忽略副檔名、注音、英文、數字與符號），例如「012_郊遊.png」對「郊遊」；「不可(搖頭的表情)」與「不可」不同。對不到的圖片不會亂配，會列在下方供手動指定。</div>
+                    <div class="text-xs text-gray-600 mt-1 leading-relaxed"><strong>只比對檔名中的「中文字」</strong>，須與課文詞彙的中文完全相同才會自動配對（忽略副檔名、注音、英文、數字與符號），例如「012_蘋果.png」對「蘋果」；「不可(搖頭的表情)」與「不可」不同。對不到的圖片不會亂配，會列在下方供手動指定。</div>
                     <input id="img-file-input" type="file" multiple accept="image/*,.zip" class="hidden" onchange="handleImgFiles(this.files); this.value=''">
                 </div>
                 <div id="img-legacy-box" class="hidden text-xs px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex flex-wrap items-center justify-between gap-2">
@@ -1004,561 +996,19 @@
         })();
 
         // ---------------------------------------------------------
-        // 1. 預設第10冊課文資料庫 (可隨時透過上傳功能替換或追加)
+        // 1. 預設為空白書櫃：程式不內建任何教材，請由「上傳課文」匯入
         // ---------------------------------------------------------
-        const DEFAULT_BOOK_META = {
-            badge: "教育部部編版教材 第10冊",
-            title: "一起去郊遊"
-        };
+        const DEFAULT_BOOK_META = { badge: "尚未匯入教材", title: "請先上傳課文" };
+        const DEFAULT_LESSONS_DATA = [];
 
-        const DEFAULT_LESSONS_DATA = [
-            {
-                unit: 1,
-                title: "週末去郊遊",
-                subtitle: "規劃郊遊行程、交通方式與天氣狀況表達",
-                sentences: [
-                    {
-                        tsl: "這 星期六 天氣 晴朗 涼爽，",
-                        zh: "這個星期六天氣晴朗又涼爽，",
-                        highlights: {
-                            "晴朗": { type: "vocab", ref: "晴朗" },
-                            "涼爽": { type: "vocab", ref: "涼爽" }
-                        },
-                        note: "語序解析：時間詞「這 星期六」放在句首，接著描述天氣狀態。"
-                    },
-                    {
-                        tsl: "我們 全家 一起 去 郊遊。",
-                        zh: "我們全家人要一起去郊遊。",
-                        highlights: {
-                            "郊遊": { type: "vocab", ref: "郊遊" }
-                        }
-                    },
-                    {
-                        tsl: "除了 爸爸 媽媽 我 以外，",
-                        zh: "除了爸爸、媽媽和我以外，",
-                        highlights: {
-                            "除了": { type: "grammar", title: "句型：除了 + A + 以外，還有 + B", desc: "「除了」與「以外」包夾已知成員，用來補充說明還有其他人一起參與。" },
-                            "以外": { type: "vocab", ref: "以外" }
-                        },
-                        note: "語法重點：使用「除了……以外」框住對象，手勢由一側劃向另一側。"
-                    },
-                    {
-                        tsl: "還有 爺爺 奶奶 一起 去。",
-                        zh: "還有爺爺和奶奶也一起去。",
-                        highlights: {
-                            "還有": { type: "vocab", ref: "還有" }
-                        }
-                    },
-                    {
-                        tsl: "陽明山 怎麼 去？",
-                        zh: "陽明山要怎麼去呢？",
-                        highlights: {
-                            "怎麼": { type: "vocab", ref: "怎麼" }
-                        },
-                        note: "疑問詞「怎麼」放句尾，且必須搭配皺眉、微歪頭的疑問表情。"
-                    },
-                    {
-                        tsl: "爸爸 開車 載 我們 去，",
-                        zh: "爸爸開車載我們去，",
-                        highlights: {
-                            "開車": { type: "vocab", ref: "開車" },
-                            "載": { type: "vocab", ref: "載" }
-                        }
-                    },
-                    {
-                        tsl: "時間 大約 一 小時 到。",
-                        zh: "車程大約一個小時就到了。",
-                        highlights: {
-                            "大約": { type: "vocab", ref: "大約" }
-                        }
-                    },
-                    {
-                        tsl: "沿途 風景 美麗 很，",
-                        zh: "沿途的風景非常美麗，",
-                        highlights: {
-                            "風景": { type: "vocab", ref: "風景" },
-                            "美麗": { type: "vocab", ref: "美麗" }
-                        },
-                        note: "程度副詞「很」放在形容詞「美麗」後面，且表情要展現讚嘆感。"
-                    },
-                    {
-                        tsl: "我 照相 拍++ 留下 紀念。",
-                        zh: "我一直拍照留下紀念。",
-                        highlights: {
-                            "照相": { type: "vocab", ref: "照相" },
-                            "紀念": { type: "vocab", ref: "紀念" }
-                        },
-                        note: "標記符號「++」：表示重複按快門拍照的動作。"
-                    }
-                ]
-            },
-            {
-                unit: 2,
-                title: "露營真好玩",
-                subtitle: "搭帳篷、營火晚會與戶外活動空間表達",
-                sentences: [
-                    {
-                        tsl: "今天 我們 班 一起 去 露營，",
-                        zh: "今天我們班上一起去露營，",
-                        highlights: {
-                            "露營": { type: "vocab", ref: "露營" }
-                        }
-                    },
-                    {
-                        tsl: "草地+那裡 大家 合作 帳篷 搭。",
-                        zh: "大家在草地上一起合作搭帳篷。",
-                        highlights: {
-                            "草地+那裡": { type: "grammar", title: "符號「+」：空間定位標記", desc: "先比「草地」，接著用指示手勢「那裡」在空間定出位置，後續動作（搭帳篷）就在該空間進行。" },
-                            "合作": { type: "vocab", ref: "合作" },
-                            "帳篷": { type: "vocab", ref: "帳篷" }
-                        }
-                    },
-                    {
-                        tsl: "有的 人 負責 烤肉，",
-                        zh: "有的人負責烤肉，",
-                        highlights: {
-                            "負責": { type: "vocab", ref: "負責" },
-                            "烤肉": { type: "vocab", ref: "烤肉" }
-                        }
-                    },
-                    {
-                        tsl: "有的 人 負責 洗 蔬菜 水果++。",
-                        zh: "有的人負責洗蔬菜和各種水果。",
-                        highlights: {
-                            "蔬菜": { type: "vocab", ref: "蔬菜" },
-                            "水果++": { type: "vocab", ref: "水果" }
-                        }
-                    },
-                    {
-                        tsl: "晚上 營火 點燃，",
-                        zh: "到了晚上點燃營火，",
-                        highlights: {
-                            "營火": { type: "vocab", ref: "營火" }
-                        }
-                    },
-                    {
-                        tsl: "大家 圍成 圓圈 聊天 玩 遊戲。",
-                        zh: "大家圍成一圈聊天、玩遊戲。",
-                        highlights: {
-                            "圍成": { type: "vocab", ref: "圍成" },
-                            "遊戲": { type: "vocab", ref: "遊戲" }
-                        }
-                    },
-                    {
-                        tsl: "抬頭 看 天空，星星 亮晶晶 多 很，",
-                        zh: "抬頭看天空，星星閃亮又非常多，",
-                        highlights: {
-                            "星星": { type: "vocab", ref: "星星" },
-                            "亮晶晶": { type: "vocab", ref: "亮晶晶" }
-                        }
-                    },
-                    {
-                        tsl: "露營 經驗 這 難忘 真！",
-                        zh: "這次的露營經驗真是難忘！",
-                        highlights: {
-                            "經驗": { type: "vocab", ref: "經驗" },
-                            "難忘": { type: "vocab", ref: "難忘" }
-                        }
-                    }
-                ]
-            },
-            {
-                unit: 3,
-                title: "野餐準備什麼",
-                subtitle: "物品清點、分工準備與詢問喜好",
-                sentences: [
-                    {
-                        tsl: "明天 去 公園 野餐，",
-                        zh: "明天要去公園野餐，",
-                        highlights: {
-                            "野餐": { type: "vocab", ref: "野餐" }
-                        }
-                    },
-                    {
-                        tsl: "東西 需要 準備 什麼？",
-                        zh: "需要準備什麼東西呢？",
-                        highlights: {
-                            "準備": { type: "vocab", ref: "準備" }
-                        },
-                        note: "語序解析：受詞「東西」前置，疑問詞「什麼」放在句尾。"
-                    },
-                    {
-                        tsl: "野餐墊 飲料 麵包 餅乾 都要 帶。",
-                        zh: "野餐墊、飲料、麵包和餅乾都要帶。",
-                        highlights: {
-                            "野餐墊": { type: "vocab", ref: "野餐墊" },
-                            "飲料": { type: "vocab", ref: "飲料" },
-                            "麵包": { type: "vocab", ref: "麵包" }
-                        }
-                    },
-                    {
-                        tsl: "三明治 我 自己 做 會，",
-                        zh: "我會自己做三明治，",
-                        highlights: {
-                            "三明治": { type: "vocab", ref: "三明治" },
-                            "自己": { type: "vocab", ref: "自己" }
-                        }
-                    },
-                    {
-                        tsl: "味道 美味 極了！",
-                        zh: "味道美味極了！",
-                        highlights: {
-                            "美味": { type: "vocab", ref: "美味" }
-                        }
-                    },
-                    {
-                        tsl: "你 喜歡 喝 果汁 還是 茶？",
-                        zh: "你喜歡喝果汁還是茶？",
-                        highlights: {
-                            "果汁": { type: "vocab", ref: "果汁" },
-                            "還是": { type: "grammar", title: "選擇疑問句「A 還是 B」", desc: "比出「還是」（雙手交替點選）時，身體與視線可略微左右區分兩個選項。" }
-                        }
-                    },
-                    {
-                        tsl: "我 只有 喝 白開水，",
-                        zh: "我只喝白開水，",
-                        highlights: {
-                            "只有": { type: "vocab", ref: "只有" },
-                            "白開水": { type: "vocab", ref: "白開水" }
-                        },
-                        note: "副詞「只有」放在動詞「喝」的前面，表示限定範圍。"
-                    },
-                    {
-                        tsl: "記得 防曬 擦 還要 帽子 戴。",
-                        zh: "記得要擦防曬乳，還要戴帽子。",
-                        highlights: {
-                            "防曬": { type: "vocab", ref: "防曬" },
-                            "帽子": { type: "vocab", ref: "帽子" }
-                        }
-                    }
-                ]
-            },
-            {
-                unit: 4,
-                title: "認識大自然",
-                subtitle: "生態觀察、動植物分類詞與動態描繪",
-                sentences: [
-                    {
-                        tsl: "森林 裡面 空氣 新鮮 很，",
-                        zh: "森林裡面的空氣非常新鮮，",
-                        highlights: {
-                            "森林": { type: "vocab", ref: "森林" },
-                            "空氣": { type: "vocab", ref: "空氣" },
-                            "新鮮": { type: "vocab", ref: "新鮮" }
-                        }
-                    },
-                    {
-                        tsl: "大樹 高高 綠油油。",
-                        zh: "大樹又高又綠油油的。",
-                        highlights: {
-                            "大樹": { type: "vocab", ref: "大樹" },
-                            "綠油油": { type: "vocab", ref: "綠油油" }
-                        }
-                    },
-                    {
-                        tsl: "花朵 顏色 繽紛 漂亮，",
-                        zh: "花朵的顏色繽紛又漂亮，",
-                        highlights: {
-                            "花朵": { type: "vocab", ref: "花朵" },
-                            "繽紛": { type: "vocab", ref: "繽紛" }
-                        }
-                    },
-                    {
-                        tsl: "蝴蝶 蜜蜂 花+那裡 (蟲)飛來飛去。",
-                        zh: "蝴蝶和蜜蜂在花叢間飛來飛去。",
-                        highlights: {
-                            "蝴蝶": { type: "vocab", ref: "蝴蝶" },
-                            "蜜蜂": { type: "vocab", ref: "蜜蜂" },
-                            "(蟲)飛來飛去": { type: "grammar", title: "分類詞「(蟲)飛來飛去」", desc: "括號內標示主體為昆蟲，雙手在空間中交替盤旋飛舞，生動呈現動態畫面。" }
-                        }
-                    },
-                    {
-                        tsl: "溪水 清澈 見底，",
-                        zh: "溪水清澈見底，",
-                        highlights: {
-                            "溪水": { type: "vocab", ref: "溪水" },
-                            "清澈": { type: "vocab", ref: "清澈" }
-                        }
-                    },
-                    {
-                        tsl: "小魚 (魚)游來游去 自由自在，",
-                        zh: "小魚自由自在地游來游去，",
-                        highlights: {
-                            "小魚": { type: "vocab", ref: "小魚" },
-                            "(魚)游來游去": { type: "vocab", ref: "(魚)游來游去" }
-                        }
-                    },
-                    {
-                        tsl: "石頭 上面 青蛙 一 蹲(青蛙跳)。",
-                        zh: "石頭上蹲著一隻青蛙，突然跳了起來。",
-                        highlights: {
-                            "石頭": { type: "vocab", ref: "石頭" },
-                            "青蛙": { type: "vocab", ref: "青蛙" }
-                        }
-                    },
-                    {
-                        tsl: "大自然 奧妙 學習 值得。",
-                        zh: "大自然的奧妙非常值得我們學習。",
-                        highlights: {
-                            "大自然": { type: "vocab", ref: "大自然" },
-                            "值得": { type: "vocab", ref: "值得" }
-                        }
-                    }
-                ]
-            },
-            {
-                unit: 5,
-                title: "愛護環境真重要",
-                subtitle: "無痕山林、禁止規範「不可」與環保行動",
-                sentences: [
-                    {
-                        tsl: "郊遊 結束 準備 回家 之前，",
-                        zh: "郊遊結束準備回家之前，",
-                        highlights: {
-                            "結束": { type: "vocab", ref: "結束" }
-                        }
-                    },
-                    {
-                        tsl: "環境 整理 乾淨 必須(點頭的表情)。",
-                        zh: "必須把環境整理乾淨。",
-                        highlights: {
-                            "環境": { type: "vocab", ref: "環境" },
-                            "乾淨": { type: "vocab", ref: "乾淨" },
-                            "必須(點頭的表情)": { type: "grammar", title: "表情語法：堅定點頭", desc: "「必須」加上用力點頭與認真眼神，強調不可忽略的責任。" }
-                        }
-                    },
-                    {
-                        tsl: "垃圾 隨手 丟 不可(搖頭的表情)，",
-                        zh: "不可以隨手亂丟垃圾，",
-                        highlights: {
-                            "垃圾": { type: "vocab", ref: "垃圾" },
-                            "不可(搖頭的表情)": { type: "vocab", ref: "不可(搖頭的表情)" }
-                        },
-                        note: "句型：某事 + 做 + 不可(搖頭)。表示禁止或規範限制。"
-                    },
-                    {
-                        tsl: "自己 垃圾 自己 帶 回家。",
-                        zh: "自己的垃圾要自己帶回家。",
-                        highlights: {
-                            "自己": { type: "vocab", ref: "自己" }
-                        }
-                    },
-                    {
-                        tsl: "花草 樹木 隨便 摘 折 不可，",
-                        zh: "不可以隨便採摘花草或折斷樹木，",
-                        highlights: {
-                            "花草": { type: "vocab", ref: "花草" },
-                            "摘": { type: "vocab", ref: "摘" }
-                        }
-                    },
-                    {
-                        tsl: "野生 動物 餵食 不可 一樣。",
-                        zh: "也一樣不可以餵食野生動物。",
-                        highlights: {
-                            "野生": { type: "vocab", ref: "野生" },
-                            "餵食": { type: "vocab", ref: "餵食" }
-                        }
-                    },
-                    {
-                        tsl: "每個人 愛護 地球 保護 環境，",
-                        zh: "每個人都愛護地球、保護環境，",
-                        highlights: {
-                            "愛護": { type: "vocab", ref: "愛護" },
-                            "保護": { type: "vocab", ref: "保護" }
-                        }
-                    },
-                    {
-                        tsl: "地球 永遠 美麗 健康 保持 可以！",
-                        zh: "地球就能永遠保持美麗與健康！",
-                        highlights: {
-                            "永遠": { type: "vocab", ref: "永遠" },
-                            "保持": { type: "vocab", ref: "保持" }
-                        }
-                    }
-                ]
-            }
-        ];
-
-        // ---------------------------------------------------------
-        // 2. 全冊核心詞彙參考庫 (跨冊詞彙解析知識庫，供所有冊別自動查詢)
-        // ---------------------------------------------------------
-        const BASE_VOCAB_KNOWLEDGE = [
-            // 第 1 單元
-            { id: "郊遊", word: "郊遊、遠足", unit: 1, page: 10, arrow: "parallel", handshape: "雙手食指與中指伸直分開（V字形，代表雙腳）", movement: "雙手在胸前交替向前邁步移動兩下，臉帶愉快笑容。", tip: "模擬輕鬆散步出遊的步伐。" },
-            { id: "晴朗", word: "晴朗、天晴", unit: 1, page: 10, arrow: "single", handshape: "一手在額前比太陽（五指張開），雙手再向兩側展開", movement: "先在右上額前張開五指（太陽），接著雙手掌心朝前向兩側推開（雲散天開）。", tip: "太陽＋雲開＝晴朗。" },
-            { id: "涼爽", word: "涼爽", unit: 1, page: 10, arrow: "double", handshape: "雙手五指張開，掌心朝向自己臉部與胸前", movement: "雙手在臉頰兩側同時輕輕前後搧風，表情舒暢微笑。", tip: "模擬微風吹拂臉龐的涼快感。" },
-            { id: "以外", word: "以外、除了", unit: 1, page: 11, arrow: "single", handshape: "一手手掌立起（界線），另一手五指併攏", movement: "一手越過立起的手掌向外側劃出，表示在範圍之外。", tip: "常與「除了」搭配框出已知成員。" },
-            { id: "還有", word: "還有", unit: 1, page: 11, arrow: "parallel", handshape: "一手食指伸直，點在另一手張開的手指上", movement: "食指依序點另一手的手指並微向前點，表示另外加上。", tip: "用來列舉補充項目。" },
-            { id: "怎麼", word: "怎麼、如何", unit: 1, page: 11, arrow: "double", handshape: "雙手五指張開微彎，掌心朝上置於胸前", movement: "雙手同時向外翻轉攤開，搭配皺眉疑問表情。", tip: "疑問詞，臉部必須配合疑問神情。" },
-            { id: "開車", word: "開車", unit: 1, page: 11, arrow: "double", handshape: "雙手握拳置於胸前（握方向盤）", movement: "雙手左右交替轉動方向盤，眼神看向前方。", tip: "形象化模擬握方向盤駕駛。" },
-            { id: "載", word: "載（載人）", unit: 1, page: 12, arrow: "single", handshape: "一手五指微彎手心朝上（車子），另一手食、中指跨坐其上（人）", movement: "雙手保持相對位置一起向前移動，表示載著某人前往。", tip: "非常有空間感的分類詞組合！" },
-            { id: "大約", word: "大約、大概", unit: 1, page: 12, arrow: "circle", handshape: "一手五指張開微彎，掌心朝下置於胸前", movement: "手掌在胸前水平畫小圓圈搖晃，表情略帶估算感。", tip: "放在數量或時間詞前面表示估計。" },
-            { id: "風景", word: "風景", unit: 1, page: 12, arrow: "double", handshape: "雙手食指與中指伸直（看），或雙手掌在眼前展開", movement: "雙手從眼前向左右兩側緩緩展開畫弧，眼神欣賞四周。", tip: "表情展現看到美景的讚嘆。" },
-            { id: "美麗", word: "美麗、漂亮", unit: 1, page: 13, arrow: "circle", handshape: "手掌五指張開，在臉龐前方", movement: "手掌繞著臉部畫一圈後五指收合比讚（或撫過臉頰），面帶微笑。", tip: "臺灣手語經典形容詞，搭配欣賞微笑。" },
-            { id: "照相", word: "照相、拍照", unit: 1, page: 13, arrow: "parallel", handshape: "雙手比 C 形置於眼眶前（拿相機）", movement: "右手食指輕按快門兩下，臉帶微笑。", tip: "模擬手持相機按快門的動作。" },
-            { id: "紀念", word: "紀念", unit: 1, page: 13, arrow: "single", handshape: "食指先點太陽穴（記憶），再轉為雙手拇指食指相扣（留存）", movement: "點額頭後雙手在胸前合攏收住，表示把回憶珍藏起來。", tip: "記憶＋保存＝紀念。" },
-
-            // 第 2 單元
-            { id: "露營", word: "露營", unit: 2, page: 22, arrow: "single", handshape: "雙手食、中指分開（V形）指尖相抵成三角形，再雙手向外展開", movement: "先搭出帳篷三角形，接著雙手向兩側平展表示在野外住宿。", tip: "結合『帳篷』與『野外』的概念。" },
-            { id: "合作", word: "合作", unit: 2, page: 22, arrow: "circle", handshape: "雙手拇指與食指圈成圓環，兩環相扣", movement: "雙手相扣在胸前水平轉動一圈，表示同心協力。", tip: "兩環緊扣象徵大家團結合作。" },
-            { id: "帳篷", word: "帳篷", unit: 2, page: 22, arrow: "single", handshape: "雙手食指與中指併攏伸直，指尖相對斜靠", movement: "雙手從頂端向兩側斜下方滑動，勾勒出三角形帳篷外型。", tip: "空間描繪出帳篷的屋頂斜坡。" },
-            { id: "負責", word: "負責", unit: 2, page: 23, arrow: "single", handshape: "一手五指併攏手心朝下，輕拍另一側肩膀", movement: "右手手掌穩穩放在左肩上輕壓一下，表情認真。", tip: "象徵把責任扛在肩膀上！" },
-            { id: "烤肉", word: "烤肉", unit: 2, page: 23, arrow: "double", handshape: "一手手心朝下（烤網），另一手做翻面/刷醬動作", movement: "手掌在烤網上方來回翻轉食物，並可加上搧風動作。", tip: "生活模擬動作，生動好記。" },
-            { id: "蔬菜", word: "蔬菜", unit: 2, page: 23, arrow: "parallel", handshape: "一手五指張開朝上（菜葉），另一手做切菜動作", movement: "手掌在另一手張開的指尖上輕切兩下。", tip: "模擬切青菜的廚房動作。" },
-            { id: "水果", word: "水果", unit: 2, page: 24, arrow: "parallel", handshape: "拇指與食指捏成圓形（果實），輕點臉頰", movement: "手指在臉頰旁輕點轉動兩下（重複表示多種水果）。", tip: "臉頰旁點動代表香甜可口的果實。" },
-            { id: "營火", word: "營火", unit: 2, page: 24, arrow: "double", handshape: "雙手五指張開朝上，手腕相靠置於胸前", movement: "雙手手指向上交替抖動跳躍，模擬火焰燃燒。", tip: "由下往上跳動的手指就像營火火光。" },
-            { id: "圍成", word: "圍成（圍一圈）", unit: 2, page: 24, arrow: "circle", handshape: "雙手五指微彎相對，從胸前向外畫大圓合攏", movement: "雙手從近身處向外畫圓環一圈。", tip: "空間描繪出大家圍坐在一起的圓圈。" },
-            { id: "遊戲", word: "遊戲、玩", unit: 2, page: 25, arrow: "double", handshape: "雙手拇指與小指伸直（Y手形），其餘三指彎曲", movement: "雙手在胸前同時向內外轉動搖擺，表情開心活潑。", tip: "非常歡樂的手語詞彙，動作可輕快有活力。" },
-            { id: "星星", word: "星星", unit: 2, page: 25, arrow: "parallel", handshape: "雙手食指伸直指向上方天空", movement: "雙手食指在頭斜上方交替向上輕點閃爍。", tip: "指向夜空中一閃一閃的星星。" },
-            { id: "亮晶晶", word: "亮晶晶、閃亮", unit: 2, page: 25, arrow: "parallel", handshape: "雙手五指先捏合，再瞬間張開五指", movement: "雙手在空中多處交替開合閃爍，眼睛睜大微笑。", tip: "手指瞬間張開就像星光閃耀！" },
-            { id: "經驗", word: "經驗", unit: 2, page: 25, arrow: "single", handshape: "五指微彎從額頭側邊向下滑過臉頰收握", movement: "手指從太陽穴旁經過臉頰向胸前收攏，點頭表示經歷過。", tip: "親身經歷並記在心裡。" },
-            { id: "難忘", word: "難忘", unit: 2, page: 25, arrow: "single", handshape: "食指點太陽穴後，雙手搖擺否定「忘記」", movement: "先點頭腦，接著手掌在額前搖擺表示不會忘掉。", tip: "記住＋不會忘＝難忘。" },
-
-            // 第 3 單元
-            { id: "野餐", word: "野餐", unit: 3, page: 34, arrow: "single", handshape: "先雙手平鋪（草地），再做拿食物吃東西動作", movement: "雙手向兩側平推展開墊子，接著手指捏食物送向嘴邊。", tip: "鋪墊子＋吃東西＝野餐。" },
-            { id: "準備", word: "準備", unit: 3, page: 34, arrow: "parallel", handshape: "雙手五指併攏手心相對，置於胸前左側", movement: "雙手保持平行同時從左側向右側跳躍移動兩下。", tip: "象徵把各項事情依序安排妥當。" },
-            { id: "野餐墊", word: "野餐墊", unit: 3, page: 34, arrow: "single", handshape: "雙手五指併攏手心朝下，在胸前平鋪展開", movement: "雙手從中間向左右兩側平推，勾勒出長方形墊子。", tip: "空間描繪出鋪在草地上的墊子範圍。" },
-            { id: "飲料", word: "飲料", unit: 3, page: 35, arrow: "parallel", handshape: "一手握杯狀，另一手食指點嘴角（吸管/喝）", movement: "比出喝飲料的動作並重複輕點兩下表示各類飲品。", tip: "模擬拿飲料杯吸飲的動作。" },
-            { id: "麵包", word: "麵包", unit: 3, page: 35, arrow: "parallel", handshape: "一手手心朝上（麵包），另一手五指微彎做切片動作", movement: "右手在左手背上橫向切兩下，模擬切吐司麵包。", tip: "非常直觀的生活象形手勢。" },
-            { id: "三明治", word: "三明治", unit: 3, page: 35, arrow: "single", handshape: "雙手拇指與食指比出三角形，再雙手合十夾起送向嘴邊", movement: "先比出三角形狀，再做雙手捧著咬一口的動作。", tip: "三角形狀＋捧著吃＝三明治。" },
-            { id: "自己", word: "自己", unit: 3, page: 36, arrow: "single", handshape: "單手拇指伸直（比讚手形），指尖朝向自己胸口", movement: "拇指朝自己胸前輕點兩下。", tip: "若指向對方則表示『你自己』。" },
-            { id: "美味", word: "美味、好吃", unit: 3, page: 36, arrow: "single", handshape: "五指併攏輕撫嘴角，隨即轉為拇指比讚", movement: "手掌在嘴邊輕抹後比出大拇指，臉上露出陶醉滿足笑容。", tip: "表情越享受，代表食物越美味！" },
-            { id: "果汁", word: "果汁", unit: 3, page: 36, arrow: "single", handshape: "先比『水果』（捏指點臉頰），再比『喝』（握杯舉向嘴）", movement: "臉頰點兩下後接舉杯喝水動作。", tip: "水果＋喝＝果汁。" },
-            { id: "只有", word: "只有、只", unit: 3, page: 37, arrow: "single", handshape: "單手食指伸直立起（數字1）", movement: "食指在胸前微幅左右晃動一下，表示僅此一項。", tip: "放在動詞前面限定範圍。" },
-            { id: "白開水", word: "白開水", unit: 3, page: 37, arrow: "single", handshape: "先比『白』（拇指食指捏住下巴往下滑）再比『水』（W手形點嘴角）", movement: "先做白色手勢，接著比出『水』並舉杯喝水。", tip: "白＋水＝白開水。" },
-            { id: "防曬", word: "防曬", unit: 3, page: 37, arrow: "parallel", handshape: "一手高舉張開（太陽），另一手掌心朝上擋在額前並塗抹臉頰", movement: "先遮擋陽光，再用手掌輕抹臉頰與手臂。", tip: "遮陽光＋擦乳液＝防曬。" },
-            { id: "帽子", word: "帽子", unit: 3, page: 37, arrow: "single", handshape: "雙手五指微彎置於頭頂兩側", movement: "雙手同時從頭頂上方往下壓至額頭高度，模擬戴帽子。", tip: "完全模擬把帽子戴在頭上的動作。" },
-
-            // 第 4 單元
-            { id: "森林", word: "森林", unit: 4, page: 46, arrow: "parallel", handshape: "雙手五指張開朝上（樹冠），手肘立起", movement: "雙手在胸前交替向外側移動，表示許多大樹聚集在一起。", tip: "一棵樹是單手，雙手移動代表整片森林！" },
-            { id: "空氣", word: "空氣", unit: 4, page: 46, arrow: "double", handshape: "雙手五指張開微彎，掌心相對置於胸前", movement: "雙手在胸前輕柔地畫波浪流動，配合深呼吸表情。", tip: "搭配吸氣表情，表示呼吸新鮮空氣。" },
-            { id: "新鮮", word: "新鮮", unit: 4, page: 46, arrow: "single", handshape: "一手手心朝上，另一手五指併攏向前滑出並比讚", movement: "手掌從掌心上方輕快向前滑出，表情精神飽滿。", tip: "可形容空氣新鮮或食材新鮮。" },
-            { id: "大樹", word: "大樹", unit: 4, page: 47, arrow: "single", handshape: "雙手先圍抱樹幹（C形），再向上張開五指（茂密樹冠）", movement: "雙手由下往上延伸張開，眼神往上看展現高大感。", tip: "粗樹幹＋高大樹冠＝大樹。" },
-            { id: "綠油油", word: "綠油油、翠綠", unit: 4, page: 47, arrow: "double", handshape: "先比『綠』（食指點下巴旁微轉），再雙手五指張開向兩側平展", movement: "比出綠色後，雙手向四周展開並微笑點頭。", tip: "形容草木一片翠綠茂盛的樣子。" },
-            { id: "花朵", word: "花朵", unit: 4, page: 47, arrow: "parallel", handshape: "雙手五指捏合朝上（花苞）", movement: "雙手在胸前左右兩側依次張開五指（花開），表情欣喜。", tip: "手指從合攏到綻放，就像花朵盛開！" },
-            { id: "繽紛", word: "繽紛（五顏六色）", unit: 4, page: 48, arrow: "double", handshape: "雙手五指張開在胸前交替抖動", movement: "雙手在眼前左右移動、手指輕顫，眼神驚豔。", tip: "表現色彩豐富、眼花撩亂的美感。" },
-            { id: "蝴蝶", word: "蝴蝶", unit: 4, page: 48, arrow: "double", handshape: "雙手拇指相扣，其餘四指併攏當翅膀", movement: "雙手四指上下拍動飛舞，並在空中移動。", tip: "最受歡迎的象形手語之一！" },
-            { id: "蜜蜂", word: "蜜蜂", unit: 4, page: 48, arrow: "single", handshape: "食指先在空中盤旋飛舞，再輕點臉頰一下（叮）", movement: "食指飛動後輕點臉頰並微皺眉。", tip: "飛舞＋輕叮＝蜜蜂。" },
-            { id: "溪水", word: "溪水", unit: 4, page: 49, arrow: "double", handshape: "雙手五指併攏手心朝下", movement: "雙手從一側向另一側做波浪狀蜿蜒流動。", tip: "空間描繪出溪流彎曲流動的樣子。" },
-            { id: "清澈", word: "清澈", unit: 4, page: 49, arrow: "single", handshape: "一手手心朝上（水面），另一手五指張開向下看透", movement: "張開的手在掌心上方平穩拂過，眼神清亮。", tip: "表示水質乾淨透明、沒有雜質。" },
-            { id: "小魚", word: "小魚、魚", unit: 4, page: 49, arrow: "double", handshape: "單手五指併攏立起（魚身）", movement: "手腕左右擺動如魚尾搖擺，同時向前遊動。", tip: "手掌模擬魚在水中悠游。" },
-            { id: "(魚)游來游去", word: "(魚)游來游去", unit: 4, page: 49, arrow: "double", handshape: "單手五指併攏立起（魚身）", movement: "手腕左右擺動如魚尾搖擺，同時在空間中向前遊動。", tip: "分類詞用法：手掌直接模擬小魚在水中游動。" },
-            { id: "石頭", word: "石頭", unit: 4, page: 49, arrow: "single", handshape: "一手握拳（石頭），另一手五指微彎覆蓋其上", movement: "手掌輕拍拳背，表示堅硬的石塊。", tip: "可作為空間背景讓青蛙停在上面。" },
-            { id: "青蛙", word: "青蛙", unit: 4, page: 49, arrow: "single", handshape: "一手食、中指彎曲置於下巴下方（蛙鳴鼓起）或雙手向前跳躍", movement: "手指在喉嚨下彈動兩下，接著模擬青蛙向前一躍。", tip: "鼓起腮幫子鳴叫與跳躍是青蛙的特徵。" },
-            { id: "大自然", word: "大自然", unit: 4, page: 50, arrow: "circle", handshape: "雙手五指張開向兩側大弧度展開（大＋自然環境）", movement: "雙手由胸前向四周畫大圓展開，神情讚嘆。", tip: "表現天地萬物與自然環境的廣闊。" },
-            { id: "值得", word: "值得", unit: 4, page: 50, arrow: "single", handshape: "拇指與食指捏合，另一手手心朝上承接", movement: "手指輕點掌心並微點頭，表示有價值、應該如此。", tip: "常放在動詞後方表示值得去做某事。" },
-
-            // 第 5 單元
-            { id: "結束", word: "結束、完成", unit: 5, page: 58, arrow: "single", handshape: "雙手五指張開手心朝內，在胸前向下一揮轉為握拳", movement: "雙手同時向下俐落一收，點頭表示事情告一段落。", tip: "動作乾脆俐落。" },
-            { id: "環境", word: "環境", unit: 5, page: 58, arrow: "circle", handshape: "一手食指立起（中心），另一手食指繞著它畫大圈", movement: "右手食指圍繞左手食指水平轉動一圈，表示周遭空間。", tip: "『周圍一圈』＝環境。" },
-            { id: "乾淨", word: "乾淨", unit: 5, page: 58, arrow: "parallel", handshape: "一手手心朝上，另一手五指併攏手心朝下", movement: "右手在左手掌心上由內向外平穩拂過兩下，表情清爽。", tip: "把灰塵抹掉＝乾淨。" },
-            { id: "垃圾", word: "垃圾", unit: 5, page: 59, arrow: "parallel", handshape: "一手五指微彎當垃圾桶，另一手捏住廢物丟入", movement: "右手在左手上方做抓起丟進去的動作，表情微嫌棄。", tip: "形象化模擬丟垃圾的動作。" },
-            { id: "不可(搖頭的表情)", word: "不可、不可以", unit: 5, page: 59, arrow: "double", handshape: "手掌立起五指併攏，掌心朝前", movement: "手掌在胸前左右快速搖擺兩下，必須搭配搖頭與嚴肅表情。", tip: "否定與禁止語氣，一定要配合搖頭！" },
-            { id: "花草", word: "花草", unit: 5, page: 59, arrow: "parallel", handshape: "先比『花』（捏指張開），再比『草』（五指張開朝上在低處移動）", movement: "雙手先做開花動作，接著在腰部高度平推表示草叢。", tip: "花＋草＝花草。" },
-            { id: "摘", word: "摘（採摘）", unit: 5, page: 60, arrow: "single", handshape: "拇指與食指捏合，做從枝頭揪下的動作", movement: "手指在前方輕捏後向回一拉。", tip: "搭配『不可』表示禁止採摘植物。" },
-            { id: "野生", word: "野生", unit: 5, page: 60, arrow: "double", handshape: "雙手五指張開在身體兩側向外展開（野外）", movement: "雙手向四周大自然方向展開，表示自然生長非飼養。", tip: "野外＋生長＝野生。" },
-            { id: "餵食", word: "餵食", unit: 5, page: 60, arrow: "single", handshape: "拇指與食指捏住食物，手心朝前", movement: "手指從自己胸前向前方（動物方向）遞送過去。", tip: "方向性動詞：動作朝向被餵食的動物。" },
-            { id: "愛護", word: "愛護、珍惜", unit: 5, page: 61, arrow: "circle", handshape: "一手五指微彎放在另一手手背上（或雙手輕撫）", movement: "手掌在另一手背上輕柔畫圈撫摸，眼神溫柔關懷。", tip: "動作輕柔，展現疼惜愛護的情感。" },
-            { id: "保護", word: "保護", unit: 5, page: 61, arrow: "single", handshape: "雙手五指併攏手心朝內，在胸前交叉圍護", movement: "雙手從外側向胸前環抱遮護，表情堅定。", tip: "用雙手築起防護罩的形象動作。" },
-            { id: "永遠", word: "永遠", unit: 5, page: 61, arrow: "single", handshape: "食指伸直先在太陽穴旁畫圈，再向前方無限延伸", movement: "畫圈後食指筆直向前方遠處推進，表示時間長長久久。", tip: "時間軸向前方無限延伸＝永遠。" },
-            { id: "保持", word: "保持、維持", unit: 5, page: 61, arrow: "parallel", handshape: "雙手比出 L 形（或雙拳），手心相對置於胸前", movement: "雙手保持固定距離同時向前平穩移動，表示狀態不變。", tip: "平穩向前推進代表持續維持。" }
-        ];
-
-        // 課文其餘常見單字詞彙完整解釋庫（跨冊通用基礎詞彙解釋）
-        const EXTRA_LESSON_LEXICON = {
-            "這": { word: "這、這個", arrow: "single", handshape: "單手食指伸直，指尖朝向斜下方", movement: "食指在身前輕點一下，表示眼前的事物或時間。", tip: "指示代名詞，視線可配合看向所指方向。" },
-            "星期六": { word: "星期六", arrow: "single", handshape: "先比『星期』（雙手五指交叉或食指點掌），再比數字『六』", movement: "比出星期手勢後，右手伸出大拇指與小指（數字6）。", tip: "時間詞常放在手語句子的最前面。" },
-            "天氣": { word: "天氣", arrow: "double", handshape: "雙手五指張開微彎，掌心相對置於胸前上方", movement: "雙手在胸前交替畫弧翻轉，表示大氣變化。", tip: "常搭配晴朗、涼爽、下雨等氣候詞彙。" },
-            "我們": { word: "我們", arrow: "circle", handshape: "單手食指伸直", movement: "食指從自己胸前開始，水平畫一圈涵蓋身旁夥伴後回到胸前。", tip: "圈選範圍代表包含在內的所有人。" },
-            "全家": { word: "全家、全家人", arrow: "circle", handshape: "先比『全』（手掌畫圓彙集），再比『家』（雙手五指併攏指尖相抵成屋頂）", movement: "先畫圈表示全部，接著雙手在胸前搭成屋頂形狀。", tip: "全部＋家＝全家。" },
-            "一起": { word: "一起、共同", arrow: "parallel", handshape: "雙手食指伸直立起，手心相對", movement: "雙手食指由兩側向中間靠攏並同時向前移動。", tip: "兩指並肩同行，形象表現『一起』。" },
-            "去": { word: "去、前往", arrow: "single", handshape: "單手食指伸直立起（或五指併攏）", movement: "手指從胸前向目標方向筆直推出。", tip: "方向性動詞，可朝目的地方向推進。" },
-            "除了": { word: "除了", arrow: "single", handshape: "一手手掌立起當界線，另一手五指併攏", movement: "手掌從界線內側向外撥開，常與「以外」搭配使用。", tip: "用來區隔已知成員與補充成員。" },
-            "爸爸": { word: "爸爸", arrow: "parallel", handshape: "單手比出大拇指（或雙手交替）", movement: "大拇指在嘴角旁或下巴處輕點兩下。", tip: "稱謂詞，表情親切自然。" },
-            "媽媽": { word: "媽媽", arrow: "parallel", handshape: "單手伸出小指（或五指輕點臉頰）", movement: "手指在臉頰旁輕點兩下。", tip: "與『爸爸』相對應的親屬稱謂。" },
-            "我": { word: "我", arrow: "single", handshape: "單手食指伸直", movement: "食指指尖輕點自己胸口中央一下。", tip: "最基礎的人稱代名詞。" },
-            "爺爺": { word: "爺爺、祖父", arrow: "parallel", handshape: "先比『老』（下巴撫鬚動作），再比『爸爸』（大拇指）", movement: "手在顎下做捋鬍鬚動作後接大拇指輕點。", tip: "長輩稱謂：老＋爸爸＝爺爺。" },
-            "奶奶": { word: "奶奶、祖母", arrow: "parallel", handshape: "先比『老』（下巴撫鬚動作），再比『媽媽』（小指）", movement: "手在顎下做捋鬍鬚動作後接小指輕點。", tip: "長輩稱謂：老＋媽媽＝奶奶。" },
-            "陽明山": { word: "陽明山", arrow: "single", handshape: "依序比出『陽』（太陽）、『明』（明亮展開）、『山』（三指立起或雙手勾勒山峰）", movement: "在額前張開五指（陽），雙手向外展開（明），最後勾勒山脈形狀。", tip: "專有名詞地名，可依地標特徵組合。" },
-            "時間": { word: "時間", arrow: "circle", handshape: "一手手腕戴錶處，另一手食指點手背並轉動", movement: "食指輕點手腕手錶位置後微幅畫圓。", tip: "指向手錶位置代表時間概念。" },
-            "一": { word: "一（數字1）", arrow: "single", handshape: "單手食指伸直立起，其餘四指握拳", movement: "在胸前穩定比出數字 1。", tip: "臺灣手語數字 1～5 皆以單手自然伸指表示。" },
-            "小時": { word: "小時、鐘頭", arrow: "circle", handshape: "一手食指立起當中心，另一手食指繞圈一週", movement: "食指模擬時鐘指針在空間順時針畫一完整圓圈。", tip: "指針繞一圈＝一小時。" },
-            "到": { word: "到、抵達", arrow: "single", handshape: "一手五指併攏立起（目的地），另一手食指靠近", movement: "食指向前移動碰觸立起的手掌心，表示抵達。", tip: "常放在句尾表示抵達目的地。" },
-            "沿途": { word: "沿途、一路上", arrow: "single", handshape: "雙手五指併攏手心相對，保持平行距離（道路）", movement: "雙手從近身處蜿蜒向前推進，眼神望向前方。", tip: "空間描繪出道路延伸的樣子。" },
-            "很": { word: "很、非常", arrow: "single", handshape: "單手五指微彎（或比讚）向前推出", movement: "手勢向前用力一推，臉部表情同步加強程度。", tip: "臺灣手語程度副詞常放在形容詞後面。" },
-            "拍++": { word: "拍++（一直拍照）", refVocab: "照相", arrow: "parallel", handshape: "雙手比 C 形置於眼眶前（拿相機）", movement: "食指重複按快門多下（++ 表示動作持續重複），臉帶笑容。", tip: "符號「++」表示重複拍照許多張。" },
-            "留下": { word: "留下、保存", arrow: "single", handshape: "一手手心朝上，另一手五指張開向下按住", movement: "右手在左手掌心上穩穩按壓一下，表示留存不變。", tip: "表示把影像或回憶保留下來。" },
-            "今天": { word: "今天", arrow: "single", handshape: "雙手五指併攏手心朝下，置於胸前", movement: "雙手同時向下輕壓兩下，表示當下這一天。", tip: "時間詞常置於句首。" },
-            "班": { word: "班、班級", arrow: "circle", handshape: "雙手比出英文字母 C 形（或雙手合圍）", movement: "雙手從兩側向中間圍成一個圓圈，代表同班團體。", tip: "圈出一個群體代表班級。" },
-            "大家": { word: "大家、所有人", arrow: "circle", handshape: "雙手五指張開，掌心朝內", movement: "雙手在胸前由內向外畫大圓一圈，目光掃視眾人。", tip: "空間涵蓋在場每一個人。" },
-            "搭": { word: "搭（搭帳篷）", refVocab: "帳篷", arrow: "single", handshape: "雙手五指張開在帳篷位置向上撐起", movement: "雙手由下往上撐開並固定，模擬把帳篷架設起來。", tip: "搭配『帳篷』表現架設動作。" },
-            "有的": { word: "有的、有些", arrow: "parallel", handshape: "一手五指微彎掌心朝上（有）", movement: "手掌在空間一側輕點兩下，表示其中一部分。", tip: "常在左右兩側空間對比使用。" },
-            "人": { word: "人", arrow: "single", handshape: "雙手食指與中指分開倒立（像雙腿）或食指立起", movement: "手指在胸前穩定站立，代表人物。", tip: "『有的 人』合起來就是『有的人』。" },
-            "洗": { word: "洗（清洗）", arrow: "double", handshape: "雙手五指微彎相互搓揉", movement: "雙手在胸前交替畫圈搓洗，模擬清洗蔬果。", tip: "生活模擬動作，一看就懂。" },
-            "水果++": { word: "水果++（各種水果）", refVocab: "水果", arrow: "parallel", handshape: "拇指與食指捏成圓形（果實），輕點臉頰", movement: "手指在臉頰旁重複輕點多下（++ 表示種類很多）。", tip: "符號「++」在名詞後表示複數與多樣性。" },
-            "晚上": { word: "晚上、夜晚", arrow: "single", handshape: "雙手五指併攏手心朝內，置於臉前上方", movement: "雙手由上往下交疊遮掩，象徵天色暗下來。", tip: "天黑覆蓋＝晚上。" },
-            "點燃": { word: "點燃、點火", arrow: "single", handshape: "一手捏住火柴/打火機動作，向營火位置靠近", movement: "手指往下輕點後，雙手五指向上張開（火焰燃起）。", tip: "動作連貫表現點火與火苗升起。" },
-            "圓圈": { word: "圓圈", arrow: "circle", handshape: "雙手食指伸直（或雙手合圍）", movement: "雙手在空間中畫出一個完整的圓形輪廓。", tip: "空間視覺描繪出圓形。" },
-            "聊天": { word: "聊天、談天", arrow: "double", handshape: "雙手五指微彎掌心相對（或食指交替點動）", movement: "雙手在胸前輕鬆交替開合搖擺，面帶微笑。", tip: "氣氛輕鬆愉快的交談動作。" },
-            "玩": { word: "玩、遊玩", refVocab: "遊戲", arrow: "double", handshape: "雙手拇指與小指伸直（Y手形）", movement: "雙手在胸前同時轉動搖擺，表情開心。", tip: "與『遊戲』同源。" },
-            "抬頭": { word: "抬頭", arrow: "single", handshape: "食指指尖朝上，或頭部實際向上仰起", movement: "眼神與下巴向上抬起望向高處，一手輔助向上比。", tip: "手語中身體與視線方向也是重要語法！" },
-            "看": { word: "看、觀看", arrow: "single", handshape: "單手食指與中指伸直分開（V手形，代表雙眼視線）", movement: "指尖朝向所看的方向（如天空）推進。", tip: "方向性動詞：指尖指向哪裡就是看哪裡。" },
-            "天空": { word: "天空", arrow: "double", handshape: "一手五指併攏手心朝下，置於頭頂上方", movement: "手掌在頭頂上方橫向拂過，眼神往上看。", tip: "指向頭頂上方的廣闊空間。" },
-            "多": { word: "多、很多", arrow: "parallel", handshape: "雙手五指張開微彎，掌心朝上", movement: "雙手在胸前交替上下掂動並向兩側展開，睜大眼睛表示數量龐大。", tip: "表情越驚訝，代表數量越多！" },
-            "真": { word: "真、真是", arrow: "single", handshape: "食指伸直從嘴角（或胸前）向前堅定推出", movement: "手指俐落向前一推，配合用力點頭。", tip: "放句尾加強語氣，如『難忘 真！』。" },
-            "明天": { word: "明天", arrow: "single", handshape: "單手食指伸直（或五指併攏）置於太陽穴旁", movement: "手指從額側向前方劃弧推進，代表未來的一天。", tip: "時間軸：身體前方代表未來。" },
-            "公園": { word: "公園", arrow: "circle", handshape: "先比『公』（八字手形），再比『園』（雙手圍成園區）", movement: "比出『公』後雙手在空間圍出一個寬廣區域。", tip: "公共休閒園區＝公園。" },
-            "東西": { word: "東西、物品", arrow: "parallel", handshape: "一手五指微彎掌心朝上，另一手點指列舉", movement: "手掌在胸前左右微移，表示各種物品。", tip: "常作為疑問句的主題放在句首。" },
-            "需要": { word: "需要", arrow: "parallel", handshape: "單手食指彎曲成鉤狀", movement: "食指在胸前向下勾動兩下，點頭表示必要。", tip: "表達需求或必要性。" },
-            "什麼": { word: "什麼", arrow: "double", handshape: "單手或雙手五指張開，掌心朝上", movement: "手掌在胸前左右輕輕搖晃，搭配皺眉疑問表情。", tip: "疑問詞常放在手語句子最後面。" },
-            "餅乾": { word: "餅乾", arrow: "parallel", handshape: "一手手心朝上，另一手五指微彎（如圓形模具）輕壓", movement: "右手在左手掌心上輕壓兩下，模擬壓製餅乾。", tip: "生活象形手勢。" },
-            "都要": { word: "都要、全部要", arrow: "single", handshape: "先雙手畫圈彙集（都），再食指彎曲向下勾動（要）", movement: "雙手合攏後接『要』的動作並點頭。", tip: "表示列舉的物品缺一不可。" },
-            "帶": { word: "帶、攜帶", arrow: "single", handshape: "雙手五指微彎做拿取物品狀", movement: "雙手從一側拿起物品移向目的地方向。", tip: "隨身攜帶物品前往。" },
-            "做": { word: "做、製作", arrow: "double", handshape: "雙手握拳（或五指微彎），上下交疊", movement: "雙手在胸前交替轉動敲擊兩下，表示動手製作。", tip: "通用動作動詞。" },
-            "會": { word: "會、能夠", arrow: "single", handshape: "一手握拳（或五指併攏）輕拍胸口/點頭", movement: "手掌在胸前向下堅定一按並點頭，表示有能力做到。", tip: "放在動詞後面表示具備某種技能。" },
-            "味道": { word: "味道", arrow: "parallel", handshape: "拇指與食指捏合，置於鼻子與嘴唇前方", movement: "手指在鼻尖與嘴邊輕輕扇動兩下，表現品嚐與聞香。", tip: "結合嗅覺與味覺的表現。" },
-            "極了": { word: "極了、非常", arrow: "single", handshape: "單手比出大拇指（讚）向前推出", movement: "大拇指用力向前一推，臉上露出陶醉讚嘆表情。", tip: "放形容詞後面表示最高程度。" },
-            "你": { word: "你", arrow: "single", handshape: "單手食指伸直", movement: "食指指尖筆直指向對話對象。", tip: "第二人稱代名詞。" },
-            "喜歡": { word: "喜歡", arrow: "single", handshape: "一手五指微彎置於胸口（心臟位置）", movement: "手掌在胸口輕輕向下撫摸並微笑點頭。", tip: "源自內心感到愉悅的動作。" },
-            "喝": { word: "喝", arrow: "single", handshape: "單手比 C 形（握水杯狀）", movement: "手舉向嘴邊做傾倒喝水動作。", tip: "生活模擬動作。" },
-            "茶": { word: "茶", arrow: "circle", handshape: "拇指與食指捏住茶杯蓋/杯耳狀", movement: "手指在另一手掌心上方輕轉兩下並舉向嘴邊。", tip: "模擬品茶的優雅動作。" },
-            "記得": { word: "記得、記住", arrow: "single", handshape: "單手食指伸直點太陽穴，隨即握拳收住", movement: "食指點額側後握拳點頭，表示牢記在腦海裡。", tip: "與『忘記』（手掌在額前張開揮散）相反。" },
-            "擦": { word: "擦（塗抹）", arrow: "parallel", handshape: "單手五指併攏手心朝內", movement: "手掌在臉頰與手臂上輕輕來回塗抹。", tip: "搭配『防曬』表示塗抹防曬乳。" },
-            "還要": { word: "還要、另外要", arrow: "single", handshape: "先比『還/還有』，再比『要』（食指下勾）", movement: "在補充列舉後接『要』的動作。", tip: "提醒除了前面事項外，還需做的事。" },
-            "戴": { word: "戴（戴帽子）", refVocab: "帽子", arrow: "single", handshape: "雙手五指微彎置於頭頂兩側", movement: "雙手從頭頂往下壓戴在頭上。", tip: "依佩戴物品不同，手勢位置也會改變（如戴眼鏡、戴帽子）。" },
-            "裡面": { word: "裡面、內部", arrow: "single", handshape: "一手比 C 形（容器空間），另一手五指併攏", movement: "右手伸入左手圍成的空間裡面。", tip: "空間方位詞。" },
-            "高高": { word: "高高、很高", arrow: "single", handshape: "單手五指併攏手心朝下", movement: "手掌從胸前一路向上高舉過頭，眼神往上看。", tip: "手舉得越高，代表樹木越高大！" },
-            "顏色": { word: "顏色", arrow: "parallel", handshape: "五指張開置於下巴與臉頰前方", movement: "手指在臉頰旁交替輕顫兩下。", tip: "所有色彩詞彙（紅、黃、綠等）的總稱。" },
-            "漂亮": { word: "漂亮", refVocab: "美麗", arrow: "circle", handshape: "手掌五指張開在臉龐前方", movement: "手掌繞臉部畫一圈後比讚，面帶微笑。", tip: "與『美麗』為同義詞。" },
-            "花+那裡": { word: "花+那裡（在花叢那裡）", refVocab: "花朵", arrow: "single", handshape: "先比『花』（五指捏合張開），再食指指向該空間點", movement: "在空間定出花朵位置後，食指點向該處（那裡）。", tip: "符號「+」將事物與空間定位點結合。" },
-            "見底": { word: "見底（清澈見底）", arrow: "single", handshape: "一手手心朝上（溪底），另一手食、中指（視線）向下看透", movement: "視線手勢直接穿透水面指向掌心（溪底）。", tip: "形象表現水很清澈、一眼看到水底。" },
-            "自由自在": { word: "自由自在", arrow: "double", handshape: "雙手雙拳交叉在胸前掙脫開，隨後雙手自然擺動", movement: "雙手向兩側暢快展開並輕鬆搖擺，表情自在微笑。", tip: "無拘無束＋輕鬆自在。" },
-            "上面": { word: "上面", arrow: "single", handshape: "一手手心朝下（基準面），另一手掌心朝下置於其上方", movement: "右手停留在左手背的上方空間。", tip: "空間方位詞，先定基準物（如石頭），再比上方位置。" },
-            "蹲(青蛙跳)": { word: "蹲(青蛙跳)", refVocab: "青蛙", arrow: "single", handshape: "一手拳背當石頭，另一手食、中指彎曲如青蛙腿", movement: "手指先蹲踞在石頭手背上，隨即彈跳向前躍出。", tip: "分類詞動態演出：完整呈現青蛙從蹲坐到跳躍的連續動作！" },
-            "奧妙": { word: "奧妙、神奇", arrow: "circle", handshape: "雙手五指張開微彎置於額頭兩側", movement: "雙手在太陽穴旁交替畫圈並睜大眼睛，表現驚奇深奧。", tip: "表達對大自然神奇現象的讚嘆。" },
-            "學習": { word: "學習", arrow: "parallel", handshape: "一手手心朝上（書本/知識），另一手五指捏合從掌心抓向額頭", movement: "右手從左手掌心抓起知識放入自己頭腦中。", tip: "把書本知識吸收進大腦＝學習。" },
-            "回家": { word: "回家", arrow: "single", handshape: "先比『回』（食指轉向自己），再比『家』（雙手指尖相抵成屋頂）", movement: "手指轉回後雙手搭出屋頂形狀。", tip: "返回＋家＝回家。" },
-            "之前": { word: "之前、以前", arrow: "single", handshape: "一手手掌立起（時間基準點），另一手在基準點後方", movement: "右手在左手掌心後方微點一下，表示時間在該事件之前。", tip: "時間順序標記。" },
-            "整理": { word: "整理、收拾", arrow: "parallel", handshape: "雙手五指張開在胸前由外向內撥攏", movement: "雙手在空間中把散亂物品歸位排齊。", tip: "把環境收拾整齊的動作。" },
-            "必須(點頭的表情)": { word: "必須(點頭的表情)", arrow: "single", handshape: "食指彎曲成鉤狀（或握拳）向下堅定一按", movement: "手勢向下用力一頓，同時配合堅定點頭與認真眼神。", tip: "括號提醒臉部表情必須同步展現肯定與責任感。" },
-            "隨手": { word: "隨手、隨便", arrow: "double", handshape: "單手五指微彎掌心朝下，手腕放鬆", movement: "手腕在身側隨意一甩，表現不經意、不守規矩的樣子。", tip: "搭配『丟 不可』表示不可隨意亂丟。" },
-            "丟": { word: "丟、丟棄", arrow: "single", handshape: "單手五指捏合（拿著垃圾）", movement: "手指從胸前向外一甩張開五指，把東西丟出去。", tip: "方向性動詞，可朝垃圾桶或地上方向比出。" },
-            "樹木": { word: "樹木", refVocab: "大樹", arrow: "parallel", handshape: "單手五指張開朝上，手肘立起（樹幹與樹枝）", movement: "手臂立起在胸前微幅移動，表示各種樹木。", tip: "與『大樹』、『森林』同為植物類手語。" },
-            "隨便": { word: "隨便、任意", arrow: "double", handshape: "雙手五指張開手心朝上，左右交替翻動", movement: "雙手隨意攤開搖晃，表情帶點不以為然。", tip: "在禁止句中強調『不可任意為之』。" },
-            "折": { word: "折（折斷）", arrow: "single", handshape: "雙手握拳並攏（樹枝）", movement: "雙手在胸前同時向內用力一拗折斷。", tip: "模擬把樹枝折斷的動作。" },
-            "不可": { word: "不可、不可以", refVocab: "不可(搖頭的表情)", arrow: "double", handshape: "手掌立起五指併攏，掌心朝前", movement: "手掌在胸前左右快速搖擺兩下，配合搖頭表情。", tip: "禁止詞，放在句尾。" },
-            "動物": { word: "動物", arrow: "double", handshape: "雙手五指微彎如爪狀置於胸前", movement: "雙手在胸前交替向前邁步走動，表現四足動物行走。", tip: "所有動物類詞彙的總稱。" },
-            "一樣": { word: "一樣、相同", arrow: "parallel", handshape: "雙手食指伸直併攏，手心朝下", movement: "雙手食指在胸前平行輕碰兩下。", tip: "表示前後兩件事的規範相同。" },
-            "每個人": { word: "每個人", arrow: "parallel", handshape: "先比『每個』（大拇指立起橫向逐一點過），再比『人』", movement: "拇指從左到右依序點動，代表在場的每一個人。", tip: "強調全體共同的責任。" },
-            "地球": { word: "地球", arrow: "circle", handshape: "雙手五指張開微彎，在胸前抱成大圓球狀", movement: "雙手合圍成球體並微幅轉動，代表地球。", tip: "形象描繪出圓形的地球。" },
-            "健康": { word: "健康", arrow: "single", handshape: "雙手握拳置於胸前（展現強壯體魄）", movement: "雙拳在胸前有力地向下一頓，臉帶精神飽滿笑容。", tip: "象徵身體強健有活力。" },
-            "可以": { word: "可以、能夠", arrow: "parallel", handshape: "一手握拳（或五指併攏），手心朝下", movement: "手勢在胸前向下輕點兩下並微笑點頭。", tip: "放句尾表示達成目標、能夠做到。" }
-        };
+        // 2. 跨冊詞彙解析知識庫（目前為空，匯入的詞彙會以通用格式顯示）
+        const BASE_VOCAB_KNOWLEDGE = [];
+        const EXTRA_LESSON_LEXICON = {};
 
         // =========================================================
         // 多冊書櫃架構 (BOOKSHELF_DATA)：每冊獨立保存元資料與單元，互不覆蓋
         // =========================================================
-        const DEFAULT_BOOK_ID = "default_book_10";
+        const DEFAULT_BOOK_ID = "book_blank";   // 空白起始冊（匯入第一冊教材後自動被取代）
         let BOOKSHELF_DATA = {
             activeBookId: DEFAULT_BOOK_ID,
             books: [
@@ -1675,7 +1125,7 @@
             toggleLessonModal(true);
             const radio = document.querySelector('input[name="import-mode"][value="new_book"]');
             if (radio) radio.checked = true;
-            const nextBookNum = BOOKSHELF_DATA.books.length + 1;
+            const nextBookNum = BOOKSHELF_DATA.books.filter(b => b.lessons.length).length + 1;
             document.getElementById('import-book-badge').value = `教育部部編版教材 第${nextBookNum}冊`;
             document.getElementById('import-book-title').value = "";
             document.getElementById('lesson-paste-textarea').value = "";
@@ -1687,8 +1137,9 @@
             toggleLessonModal(true);
             const radio = document.querySelector('input[name="import-mode"][value="append"]');
             if (radio) radio.checked = true;
-            document.getElementById('import-book-badge').value = BOOK_META.badge;
-            document.getElementById('import-book-title').value = BOOK_META.title;
+            const _isBlank = !LESSONS_DATA.length && getActiveBookObj()?.id === DEFAULT_BOOK_ID;
+            document.getElementById('import-book-badge').value = _isBlank ? '' : BOOK_META.badge;
+            document.getElementById('import-book-title').value = _isBlank ? '' : BOOK_META.title;
             const nextUnitNum = LESSONS_DATA.reduce((m, u) => Math.max(m, u.unit), 0) + 1;
             document.getElementById('lesson-paste-textarea').value = `# 第${nextUnitNum}單元：新單元名稱\n`;
             document.getElementById('lesson-import-report').classList.add('hidden');
@@ -1884,10 +1335,11 @@
 
             VOCAB_DATA.forEach(v => VOCAB_BY_ID.set(v.id, v));
             // 同步更新頁首、頁尾與詞彙庫標題
-            document.title = `${BOOK_META.badge}：${BOOK_META.title}｜互動學習網`;
+            const _blank = !LESSONS_DATA.length && getActiveBookObj()?.id === DEFAULT_BOOK_ID;
+            document.title = _blank ? '臺灣手語互動學習網' : `${BOOK_META.badge}：${BOOK_META.title}｜互動學習網`;
             document.getElementById('header-book-badge').textContent = BOOK_META.badge;
-            document.getElementById('header-main-title').textContent = `${BOOK_META.title}｜臺灣手語互動網`;
-            document.getElementById('footer-book-info').textContent = `內容依據：${BOOK_META.badge}《${BOOK_META.title}》`;
+            document.getElementById('header-main-title').textContent = _blank ? '臺灣手語互動網' : `${BOOK_META.title}｜臺灣手語互動網`;
+            document.getElementById('footer-book-info').textContent = _blank ? '尚未匯入教材，請按「上傳課文」開始' : `內容依據：${BOOK_META.badge}《${BOOK_META.title}》`;
 
             const titleEl = document.getElementById('vocab-library-title');
             if (titleEl) {
@@ -1960,7 +1412,19 @@
 
         function selectReaderUnit(unitNum) {
             const lesson = LESSONS_DATA.find(l => l.unit === unitNum) || LESSONS_DATA[0];
-            if (!lesson) return;
+            if (!lesson) {   // 空白書櫃：顯示匯入提示
+                renderReaderUnitTabs();
+                document.getElementById('reader-unit-badge').textContent = '尚無單元';
+                document.getElementById('reader-unit-title').textContent = '';
+                document.getElementById('reader-sentences-list').innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/50">
+                        <div class="text-4xl mb-3">📚</div>
+                        <p class="font-black text-purple-900 mb-1">目前沒有任何課文</p>
+                        <p class="text-sm text-gray-600 mb-4">請上傳課文檔案，或貼上課文文字，建立第一冊教材。</p>
+                        <button onclick="openNewBookModal()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-sm shadow-sm">上傳課文</button>
+                    </div>`;
+                return;
+            }
             currentUnit = lesson.unit;
             renderReaderUnitTabs();
 
@@ -1976,7 +1440,7 @@
             listEl.innerHTML = lesson.sentences.map((s, idx) => {
                 const tokens = s.tsl.split(/\s+/).filter(Boolean);
                 const renderedTokens = tokens.map(tok => {
-                    const mTok = tok.match(/^([，。！？、：「」『』（）()]*)(.*?)([，。！？、：「」『』]*)$/);
+                    const mTok = tok.match(/^([，。！？、：「」『』]*)(.*?)([，。！？、：「」『』]*)$/);
                     const leadPunct = mTok ? mTok[1] : '';
                     const cleanTok = (mTok ? mTok[2] : tok).replace(/[，。！？、：「」『』]/g, '');
                     const trailPunct = mTok ? mTok[3] : '';
@@ -2080,19 +1544,6 @@
                         <div>
                             <h4 class="text-2xl font-black text-emerald-950 tsl-gloss">${esc(vocab.word)}</h4>
                             ${inspectorImg(vocab)}
-                        </div>
-                        <div class="space-y-2 text-sm">
-                            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                                <div class="font-black text-emerald-900 text-xs mb-0.5"><i class="fa-solid fa-hand mr-1"></i>手形與位置</div>
-                                <p class="text-gray-700">${esc(vocab.handshape)}</p>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
-                                <div class="font-black text-amber-900 text-xs mb-0.5"><i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>動作方向與表情</div>
-                                <p class="text-gray-700">${esc(vocab.movement)}</p>
-                            </div>
-                            <div class="text-xs text-gray-500 bg-gray-50 p-2.5 rounded-xl">
-                                <strong>💡 詞彙解釋與提醒：</strong>${esc(vocab.tip)}
-                            </div>
                         </div>
                     </div>
                 `;
@@ -2886,6 +2337,7 @@
             if (mode === 'new_book') {
                 newUnits.forEach((u, idx) => { u.unit = idx + 1; });
                 const newBookId = 'book_' + Date.now();
+                BOOKSHELF_DATA.books = BOOKSHELF_DATA.books.filter(b => !(b.id === DEFAULT_BOOK_ID && !b.lessons.length));   // 移除空白起始冊
                 BOOKSHELF_DATA.books.push({
                     id: newBookId,
                     meta: { badge: inputBadge, title: inputTitle },
@@ -2896,6 +2348,10 @@
                 jumpToUnit = LESSONS_DATA[0]?.unit || 1;
             } else if (mode === 'append') {
                 const activeBook = getActiveBookObj();
+                if (activeBook.id === DEFAULT_BOOK_ID && !activeBook.lessons.length) {   // 空白起始冊：用輸入的冊名取代
+                    activeBook.meta.badge = inputBadge;
+                    activeBook.meta.title = inputTitle;
+                }
                 const maxUnit = activeBook.lessons.reduce((m, u) => Math.max(m, u.unit), 0);
                 newUnits.forEach((u, idx) => {
                     u.unit = maxUnit + idx + 1;
@@ -2944,37 +2400,6 @@
             updateImgStatBadge();
         }
 
-        async function resetToDefaultBook10() {
-            if (!confirm('確定要還原/重置預設的《第10冊：一起去郊遊》嗎？（書櫃中其他新增的冊別與已上傳圖片都會保留）')) return;
-            const defaultObj = {
-                id: DEFAULT_BOOK_ID,
-                meta: JSON.parse(JSON.stringify(DEFAULT_BOOK_META)),
-                lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS_DATA))
-            };
-            const existIdx = BOOKSHELF_DATA.books.findIndex(b => b.id === DEFAULT_BOOK_ID);
-            if (existIdx >= 0) BOOKSHELF_DATA.books[existIdx] = defaultObj;
-            else BOOKSHELF_DATA.books.unshift(defaultObj);
-
-            BOOKSHELF_DATA.activeBookId = DEFAULT_BOOK_ID;
-            syncActiveBookPointers();
-            vocabFilterUnit = 'all';
-            lastInspected = null;
-            rebuildVocabularyFromLessons();
-            await loadMasteredState();
-            await saveCustomBookState();
-
-            document.getElementById('import-book-badge').value = BOOK_META.badge;
-            document.getElementById('import-book-title').value = BOOK_META.title;
-            document.getElementById('lesson-import-report').classList.add('hidden');
-
-            renderBookshelfUI();
-            renderReaderUnitTabs();
-            selectReaderUnit(1);
-            renderVocabFilterTabs();
-            renderVocabGrid();
-            updateMasteredBadge();
-            updateImgStatBadge();
-        }
 
         // 拖曳上傳課文檔案
         (function () {
