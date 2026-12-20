@@ -1699,19 +1699,6 @@
                             <h4 class="text-2xl font-black text-emerald-950 tsl-gloss">${esc(vocab.word)}</h4>
                             ${inspectorImg(vocab)}
                         </div>
-                        <div class="space-y-2 text-sm">
-                            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                                <div class="font-black text-emerald-900 text-xs mb-0.5"><i class="fa-solid fa-hand mr-1"></i>手形與位置</div>
-                                <p class="text-gray-700">${esc(vocab.handshape)}</p>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
-                                <div class="font-black text-amber-900 text-xs mb-0.5"><i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>動作方向與表情</div>
-                                <p class="text-gray-700">${esc(vocab.movement)}</p>
-                            </div>
-                            <div class="text-xs text-gray-500 bg-gray-50 p-2.5 rounded-xl">
-                                <strong>💡 詞彙解釋與提醒：</strong>${esc(vocab.tip)}
-                            </div>
-                        </div>
                     </div>
                 `;
             }
@@ -2697,11 +2684,7 @@
         function inspectorImg(v) {
             const m = imgMatchFor(v);
             if (m) {
-                const tag = m.how === 'assign'
-                    ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">手動指定</span>`
-                    : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">檔名完全相同</span>`;
-                return `<img src="${m.rec.url}" alt="${esc(v.word)}" decoding="async" class="mt-2 w-full max-h-56 object-contain rounded-2xl border-2 border-emerald-100 bg-white">
-                        <div class="mt-1 flex items-center gap-1.5 text-[11px] text-gray-500">${tag}<span class="truncate" title="${esc(m.rec.src || '')}">圖片：${esc(m.rec.src || m.rec.names[0] || '')}</span></div>`;
+                return `<img src="${m.rec.url}" alt="${esc(v.word)}" decoding="async" class="mt-2 w-full max-h-56 object-contain rounded-2xl border-2 border-emerald-100 bg-white">`;
             }
             return `<button data-act="pick" data-vid="${esc(v.id)}" class="mt-2 px-3 py-1.5 rounded-xl border-2 border-dashed border-sky-300 text-sky-600 text-xs font-bold hover:bg-sky-50"><i class="fa-solid fa-image mr-1"></i>上傳「${esc(v.id)}」的圖片</button>`;
         }
