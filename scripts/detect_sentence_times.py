@@ -11,7 +11,9 @@ def drive_id(url):
     return m.group(1) if m else None
 
 def detect(fid, count):
-    path = f"/tmp/{fid}.mp4"
+    tmpdir = os.path.expanduser("~/workspace/github-work/tmp-video")
+    os.makedirs(tmpdir, exist_ok=True)
+    path = os.path.join(tmpdir, f"{fid}.mp4")
     subprocess.run(["curl","-sL","-o",path,
         f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"], check=True)
     try:
@@ -34,6 +36,7 @@ def detect(fid, count):
             in_seg = False
     # 課文第一次播放 = 最後 count 段之前的那一輪；取第一輪連續 count 段
     # 實務上黃色標記只出現在課文段落，前 count 段即第一次播放
+    segs=[x for x in segs if x>=120]
     return segs[:count] if len(segs) >= count else segs
 
 def main():
