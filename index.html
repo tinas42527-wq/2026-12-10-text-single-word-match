@@ -3532,16 +3532,22 @@
             if (!teacherMode) return; // 學生唯讀：不寫入雲端
             try {
                 showCloudBadge('同步課文中...', true);
+                // Firebase 不接受含 . $ # [ ] / 的鍵名（詞彙標記可能含這些符號），送出前清掉
+                const cloudCopy = JSON.parse(JSON.stringify(BOOKSHELF_DATA));
+                (cloudCopy.books || []).forEach(bk => (bk.lessons || []).forEach(u => (u.sentences || []).forEach(sn => {
+                    if (sn.highlights) Object.keys(sn.highlights).forEach(k => { if (/[.$#[\]/]/.test(k)) delete sn.highlights[k]; });
+                })));
                 const res = await fetch(`${RTDB_URL}/bookshelf.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(BOOKSHELF_DATA)
+                    body: JSON.stringify(cloudCopy)
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 showCloudBadge('雲端已連線', true);
             } catch (e) {
                 console.error('課文同步失敗：', e);
                 showCloudBadge('課文同步失敗', false);
+                alert('課文同步到雲端失敗，重新整理後可能會消失。請截圖告訴小湯圓：' + e.message);
             }
         };
 
