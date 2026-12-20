@@ -2680,6 +2680,33 @@
 
         let lastExtractSkipped = [];
 
+        // 有注音的低年級教材：課文是「手語句（詞彙間有空格）+ 下一行中文翻譯（無空格）」成對出現
+        function extractGlossPairs(rawText) {
+            const lines = rawText.split(/\r?\n/).map(l => cleanTsl(l)).filter(Boolean);
+            const units = new Map();
+            let cur = null;
+            const getUnit = n => { if (!units.has(n)) units.set(n, { unit: n, title: `第 ${n} 單元`, sentences: [] }); return units.get(n); };
+            const cjkOnly = t => (t.match(/[\u3400-\u9fff]/g) || []).join('');
+            for (let i = 0; i < lines.length; i++) {
+                const uh = parseUnitHeaderLine(lines[i]);
+                if (uh) { cur = getUnit(uh.unitNum); if (uh.title) cur.title = uh.title; continue; }
+                const line = lines[i], next = lines[i + 1] || '';
+                const tokens = line.split(/\s+/).filter(Boolean);
+                const spaced = tokens.length >= 2 && tokens.every(t => cjkOnly(t).length <= 4);
+                const nextCompact = next && !/\s/.test(next.trim()) && cjkOnly(next).length >= 3;
+                if (spaced && nextCompact) {
+                    const glossCjk = cjkOnly(line), zhCjk = cjkOnly(next);
+                    const overlap = [...new Set(glossCjk)].filter(c => zhCjk.includes(c)).length;
+                    if (overlap >= Math.min(2, new Set(glossCjk).size)) {
+                        if (!cur) cur = getUnit(1);
+                        cur.sentences.push({ tsl: fixTslPunct(line), zh: next.trim(), highlights: {} });
+                        i++;
+                    }
+                }
+            }
+            return Array.from(units.values()).filter(u => u.sentences.length > 0).sort((a, b) => a.unit - b.unit);
+        }
+
         function smartExtractTextbook(rawText) {
             const rawLines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             const unitMap = new Map();
@@ -2806,14 +2833,14 @@
                 } else if (/\.docx$/i.test(file.name)) {
                     const rawText = await extractTextFromDocx(file);
                     parsedUnits = useSmartFilter ? smartExtractTextbook(rawText) : parseTxtLessons(rawText);
-                    if (!parsedUnits.length) parsedUnits = parseTxtLessons(rawText);
+                    if (!parsedUnits.length) parsedUnits = extractGlossPairs(rawText);
                     if (parsedUnits.length > 0) {
                         document.getElementById('lesson-paste-textarea').value = formatUnitsToEditableText(parsedUnits);
                     }
                 } else if (/\.pdf$/i.test(file.name)) {
                     const rawText = await extractTextFromPdf(file);
                     parsedUnits = useSmartFilter ? smartExtractTextbook(rawText) : parseTxtLessons(rawText);
-                    if (!parsedUnits.length) parsedUnits = parseTxtLessons(rawText);
+                    if (!parsedUnits.length) parsedUnits = extractGlossPairs(rawText);
                     if (parsedUnits.length > 0) {
                         document.getElementById('lesson-paste-textarea').value = formatUnitsToEditableText(parsedUnits);
                     }
