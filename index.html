@@ -1601,21 +1601,21 @@
                 }).join(' ');
 
                 return `
-                    <div id="sentence-card-${idx}" class="p-4 rounded-2xl bg-white border border-emerald-100 hover:border-emerald-300 transition shadow-sm group">
+                    <div id="sentence-card-${idx}" class="relative p-4 rounded-2xl bg-white border border-emerald-100 hover:border-emerald-300 transition shadow-sm group">
                         <div class="flex items-start gap-3">
                             <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center shrink-0 mt-1">${idx + 1}</span>
                             <div class="flex-1 space-y-1.5 min-w-0">
                                 <div class="tsl-gloss text-xl sm:text-2xl font-bold text-gray-900 leading-relaxed">
                                     ${renderedTokens}
                                 </div>
-                                ${s.zh ? `<div class="zh-translation text-sm sm:text-base text-gray-600 font-medium ${showZh ? '' : 'hidden'}">${esc(s.zh)}</div>` : ''}
+                                ${s.zh ? `<div class="zh-translation pr-10 text-sm sm:text-base text-gray-600 font-medium ${showZh ? '' : 'hidden'}">${esc(s.zh)}</div>` : ''}
                                 ${s.note ? `<div class="text-xs text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-lg inline-block mt-1"><i class="fa-solid fa-sparkles mr-1"></i>${esc(s.note)}</div>` : ''}
                             </div>
-                            <div class="sentence-tools-wrap relative shrink-0">
+                            <div class="sentence-tools-wrap absolute right-3 bottom-3 z-20">
                                 <button type="button" onclick="toggleSentenceTools(this, event)" class="sentence-tools-toggle w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-200 text-emerald-800 border border-emerald-200 flex items-center justify-center text-xs transition" title="展開句子工具" aria-label="展開句子工具" aria-expanded="false">
                                     <i class="fa-solid fa-ellipsis"></i>
                                 </button>
-                                <div class="sentence-tools hidden absolute right-0 top-9 z-20 items-center gap-1 p-1 rounded-2xl bg-white/95 border border-emerald-100 shadow-lg" style="display:none">
+                                <div class="sentence-tools hidden absolute right-0 bottom-9 z-20 items-center gap-1 p-1 rounded-2xl bg-white/95 border border-emerald-100 shadow-lg" style="display:none">
                                 <button onclick="moveSentence(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-200 text-emerald-800 border border-emerald-200 flex items-center justify-center text-xs transition ${idx === 0 ? 'opacity-30 cursor-not-allowed' : ''}" title="上移一句">
                                     <i class="fa-solid fa-arrow-up"></i>
                                 </button>
