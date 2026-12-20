@@ -2693,7 +2693,7 @@
                 const line = lines[i], next = lines[i + 1] || '';
                 const tokens = line.split(/\s+/).filter(Boolean);
                 const spaced = tokens.length >= 2 && tokens.every(t => cjkOnly(t).length <= 4);
-                const nextCompact = next && !/\s/.test(next.trim()) && cjkOnly(next).length >= 3;
+                const nextCompact = next && cjkOnly(next).length >= 3 && cjkOnly(next).length <= 30;
                 if (spaced && nextCompact) {
                     const glossCjk = cjkOnly(line), zhCjk = cjkOnly(next);
                     const overlap = [...new Set(glossCjk)].filter(c => zhCjk.includes(c)).length;
@@ -2869,6 +2869,7 @@
                         const ocrText = await ocrPdfText(file, (done, total) => {
                             rp.innerHTML = `🔍 正在辨識第 ${done} / ${total} 頁，請不要關閉視窗…`;
                         });
+                        document.getElementById('lesson-paste-textarea').value = ocrText;
                         const ocrUnits = extractGlossPairs(ocrText);
                         const ocrSent = ocrUnits.reduce((n, u) => n + u.sentences.length, 0);
                         if (ocrSent > totalSent) parsedUnits = ocrUnits;
