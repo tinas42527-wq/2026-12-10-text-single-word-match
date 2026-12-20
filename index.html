@@ -1693,7 +1693,8 @@
         // 將 Google Drive / YouTube 連結轉成可嵌入播放的網址；其他連結回傳空字串（改用新分頁開啟）
         function getVideoEmbedUrl(url) {
             const drive = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
-            if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+            // 用原生播放器直接串流，避免 Drive 預覽頁的大黑邊與裁切問題
+            if (drive) return `https://drive.usercontent.google.com/download?id=${drive[1]}&export=download&confirm=t`;
             const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
             if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
             return '';
@@ -1708,7 +1709,10 @@
                 player.innerHTML = '';
                 if (label) label.textContent = '觀看本單元課文影片';
             } else {
-                player.innerHTML = `<iframe src="${esc(player.dataset.embed || '')}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:1rem;background:#000;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片"></iframe>`;
+                const src = player.dataset.embed || '';
+                player.innerHTML = /drive\.usercontent\.google\.com/.test(src)
+                    ? `<video src="${esc(src)}" controls playsinline preload="metadata" style="width:100%;border-radius:1rem;background:#000;display:block;" title="本單元課文影片"></video>`
+                    : `<iframe src="${esc(src)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:1rem;background:#000;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片"></iframe>`;
                 player.style.display = 'block';
                 if (label) label.textContent = '收合課文影片';
             }
