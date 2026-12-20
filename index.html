@@ -1689,6 +1689,30 @@
         function getCurrentLesson() {
             return LESSONS_DATA.find(l => l.unit === currentUnit) || LESSONS_DATA[0] || null;
         }
+
+        // 將 Google Drive / YouTube 連結轉成可嵌入播放的網址；其他連結回傳空字串（改用新分頁開啟）
+        function getVideoEmbedUrl(url) {
+            const drive = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+            if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+            const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+            return '';
+        }
+        function toggleUnitVideoPlayer() {
+            const player = document.getElementById('unit-video-player');
+            const label = document.getElementById('unit-video-toggle-label');
+            if (!player) return;
+            const open = player.style.display !== 'none' && player.innerHTML !== '';
+            if (open) {
+                player.style.display = 'none';
+                player.innerHTML = '';
+                if (label) label.textContent = '觀看本單元課文影片';
+            } else {
+                player.innerHTML = `<iframe src="${esc(player.dataset.embed || '')}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:1rem;background:#000;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片"></iframe>`;
+                player.style.display = 'block';
+                if (label) label.textContent = '收合課文影片';
+            }
+        }
         function renderUnitVideo() {
             const area = document.getElementById('unit-video-area');
             if (!area) return;
@@ -1697,7 +1721,13 @@
             const valid = /^https?:\/\//i.test(url);
             let html = '';
             if (valid) {
-                html += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;text-decoration:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;"><i class="fa-solid fa-circle-play"></i> 觀看本單元課文影片</a>`;
+                const embed = getVideoEmbedUrl(url);
+                if (embed) {
+                    html += `<button onclick="toggleUnitVideoPlayer()" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;border:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;cursor:pointer;"><i class="fa-solid fa-circle-play"></i> <span id="unit-video-toggle-label">觀看本單元課文影片</span></button>`;
+                    html += `<div id="unit-video-player" data-embed="${esc(embed)}" style="display:none;margin-top:.7rem;"></div>`;
+                } else {
+                    html += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;text-decoration:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;"><i class="fa-solid fa-circle-play"></i> 觀看本單元課文影片</a>`;
+                }
             }
             html += `<button data-teacher-only onclick="editUnitVideo()" style="margin-left:.5rem;padding:.55rem .9rem;border-radius:1rem;background:#fff7ed;border:2px dashed #fdba74;color:#9a3412;font-weight:700;font-size:.8rem;">${valid ? '修改影片連結' : '＋ 設定課文影片連結'}</button>`;
             html += `<div id="unit-video-editor" style="display:none;margin-top:.6rem;"></div>`;
