@@ -344,6 +344,7 @@
         body.readonly-mode .sentence-tools-wrap,
         body.readonly-mode [data-act="pick"],
         body.readonly-mode [data-act="unlink"],
+        body.readonly-mode [data-teacher-only],
         body.readonly-mode [data-act="del-img"] {
             display: none !important;
         }
@@ -477,6 +478,9 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- 本單元課文影片（教育部教材影片連結，教師設定、學生觀看） -->
+                    <div id="unit-video-area" class="mb-4"></div>
 
                     <!-- 提示小語 -->
                     <div class="mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 flex items-center gap-2">
@@ -1575,6 +1579,7 @@
             if (label) label.textContent = teacherMode ? '鎖定' : '教師';
             const btn = document.getElementById('teacher-mode-btn');
             if (btn) btn.title = teacherMode ? '目前為教師編輯模式，點此回到學生唯讀' : '教師輸入密碼後可編輯內容';
+            if (typeof renderUnitVideo === 'function') renderUnitVideo();
             if (!teacherMode) {
                 const pairTab = document.getElementById('tab-pair');
                 if (pairTab && !pairTab.classList.contains('hidden')) switchTab('reader');
@@ -1679,6 +1684,57 @@
             });
         });
 
+
+        // ===== 每單元課文影片連結 =====
+        function getCurrentLesson() {
+            return LESSONS_DATA.find(l => l.unit === currentUnit) || LESSONS_DATA[0] || null;
+        }
+        function renderUnitVideo() {
+            const area = document.getElementById('unit-video-area');
+            if (!area) return;
+            const lesson = getCurrentLesson();
+            const url = lesson && typeof lesson.videoUrl === 'string' ? lesson.videoUrl.trim() : '';
+            const valid = /^https?:\/\//i.test(url);
+            let html = '';
+            if (valid) {
+                html += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;text-decoration:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;"><i class="fa-solid fa-circle-play"></i> 觀看本單元課文影片</a>`;
+            }
+            html += `<button data-teacher-only onclick="editUnitVideo()" style="margin-left:.5rem;padding:.55rem .9rem;border-radius:1rem;background:#fff7ed;border:2px dashed #fdba74;color:#9a3412;font-weight:700;font-size:.8rem;">${valid ? '修改影片連結' : '＋ 設定課文影片連結'}</button>`;
+            html += `<div id="unit-video-editor" style="display:none;margin-top:.6rem;"></div>`;
+            area.innerHTML = html;
+        }
+        function editUnitVideo() {
+            if (!teacherMode) return;
+            const lesson = getCurrentLesson();
+            const editor = document.getElementById('unit-video-editor');
+            if (!lesson || !editor) return;
+            const current = typeof lesson.videoUrl === 'string' ? lesson.videoUrl : '';
+            editor.style.display = 'block';
+            editor.innerHTML = `
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">
+                    <input id="unit-video-input" type="url" value="${esc(current)}" placeholder="貼上教育部課文影片連結（https://...），留空則移除"
+                        style="flex:1;min-width:220px;box-sizing:border-box;padding:.6rem .8rem;border:2px solid #fdba74;border-radius:.9rem;font-size:.9rem;outline:none;">
+                    <button onclick="saveUnitVideo()" style="padding:.6rem 1rem;border-radius:.9rem;background:#059669;color:#fff;font-weight:900;">儲存</button>
+                    <button onclick="renderUnitVideo()" style="padding:.6rem 1rem;border-radius:.9rem;background:#f3f4f6;color:#374151;font-weight:700;">取消</button>
+                </div>`;
+            const input = document.getElementById('unit-video-input');
+            if (input) input.focus();
+        }
+        async function saveUnitVideo() {
+            if (!teacherMode) return;
+            const lesson = getCurrentLesson();
+            const input = document.getElementById('unit-video-input');
+            if (!lesson || !input) return;
+            const url = input.value.trim();
+            if (url && !/^https?:\/\//i.test(url)) {
+                alert('連結格式不正確，請貼上以 https:// 開頭的影片連結。');
+                return;
+            }
+            if (url) lesson.videoUrl = url; else delete lesson.videoUrl;
+            await saveCustomBookState();
+            renderUnitVideo();
+        }
+
         function selectReaderUnit(unitNum) {
             const lesson = LESSONS_DATA.find(l => l.unit === unitNum) || LESSONS_DATA[0];
             if (!lesson) return;
@@ -1692,6 +1748,7 @@
                 || /[|｜]/.test(cleanTitle);
             document.getElementById('reader-unit-badge').textContent = cnUnitLabel;
             document.getElementById('reader-unit-title').textContent = isRedundantTitle ? '' : cleanTitle;
+            renderUnitVideo();
 
             const listEl = document.getElementById('reader-sentences-list');
             listEl.innerHTML = lesson.sentences.map((s, idx) => {
