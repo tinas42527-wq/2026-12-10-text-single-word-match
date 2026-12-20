@@ -2806,12 +2806,14 @@
                 } else if (/\.docx$/i.test(file.name)) {
                     const rawText = await extractTextFromDocx(file);
                     parsedUnits = useSmartFilter ? smartExtractTextbook(rawText) : parseTxtLessons(rawText);
+                    if (!parsedUnits.length) parsedUnits = parseTxtLessons(rawText);
                     if (parsedUnits.length > 0) {
                         document.getElementById('lesson-paste-textarea').value = formatUnitsToEditableText(parsedUnits);
                     }
                 } else if (/\.pdf$/i.test(file.name)) {
                     const rawText = await extractTextFromPdf(file);
                     parsedUnits = useSmartFilter ? smartExtractTextbook(rawText) : parseTxtLessons(rawText);
+                    if (!parsedUnits.length) parsedUnits = parseTxtLessons(rawText);
                     if (parsedUnits.length > 0) {
                         document.getElementById('lesson-paste-textarea').value = formatUnitsToEditableText(parsedUnits);
                     }
