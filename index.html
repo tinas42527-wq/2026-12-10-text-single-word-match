@@ -2806,6 +2806,27 @@
             }).join('\n\n');
         }
 
+        async function ocrPdfText(file, onProgress) {
+            await ensurePdfJs();
+            if (typeof Tesseract === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+            const worker = await Tesseract.createWorker('chi_tra');
+            const out = [];
+            for (let n = 1; n <= pdf.numPages; n++) {
+                if (onProgress) onProgress(n, pdf.numPages);
+                const page = await pdf.getPage(n);
+                const viewport = page.getViewport({ scale: 2 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width; canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                const { data } = await worker.recognize(canvas);
+                out.push(data.text || '');
+            }
+            await worker.terminate();
+            return out.join('\n');
+        }
+
         async function handleLessonFile(file) {
             if (!file) return;
             const rp = document.getElementById('lesson-import-report');
@@ -2841,6 +2862,17 @@
                     const rawText = await extractTextFromPdf(file);
                     parsedUnits = useSmartFilter ? smartExtractTextbook(rawText) : parseTxtLessons(rawText);
                     if (!parsedUnits.length) parsedUnits = extractGlossPairs(rawText);
+                    const totalSent = parsedUnits.reduce((n, u) => n + u.sentences.length, 0);
+                    if (totalSent < 10) {
+                        // 掃描圖片型 PDF（低年級有注音冊別）：逐頁 OCR 後再擷取課文
+                        rp.innerHTML = '🔍 這是掃描圖片型 PDF，正在逐頁辨識文字（OCR），頁數多時需要幾分鐘，請不要關閉視窗…';
+                        const ocrText = await ocrPdfText(file, (done, total) => {
+                            rp.innerHTML = `🔍 正在辨識第 ${done} / ${total} 頁，請不要關閉視窗…`;
+                        });
+                        const ocrUnits = extractGlossPairs(ocrText);
+                        const ocrSent = ocrUnits.reduce((n, u) => n + u.sentences.length, 0);
+                        if (ocrSent > totalSent) parsedUnits = ocrUnits;
+                    }
                     if (parsedUnits.length > 0) {
                         document.getElementById('lesson-paste-textarea').value = formatUnitsToEditableText(parsedUnits);
                     }
