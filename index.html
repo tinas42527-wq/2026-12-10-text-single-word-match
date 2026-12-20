@@ -1597,11 +1597,11 @@
             const q = quizState.qs[quizState.idx];
             quizState.answered = false;
             let prompt = '';
-            if (q.type === 'img2zh') prompt = `<div style="font-weight:900;margin-bottom:.8rem;">這張圖片的手語詞彙是？</div><div style="position:relative;max-width:300px;margin:0 auto;overflow:hidden;border-radius:1rem;border:2px solid #d1fae5;"><img src="${getImgUrlForVocab(q.answer)}" style="width:100%;display:block;"><span style="position:absolute;left:0;top:8%;width:42%;height:42%;background:#fff;"></span></div>`;
+            if (q.type === 'img2zh') prompt = `<div style="font-weight:900;margin-bottom:.8rem;">這張圖片的手語詞彙是？</div><div style="position:relative;max-width:300px;margin:0 auto;overflow:hidden;border-radius:1rem;border:2px solid #d1fae5;"><img src="${getImgUrlForVocab(q.answer)}" style="width:100%;display:block;"></div>`;
             else if (q.type === 'zh2img') prompt = `<div style="font-weight:900;margin-bottom:.8rem;">「${esc(q.answer.id)}」的手語圖片是哪一張？</div>`;
             else prompt = `<div style="font-weight:900;margin-bottom:.8rem;">句子挖空：選出正確詞彙</div><div style="font-size:1.25rem;font-weight:700;line-height:1.8;">${esc(q.cloze.tsl.replace(q.answer.id, '＿＿＿'))}</div><div style="color:#6b7280;font-size:.9rem;">${esc(q.cloze.zh || '')}</div>`;
             const opts = q.options.map((o, i) => q.type === 'zh2img'
-                ? `<button data-quiz-opt="${i}" onclick="answerQuiz(${i})" style="border:2px solid #d1fae5;border-radius:1rem;padding:.4rem;background:#fff;cursor:pointer;"><span style="position:relative;display:block;overflow:hidden;border-radius:.7rem;"><img src="${getImgUrlForVocab(o)}" style="width:100%;display:block;"><span style="position:absolute;left:0;top:8%;width:42%;height:42%;background:#fff;"></span></span></button>`
+                ? `<button data-quiz-opt="${i}" onclick="answerQuiz(${i})" style="border:2px solid #d1fae5;border-radius:1rem;padding:.4rem;background:#fff;cursor:pointer;"><span style="position:relative;display:block;overflow:hidden;border-radius:.7rem;"><img src="${getImgUrlForVocab(o)}" style="width:100%;display:block;"></span></button>`
                 : `<button data-quiz-opt="${i}" onclick="answerQuiz(${i})" style="border:2px solid #d1fae5;border-radius:1rem;padding:.9rem;background:#fff;cursor:pointer;font-weight:900;font-size:1.05rem;">${esc(o.id)}</button>`).join('');
             document.getElementById('quiz-area').innerHTML = `
                 <div style="display:flex;justify-content:space-between;color:#6b7280;font-size:.85rem;font-weight:700;margin-bottom:.8rem;"><span>第 ${quizState.idx + 1} / ${quizState.qs.length} 題</span><span>答對 ${quizState.score}</span></div>
