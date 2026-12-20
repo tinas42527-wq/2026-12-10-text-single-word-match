@@ -1694,7 +1694,7 @@
         function getVideoEmbedUrl(url) {
             const drive = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
             // 用原生播放器直接串流，避免 Drive 預覽頁的大黑邊與裁切問題
-            if (drive) return `https://drive.usercontent.google.com/download?id=${drive[1]}&export=download&confirm=t`;
+            if (drive) return `https://drive.usercontent.google.com/download?id=${drive[1]}&export=view`;
             const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
             if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
             return '';
