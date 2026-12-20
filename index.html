@@ -1869,6 +1869,16 @@
                 </div>`;
             }, dur * 1000);
         }
+        function playUnitVideoFromStart() {
+            const player = document.getElementById('unit-video-player');
+            if (!player) return;
+            clearTimeout(window._sentenceStopTimer);
+            const src = (player.dataset.embed || '').split('#')[0];
+            player.innerHTML = `<div style="position:relative;overflow:hidden;border-radius:1rem;background:#000;aspect-ratio:4/3;"><iframe src="${esc(src)}" style="position:absolute;left:0;top:0;width:300%;height:300%;border:0;background:#000;transform:scale(0.3333);transform-origin:top left;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片"></iframe></div>`;
+            player.style.display = 'block';
+            const label = document.getElementById('unit-video-toggle-label');
+            if (label) label.textContent = '收合課文影片';
+        }
         function toggleUnitVideoPlayer() {
             const player = document.getElementById('unit-video-player');
             const label = document.getElementById('unit-video-toggle-label');
@@ -1899,6 +1909,7 @@
                 const embed = getVideoEmbedUrl(url);
                 if (embed) {
                     html += `<button onclick="toggleUnitVideoPlayer()" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;border:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;cursor:pointer;"><i class="fa-solid fa-circle-play"></i> <span id="unit-video-toggle-label">觀看本單元課文影片</span></button>`;
+                    html += ` <button onclick="playUnitVideoFromStart()" style="display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:#dc2626;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;border:2px solid #dc2626;font-size:.95rem;cursor:pointer;">⏮ 從頭播放</button>`;
                     html += `<div id="unit-video-player" data-embed="${esc(embed)}" style="display:none;margin-top:.7rem;"></div>`;
                 } else {
                     html += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;text-decoration:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;"><i class="fa-solid fa-circle-play"></i> 觀看本單元課文影片</a>`;
