@@ -2953,7 +2953,7 @@
         let imgSeq = 0;
 
         const INVIS_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u00AD\uE000-\uF8FF\uFE00-\uFE0F\uFFFC\uFFFD]/g;
-        const cleanTsl = t => String(t ?? '').replace(INVIS_RE, '').replace(/[\u00A0\u3000]/g, ' ').replace(/\s+/g, ' ').trim();
+        const cleanTsl = t => String(t ?? '').replace(/[\u3105-\u312F\u31A0-\u31BF\u02C9\u02CA\u02C7\u02CB\u02D9]/g, '').replace(INVIS_RE, '').replace(/[\u00A0\u3000]/g, ' ').replace(/\s+/g, ' ').trim();
         const fixTslPunct = t => String(t ?? '').replace(/([，。！？、：；])(?=[^\s，。！？、：；」』）)])/g, '$1 ');
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const newImgId = () => 'i' + Date.now().toString(36) + (imgSeq++).toString(36) + Math.random().toString(36).slice(2, 6);
