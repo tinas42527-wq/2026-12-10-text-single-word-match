@@ -578,7 +578,7 @@
         <section id="tab-quiz" class="tab-content hidden space-y-6">
             <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border-2 border-emerald-100">
                 <h2 class="text-xl sm:text-2xl font-black text-gray-800">手語測驗</h2>
-                <p class="text-sm text-gray-500 mt-0.5">看圖片選中文、看中文選圖片、句子挖空。答錯的會收集起來重練。</p>
+                <p class="text-sm text-gray-500 mt-0.5">看圖片選中文、看中文選圖片。答錯的會收集起來重練。</p>
                 <div id="quiz-area" style="margin-top:1rem;"></div>
             </div>
         </section>
@@ -1580,7 +1580,6 @@
             for (const lesson of LESSONS_DATA) for (const s of lesson.sentences) {
                 if (s.highlights && s.highlights[v.id]) { cloze = { tsl: s.tsl, zh: s.zh }; break; }
             }
-            if (cloze) types.push('cloze');
             const type = types[Math.floor(Math.random() * types.length)];
             const others = shuffleArr(pool.filter(x => x.id !== v.id)).slice(0, 3);
             const options = shuffleArr([v, ...others]);
