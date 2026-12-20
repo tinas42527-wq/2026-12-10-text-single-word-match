@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">臺灣手語第10冊：一起去郊遊｜互動學習網</title>
+    <title id="page-title">臺灣手語第10冊：妹妹過生日｜互動學習網</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -314,7 +314,7 @@
     <header class="bg-white/95 border-b-2 border-emerald-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-                <!-- 品牌標題與郊遊自然 SVG 圖示 -->
+                <!-- 品牌標題與自然 SVG 圖示 -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('reader')">
                         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md border-2 border-white animate-gentle-bounce">
@@ -331,7 +331,7 @@
                                 <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-300 rounded-full pl-2.5 pr-1.5 py-0.5 shadow-xs" onclick="event.stopPropagation()">
                                     <i class="fa-solid fa-book-bookmark text-emerald-700 text-xs"></i>
                                     <select id="bookshelf-switcher" onchange="switchBook(this.value)" title="切換教材冊別（各冊獨立保存、互不覆蓋）" class="bg-transparent text-xs font-black text-emerald-900 focus:outline-none cursor-pointer pr-1 max-w-[220px] sm:max-w-[280px] truncate">
-                                        <option value="default_book_10">教育部部編版教材 第10冊：一起去郊遊</option>
+                                        <option value="default_book_10">教育部部編版教材 第10冊：妹妹過生日</option>
                                     </select>
                                     <button onclick="openNewBookModal()" title="新增新冊別（不覆蓋現有冊別）" class="px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black transition flex items-center gap-0.5">
                                         <i class="fa-solid fa-plus"></i> 新冊
@@ -340,7 +340,7 @@
                                 <span id="header-book-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">教育部部編版教材 第10冊</span>
                                 <span id="header-progress-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">熟練詞彙: 0/0</span>
                             </div>
-                            <h1 id="header-main-title" class="text-xl sm:text-2xl font-black text-emerald-950 tracking-tight">一起去郊遊｜臺灣手語互動網</h1>
+                            <h1 id="header-main-title" class="text-xl sm:text-2xl font-black text-emerald-950 tracking-tight">妹妹過生日｜臺灣手語互動網</h1>
                         </div>
                     </div>
 
@@ -411,7 +411,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-dashed border-emerald-200">
                         <div class="flex items-center gap-3">
                             <span id="reader-unit-badge" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-sm shadow-sm">第 1 單元</span>
-                            <h3 id="reader-unit-title" class="text-xl sm:text-2xl font-black text-emerald-950">週末去郊遊</h3>
+                            <h3 id="reader-unit-title" class="text-xl sm:text-2xl font-black text-emerald-950">第 1 單元</h3>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <button onclick="openSentenceEditor(-1)" class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-xs flex items-center gap-1 transition" title="在此單元新增一筆手語課文句子">
@@ -664,7 +664,7 @@
                                 <td class="p-3 text-center font-bold text-rose-600 text-lg">⇉</td>
                                 <td class="p-3 font-bold">平行箭頭</td>
                                 <td class="p-3 text-gray-600">用在手語圖片中，表示手勢同方向的重複移動。</td>
-                                <td class="p-3 text-gray-600">如「郊遊」、「水果」的重複輕點。</td>
+                                <td class="p-3 text-gray-600">如「生日」、「水果」的重複輕點。</td>
                             </tr>
                             <tr>
                                 <td class="p-3 text-center font-bold text-rose-600 text-lg">⇄</td>
@@ -701,7 +701,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-black text-purple-900 mb-1">教材主標題</label>
-                        <input type="text" id="import-book-title" value="一起去郊遊" placeholder="例如：快樂上學去" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm font-bold bg-white focus:outline-none focus:border-purple-500">
+                        <input type="text" id="import-book-title" value="妹妹過生日" placeholder="例如：快樂上學去" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm font-bold bg-white focus:outline-none focus:border-purple-500">
                     </div>
                     <div class="sm:col-span-2 flex flex-wrap items-center gap-4 pt-1">
                         <span class="text-xs font-black text-purple-900">儲存位置（不覆蓋原資料）：</span>
@@ -778,9 +778,6 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t-2 border-purple-100 bg-gray-50">
-                <button onclick="resetToDefaultBook10()" class="px-3.5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs sm:text-sm font-bold transition">
-                    <i class="fa-solid fa-rotate-left mr-1"></i>還原/重置預設第10冊
-                </button>
                 <div class="flex gap-2">
                     <button onclick="toggleLessonModal(false)" class="px-4 py-2 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 text-sm font-bold">關閉</button>
                     <button onclick="applyPastedLessons()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-black shadow-sm transition">
@@ -836,7 +833,7 @@
     <!-- 頁尾 -->
     <footer class="bg-white border-t border-emerald-200 py-5 mt-12 text-center text-xs text-gray-500">
         <div class="max-w-7xl mx-auto px-4">
-            <p id="footer-book-info" class="font-bold text-gray-700">內容依據：教育部《臺灣手語部編版教材 第十冊：一起去郊遊（學習階段 IV）》</p>
+            <p id="footer-book-info" class="font-bold text-gray-700">內容依據：教育部《臺灣手語部編版教材 第十冊：妹妹過生日》</p>
             <p class="mt-1">專為臺灣手語教學、課堂互動與自主學習設計｜看見差異・孕育同理・共好社會</p>
         </div>
     </footer>
@@ -852,7 +849,7 @@
                 <div id="img-dropzone" class="rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/60 p-6 text-center cursor-pointer hover:bg-sky-50 transition" onclick="document.getElementById('img-file-input').click()">
                     <i class="fa-solid fa-cloud-arrow-up text-3xl text-sky-500 mb-2"></i>
                     <div class="font-black text-sky-900">把多張圖片或 ZIP 拖進來，或點這裡選檔</div>
-                    <div class="text-xs text-gray-600 mt-1 leading-relaxed"><strong>只比對檔名中的「中文字」</strong>，須與課文詞彙的中文完全相同才會自動配對（忽略副檔名、注音、英文、數字與符號），例如「012_郊遊.png」對「郊遊」；「不可(搖頭的表情)」與「不可」不同。對不到的圖片不會亂配，會列在下方供手動指定。</div>
+                    <div class="text-xs text-gray-600 mt-1 leading-relaxed"><strong>只比對檔名中的「中文字」</strong>，須與課文詞彙的中文完全相同才會自動配對（忽略副檔名、注音、英文、數字與符號），例如「012_生日.png」對「生日」；「不可(搖頭的表情)」與「不可」不同。對不到的圖片不會亂配，會列在下方供手動指定。</div>
                     <input id="img-file-input" type="file" multiple accept="image/*,.zip" class="hidden" onchange="handleImgFiles(this.files); this.value=''">
                 </div>
                 <div id="img-legacy-box" class="hidden text-xs px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex flex-wrap items-center justify-between gap-2">
@@ -900,380 +897,15 @@
         })();
 
         // ---------------------------------------------------------
-        // 1. 預設第10冊課文資料庫 (可隨時透過上傳功能替換或追加)
+        // 1. 預設第10冊設定：教育部教材第10冊為《妹妹過生日》。
+        //    不內建任何課文，課文由使用者匯入／雲端書櫃載入。
         // ---------------------------------------------------------
         const DEFAULT_BOOK_META = {
             badge: "教育部部編版教材 第10冊",
-            title: "一起去郊遊"
+            title: "妹妹過生日"
         };
 
-        const DEFAULT_LESSONS_DATA = [
-            {
-                unit: 1,
-                title: "週末去郊遊",
-                subtitle: "規劃郊遊行程、交通方式與天氣狀況表達",
-                sentences: [
-                    {
-                        tsl: "這 星期六 天氣 晴朗 涼爽，",
-                        zh: "這個星期六天氣晴朗又涼爽，",
-                        highlights: {
-                            "晴朗": { type: "vocab", ref: "晴朗" },
-                            "涼爽": { type: "vocab", ref: "涼爽" }
-                        },
-                        note: "語序解析：時間詞「這 星期六」放在句首，接著描述天氣狀態。"
-                    },
-                    {
-                        tsl: "我們 全家 一起 去 郊遊。",
-                        zh: "我們全家人要一起去郊遊。",
-                        highlights: {
-                            "郊遊": { type: "vocab", ref: "郊遊" }
-                        }
-                    },
-                    {
-                        tsl: "除了 爸爸 媽媽 我 以外，",
-                        zh: "除了爸爸、媽媽和我以外，",
-                        highlights: {
-                            "除了": { type: "grammar", title: "句型：除了 + A + 以外，還有 + B", desc: "「除了」與「以外」包夾已知成員，用來補充說明還有其他人一起參與。" },
-                            "以外": { type: "vocab", ref: "以外" }
-                        },
-                        note: "語法重點：使用「除了……以外」框住對象，手勢由一側劃向另一側。"
-                    },
-                    {
-                        tsl: "還有 爺爺 奶奶 一起 去。",
-                        zh: "還有爺爺和奶奶也一起去。",
-                        highlights: {
-                            "還有": { type: "vocab", ref: "還有" }
-                        }
-                    },
-                    {
-                        tsl: "陽明山 怎麼 去？",
-                        zh: "陽明山要怎麼去呢？",
-                        highlights: {
-                            "怎麼": { type: "vocab", ref: "怎麼" }
-                        },
-                        note: "疑問詞「怎麼」放句尾，且必須搭配皺眉、微歪頭的疑問表情。"
-                    },
-                    {
-                        tsl: "爸爸 開車 載 我們 去，",
-                        zh: "爸爸開車載我們去，",
-                        highlights: {
-                            "開車": { type: "vocab", ref: "開車" },
-                            "載": { type: "vocab", ref: "載" }
-                        }
-                    },
-                    {
-                        tsl: "時間 大約 一 小時 到。",
-                        zh: "車程大約一個小時就到了。",
-                        highlights: {
-                            "大約": { type: "vocab", ref: "大約" }
-                        }
-                    },
-                    {
-                        tsl: "沿途 風景 美麗 很，",
-                        zh: "沿途的風景非常美麗，",
-                        highlights: {
-                            "風景": { type: "vocab", ref: "風景" },
-                            "美麗": { type: "vocab", ref: "美麗" }
-                        },
-                        note: "程度副詞「很」放在形容詞「美麗」後面，且表情要展現讚嘆感。"
-                    },
-                    {
-                        tsl: "我 照相 拍++ 留下 紀念。",
-                        zh: "我一直拍照留下紀念。",
-                        highlights: {
-                            "照相": { type: "vocab", ref: "照相" },
-                            "紀念": { type: "vocab", ref: "紀念" }
-                        },
-                        note: "標記符號「++」：表示重複按快門拍照的動作。"
-                    }
-                ]
-            },
-            {
-                unit: 2,
-                title: "露營真好玩",
-                subtitle: "搭帳篷、營火晚會與戶外活動空間表達",
-                sentences: [
-                    {
-                        tsl: "今天 我們 班 一起 去 露營，",
-                        zh: "今天我們班上一起去露營，",
-                        highlights: {
-                            "露營": { type: "vocab", ref: "露營" }
-                        }
-                    },
-                    {
-                        tsl: "草地+那裡 大家 合作 帳篷 搭。",
-                        zh: "大家在草地上一起合作搭帳篷。",
-                        highlights: {
-                            "草地+那裡": { type: "grammar", title: "符號「+」：空間定位標記", desc: "先比「草地」，接著用指示手勢「那裡」在空間定出位置，後續動作（搭帳篷）就在該空間進行。" },
-                            "合作": { type: "vocab", ref: "合作" },
-                            "帳篷": { type: "vocab", ref: "帳篷" }
-                        }
-                    },
-                    {
-                        tsl: "有的 人 負責 烤肉，",
-                        zh: "有的人負責烤肉，",
-                        highlights: {
-                            "負責": { type: "vocab", ref: "負責" },
-                            "烤肉": { type: "vocab", ref: "烤肉" }
-                        }
-                    },
-                    {
-                        tsl: "有的 人 負責 洗 蔬菜 水果++。",
-                        zh: "有的人負責洗蔬菜和各種水果。",
-                        highlights: {
-                            "蔬菜": { type: "vocab", ref: "蔬菜" },
-                            "水果++": { type: "vocab", ref: "水果" }
-                        }
-                    },
-                    {
-                        tsl: "晚上 營火 點燃，",
-                        zh: "到了晚上點燃營火，",
-                        highlights: {
-                            "營火": { type: "vocab", ref: "營火" }
-                        }
-                    },
-                    {
-                        tsl: "大家 圍成 圓圈 聊天 玩 遊戲。",
-                        zh: "大家圍成一圈聊天、玩遊戲。",
-                        highlights: {
-                            "圍成": { type: "vocab", ref: "圍成" },
-                            "遊戲": { type: "vocab", ref: "遊戲" }
-                        }
-                    },
-                    {
-                        tsl: "抬頭 看 天空，星星 亮晶晶 多 很，",
-                        zh: "抬頭看天空，星星閃亮又非常多，",
-                        highlights: {
-                            "星星": { type: "vocab", ref: "星星" },
-                            "亮晶晶": { type: "vocab", ref: "亮晶晶" }
-                        }
-                    },
-                    {
-                        tsl: "露營 經驗 這 難忘 真！",
-                        zh: "這次的露營經驗真是難忘！",
-                        highlights: {
-                            "經驗": { type: "vocab", ref: "經驗" },
-                            "難忘": { type: "vocab", ref: "難忘" }
-                        }
-                    }
-                ]
-            },
-            {
-                unit: 3,
-                title: "野餐準備什麼",
-                subtitle: "物品清點、分工準備與詢問喜好",
-                sentences: [
-                    {
-                        tsl: "明天 去 公園 野餐，",
-                        zh: "明天要去公園野餐，",
-                        highlights: {
-                            "野餐": { type: "vocab", ref: "野餐" }
-                        }
-                    },
-                    {
-                        tsl: "東西 需要 準備 什麼？",
-                        zh: "需要準備什麼東西呢？",
-                        highlights: {
-                            "準備": { type: "vocab", ref: "準備" }
-                        },
-                        note: "語序解析：受詞「東西」前置，疑問詞「什麼」放在句尾。"
-                    },
-                    {
-                        tsl: "野餐墊 飲料 麵包 餅乾 都要 帶。",
-                        zh: "野餐墊、飲料、麵包和餅乾都要帶。",
-                        highlights: {
-                            "野餐墊": { type: "vocab", ref: "野餐墊" },
-                            "飲料": { type: "vocab", ref: "飲料" },
-                            "麵包": { type: "vocab", ref: "麵包" }
-                        }
-                    },
-                    {
-                        tsl: "三明治 我 自己 做 會，",
-                        zh: "我會自己做三明治，",
-                        highlights: {
-                            "三明治": { type: "vocab", ref: "三明治" },
-                            "自己": { type: "vocab", ref: "自己" }
-                        }
-                    },
-                    {
-                        tsl: "味道 美味 極了！",
-                        zh: "味道美味極了！",
-                        highlights: {
-                            "美味": { type: "vocab", ref: "美味" }
-                        }
-                    },
-                    {
-                        tsl: "你 喜歡 喝 果汁 還是 茶？",
-                        zh: "你喜歡喝果汁還是茶？",
-                        highlights: {
-                            "果汁": { type: "vocab", ref: "果汁" },
-                            "還是": { type: "grammar", title: "選擇疑問句「A 還是 B」", desc: "比出「還是」（雙手交替點選）時，身體與視線可略微左右區分兩個選項。" }
-                        }
-                    },
-                    {
-                        tsl: "我 只有 喝 白開水，",
-                        zh: "我只喝白開水，",
-                        highlights: {
-                            "只有": { type: "vocab", ref: "只有" },
-                            "白開水": { type: "vocab", ref: "白開水" }
-                        },
-                        note: "副詞「只有」放在動詞「喝」的前面，表示限定範圍。"
-                    },
-                    {
-                        tsl: "記得 防曬 擦 還要 帽子 戴。",
-                        zh: "記得要擦防曬乳，還要戴帽子。",
-                        highlights: {
-                            "防曬": { type: "vocab", ref: "防曬" },
-                            "帽子": { type: "vocab", ref: "帽子" }
-                        }
-                    }
-                ]
-            },
-            {
-                unit: 4,
-                title: "認識大自然",
-                subtitle: "生態觀察、動植物分類詞與動態描繪",
-                sentences: [
-                    {
-                        tsl: "森林 裡面 空氣 新鮮 很，",
-                        zh: "森林裡面的空氣非常新鮮，",
-                        highlights: {
-                            "森林": { type: "vocab", ref: "森林" },
-                            "空氣": { type: "vocab", ref: "空氣" },
-                            "新鮮": { type: "vocab", ref: "新鮮" }
-                        }
-                    },
-                    {
-                        tsl: "大樹 高高 綠油油。",
-                        zh: "大樹又高又綠油油的。",
-                        highlights: {
-                            "大樹": { type: "vocab", ref: "大樹" },
-                            "綠油油": { type: "vocab", ref: "綠油油" }
-                        }
-                    },
-                    {
-                        tsl: "花朵 顏色 繽紛 漂亮，",
-                        zh: "花朵的顏色繽紛又漂亮，",
-                        highlights: {
-                            "花朵": { type: "vocab", ref: "花朵" },
-                            "繽紛": { type: "vocab", ref: "繽紛" }
-                        }
-                    },
-                    {
-                        tsl: "蝴蝶 蜜蜂 花+那裡 (蟲)飛來飛去。",
-                        zh: "蝴蝶和蜜蜂在花叢間飛來飛去。",
-                        highlights: {
-                            "蝴蝶": { type: "vocab", ref: "蝴蝶" },
-                            "蜜蜂": { type: "vocab", ref: "蜜蜂" },
-                            "(蟲)飛來飛去": { type: "grammar", title: "分類詞「(蟲)飛來飛去」", desc: "括號內標示主體為昆蟲，雙手在空間中交替盤旋飛舞，生動呈現動態畫面。" }
-                        }
-                    },
-                    {
-                        tsl: "溪水 清澈 見底，",
-                        zh: "溪水清澈見底，",
-                        highlights: {
-                            "溪水": { type: "vocab", ref: "溪水" },
-                            "清澈": { type: "vocab", ref: "清澈" }
-                        }
-                    },
-                    {
-                        tsl: "小魚 (魚)游來游去 自由自在，",
-                        zh: "小魚自由自在地游來游去，",
-                        highlights: {
-                            "小魚": { type: "vocab", ref: "小魚" },
-                            "(魚)游來游去": { type: "vocab", ref: "(魚)游來游去" }
-                        }
-                    },
-                    {
-                        tsl: "石頭 上面 青蛙 一 蹲(青蛙跳)。",
-                        zh: "石頭上蹲著一隻青蛙，突然跳了起來。",
-                        highlights: {
-                            "石頭": { type: "vocab", ref: "石頭" },
-                            "青蛙": { type: "vocab", ref: "青蛙" }
-                        }
-                    },
-                    {
-                        tsl: "大自然 奧妙 學習 值得。",
-                        zh: "大自然的奧妙非常值得我們學習。",
-                        highlights: {
-                            "大自然": { type: "vocab", ref: "大自然" },
-                            "值得": { type: "vocab", ref: "值得" }
-                        }
-                    }
-                ]
-            },
-            {
-                unit: 5,
-                title: "愛護環境真重要",
-                subtitle: "無痕山林、禁止規範「不可」與環保行動",
-                sentences: [
-                    {
-                        tsl: "郊遊 結束 準備 回家 之前，",
-                        zh: "郊遊結束準備回家之前，",
-                        highlights: {
-                            "結束": { type: "vocab", ref: "結束" }
-                        }
-                    },
-                    {
-                        tsl: "環境 整理 乾淨 必須(點頭的表情)。",
-                        zh: "必須把環境整理乾淨。",
-                        highlights: {
-                            "環境": { type: "vocab", ref: "環境" },
-                            "乾淨": { type: "vocab", ref: "乾淨" },
-                            "必須(點頭的表情)": { type: "grammar", title: "表情語法：堅定點頭", desc: "「必須」加上用力點頭與認真眼神，強調不可忽略的責任。" }
-                        }
-                    },
-                    {
-                        tsl: "垃圾 隨手 丟 不可(搖頭的表情)，",
-                        zh: "不可以隨手亂丟垃圾，",
-                        highlights: {
-                            "垃圾": { type: "vocab", ref: "垃圾" },
-                            "不可(搖頭的表情)": { type: "vocab", ref: "不可(搖頭的表情)" }
-                        },
-                        note: "句型：某事 + 做 + 不可(搖頭)。表示禁止或規範限制。"
-                    },
-                    {
-                        tsl: "自己 垃圾 自己 帶 回家。",
-                        zh: "自己的垃圾要自己帶回家。",
-                        highlights: {
-                            "自己": { type: "vocab", ref: "自己" }
-                        }
-                    },
-                    {
-                        tsl: "花草 樹木 隨便 摘 折 不可，",
-                        zh: "不可以隨便採摘花草或折斷樹木，",
-                        highlights: {
-                            "花草": { type: "vocab", ref: "花草" },
-                            "摘": { type: "vocab", ref: "摘" }
-                        }
-                    },
-                    {
-                        tsl: "野生 動物 餵食 不可 一樣。",
-                        zh: "也一樣不可以餵食野生動物。",
-                        highlights: {
-                            "野生": { type: "vocab", ref: "野生" },
-                            "餵食": { type: "vocab", ref: "餵食" }
-                        }
-                    },
-                    {
-                        tsl: "每個人 愛護 地球 保護 環境，",
-                        zh: "每個人都愛護地球、保護環境，",
-                        highlights: {
-                            "愛護": { type: "vocab", ref: "愛護" },
-                            "保護": { type: "vocab", ref: "保護" }
-                        }
-                    },
-                    {
-                        tsl: "地球 永遠 美麗 健康 保持 可以！",
-                        zh: "地球就能永遠保持美麗與健康！",
-                        highlights: {
-                            "永遠": { type: "vocab", ref: "永遠" },
-                            "保持": { type: "vocab", ref: "保持" }
-                        }
-                    }
-                ]
-            }
-        ];
+        const DEFAULT_LESSONS_DATA = [];
 
         // ---------------------------------------------------------
         // 2. 全冊核心詞彙參考庫 (跨冊詞彙解析知識庫，供所有冊別自動查詢)
@@ -1465,6 +1097,27 @@
                 }
             ]
         };
+
+        // 移除舊版誤植的預設冊：教育部教材第10冊為《妹妹過生日》，
+        // 舊書櫃（本機／雲端／匯出檔）若還留著誤植的那一冊，載入時直接剔除，
+        // 其他冊別與已上傳圖片不受影響。回傳是否有剔除。
+        function purgeRemovedDefaultBook(shelf) {
+            if (!shelf || !Array.isArray(shelf.books)) return false;
+            const before = shelf.books.length;
+            shelf.books = shelf.books.filter(b => !(b && b.meta && b.meta.title === '一起去郊遊'));
+            const purged = shelf.books.length !== before;
+            if (!shelf.books.length) {
+                shelf.books = [{
+                    id: DEFAULT_BOOK_ID,
+                    meta: JSON.parse(JSON.stringify(DEFAULT_BOOK_META)),
+                    lessons: []
+                }];
+            }
+            if (!shelf.books.some(b => b.id === shelf.activeBookId)) {
+                shelf.activeBookId = shelf.books[0].id;
+            }
+            return purged;
+        }
 
         let BOOK_META = BOOKSHELF_DATA.books[0].meta;
         let LESSONS_DATA = BOOKSHELF_DATA.books[0].lessons;
@@ -2909,37 +2562,6 @@
             updateImgStatBadge();
         }
 
-        async function resetToDefaultBook10() {
-            if (!confirm('確定要還原/重置預設的《第10冊：一起去郊遊》嗎？（書櫃中其他新增的冊別與已上傳圖片都會保留）')) return;
-            const defaultObj = {
-                id: DEFAULT_BOOK_ID,
-                meta: JSON.parse(JSON.stringify(DEFAULT_BOOK_META)),
-                lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS_DATA))
-            };
-            const existIdx = BOOKSHELF_DATA.books.findIndex(b => b.id === DEFAULT_BOOK_ID);
-            if (existIdx >= 0) BOOKSHELF_DATA.books[existIdx] = defaultObj;
-            else BOOKSHELF_DATA.books.unshift(defaultObj);
-
-            BOOKSHELF_DATA.activeBookId = DEFAULT_BOOK_ID;
-            syncActiveBookPointers();
-            vocabFilterUnit = 'all';
-            lastInspected = null;
-            rebuildVocabularyFromLessons();
-            await loadMasteredState();
-            await saveCustomBookState();
-
-            document.getElementById('import-book-badge').value = BOOK_META.badge;
-            document.getElementById('import-book-title').value = BOOK_META.title;
-            document.getElementById('lesson-import-report').classList.add('hidden');
-
-            renderBookshelfUI();
-            renderReaderUnitTabs();
-            selectReaderUnit(1);
-            renderVocabFilterTabs();
-            renderVocabGrid();
-            updateMasteredBadge();
-            updateImgStatBadge();
-        }
 
         // 拖曳上傳課文檔案
         (function () {
@@ -3495,6 +3117,7 @@
                     }
                 }
             }
+            purgeRemovedDefaultBook(BOOKSHELF_DATA);
             syncActiveBookPointers();
             rebuildVocabularyFromLessons();
             await loadMasteredState();
@@ -3629,9 +3252,12 @@
                     const cloudShelf = await bookRes.json();
                     if (cloudShelf && Array.isArray(cloudShelf.books) && cloudShelf.books.length) {
                         BOOKSHELF_DATA = cloudShelf;
+                        const purged = purgeRemovedDefaultBook(BOOKSHELF_DATA);
                         syncActiveBookPointers();
                         rebuildVocabularyFromLessons();
                         await loadMasteredState();
+                        // 雲端書櫃若還留著誤植的舊冊，剔除後寫回雲端與本機，徹底移除
+                        if (purged) await saveCustomBookState();
                     }
                 }
 
