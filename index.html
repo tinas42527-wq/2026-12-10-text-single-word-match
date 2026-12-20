@@ -3534,9 +3534,14 @@
                 showCloudBadge('同步課文中...', true);
                 // Firebase 不接受含 . $ # [ ] / 的鍵名（詞彙標記可能含這些符號），送出前清掉
                 const cloudCopy = JSON.parse(JSON.stringify(BOOKSHELF_DATA));
-                (cloudCopy.books || []).forEach(bk => (bk.lessons || []).forEach(u => (u.sentences || []).forEach(sn => {
-                    if (sn.highlights) Object.keys(sn.highlights).forEach(k => { if (/[.$#[\]/]/.test(k)) delete sn.highlights[k]; });
-                })));
+                (function scrub(o) {
+                    if (!o || typeof o !== 'object') return;
+                    if (Array.isArray(o)) { o.forEach(scrub); return; }
+                    Object.keys(o).forEach(k => {
+                        if (!k || /[.$#[\]/\u0000-\u001F\u007F]/.test(k)) delete o[k];
+                        else scrub(o[k]);
+                    });
+                })(cloudCopy);
                 const res = await fetch(`${RTDB_URL}/bookshelf.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
