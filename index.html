@@ -1926,15 +1926,23 @@
                     const leadPunct = mTok ? mTok[1] : '';
                     const cleanTok = (mTok ? mTok[2] : tok).replace(/[，。！？、：「」『』]/g, '');
                     const trailPunct = mTok ? mTok[3] : '';
+                    // 詞彙本身可能含括號（例如「(狗)走路」）：括號是詞的一部分，
+                    // 不能當句首標點剝掉，否則會對不到 highlights 與已配對的詞彙圖片。
+                    const keyTok = tok.replace(/[，。！？、：「」『』]/g, '');
+                    const hlKey = (s.highlights && keyTok && s.highlights[keyTok]) ? keyTok
+                        : (s.highlights && cleanTok && s.highlights[cleanTok]) ? cleanTok
+                        : null;
 
-                    if (cleanTok && s.highlights && s.highlights[cleanTok]) {
-                        const info = s.highlights[cleanTok];
+                    if (hlKey) {
+                        const info = s.highlights[hlKey];
+                        const displayTok = hlKey === keyTok ? keyTok : cleanTok;
+                        const displayLead = hlKey === keyTok ? '' : leadPunct;
                         const isGrammar = info.type === 'grammar';
-                        const imgAvailable = hasImgFor(info.ref || cleanTok);
+                        const imgAvailable = hasImgFor(info.ref || hlKey);
                         const styleClass = isGrammar
                             ? "px-1.5 py-0.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer transition inline-block"
                             : "underline decoration-emerald-500 decoration-2 underline-offset-4 text-emerald-800 hover:bg-emerald-100 px-1 rounded cursor-pointer transition inline-block";
-                        return `${esc(leadPunct)}<span data-u="${Number(lesson.unit)}" data-i="${idx}" data-k="${esc(cleanTok)}" class="${styleClass}">${esc(cleanTok)}${imgAvailable ? '<i class="fa-solid fa-image text-[10px] text-sky-500 ml-0.5 align-super" title="已關聯詞彙圖片"></i>' : ''}</span>${esc(trailPunct)}`;
+                        return `${esc(displayLead)}<span data-u="${Number(lesson.unit)}" data-i="${idx}" data-k="${esc(hlKey)}" class="${styleClass}">${esc(displayTok)}${imgAvailable ? '<i class="fa-solid fa-image text-[10px] text-sky-500 ml-0.5 align-super" title="已關聯詞彙圖片"></i>' : ''}</span>${esc(trailPunct)}`;
                     }
                     return `<span>${esc(tok)}</span>`;
                 }).join(' ');
