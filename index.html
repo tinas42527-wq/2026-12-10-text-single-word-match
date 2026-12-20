@@ -1561,15 +1561,20 @@
 
         // ===== 測驗模式 =====
         let quizState = null;
-        function quizPool() { return VOCAB_DATA.filter(v => getImgUrlForVocab(v)); }
+        let quizUnit = 0; // 0=全部單元
+        function quizPool() { return VOCAB_DATA.filter(v => getImgUrlForVocab(v) && (quizUnit === 0 || v.unit === quizUnit)); }
         function shuffleArr(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
         function renderQuizHome() {
             const pool = quizPool();
             document.getElementById('quiz-area').innerHTML = `
                 <div style="text-align:center;padding:1.2rem 0;">
                     <div style="font-size:2.6rem;">🎯</div>
-                    <div style="font-weight:900;font-size:1.1rem;margin:.6rem 0;">本冊可測驗詞彙 ${pool.length} 個</div>
-                    <p style="color:#6b7280;font-size:.9rem;margin-bottom:1.1rem;">每次 10 題，混合三種題型</p>
+                    <div style="font-weight:900;font-size:1.1rem;margin:.6rem 0;">可測驗詞彙 ${pool.length} 個</div>
+                    <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem;">
+                        <button onclick="quizUnit=0;renderQuizHome()" style="border:2px solid ${quizUnit===0?'#059669':'#d1fae5'};background:${quizUnit===0?'#ecfdf5':'#fff'};font-weight:900;padding:.55rem 1rem;border-radius:9999px;cursor:pointer;">全部單元</button>
+                        ${LESSONS_DATA.map(l => `<button onclick="quizUnit=${l.unit};renderQuizHome()" style="border:2px solid ${quizUnit===l.unit?'#059669':'#d1fae5'};background:${quizUnit===l.unit?'#ecfdf5':'#fff'};font-weight:900;padding:.55rem 1rem;border-radius:9999px;cursor:pointer;">第 ${l.unit} 單元</button>`).join('')}
+                    </div>
+                    <p style="color:#6b7280;font-size:.9rem;margin-bottom:1.1rem;">每次最多 10 題</p>
                     <button onclick="startQuiz()" style="background:#059669;color:#fff;border:none;font-weight:900;font-size:1rem;padding:.8rem 2rem;border-radius:9999px;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.35);">開始測驗</button>
                 </div>`;
         }
@@ -1581,7 +1586,8 @@
                 if (s.highlights && s.highlights[v.id]) { cloze = { tsl: s.tsl, zh: s.zh }; break; }
             }
             const type = types[Math.floor(Math.random() * types.length)];
-            const others = shuffleArr(pool.filter(x => x.id !== v.id)).slice(0, 3);
+            let others = shuffleArr(pool.filter(x => x.id !== v.id)).slice(0, 3);
+            if (others.length < 3) others = others.concat(shuffleArr(VOCAB_DATA.filter(x => getImgUrlForVocab(x) && x.id !== v.id && !others.includes(x))).slice(0, 3 - others.length));
             const options = shuffleArr([v, ...others]);
             return { type, answer: v, options, cloze };
         }
