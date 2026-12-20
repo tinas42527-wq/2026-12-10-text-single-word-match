@@ -1226,6 +1226,12 @@
         }
 
         function renderBookshelfUI() {
+            // 依冊數排序：第5冊、第6冊……第10冊（解析不到冊數的排最後）
+            const bookNumOf = b => {
+                const m = `${b.meta.badge || ''} ${b.meta.title || ''}`.match(/第\s*([0-9一二三四五六七八九十]+)\s*冊/);
+                return m ? (parseCnOrDigit(m[1]) || 999) : 999;
+            };
+            BOOKSHELF_DATA.books.sort((x, y) => bookNumOf(x) - bookNumOf(y));
             const sel = document.getElementById('bookshelf-switcher');
             if (sel) {
                 sel.innerHTML = BOOKSHELF_DATA.books.map(b => {
