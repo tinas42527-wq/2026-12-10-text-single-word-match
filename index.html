@@ -1739,7 +1739,7 @@
             // 打完這一句自動停：用下一句起始時間推算本句長度（加載入緩衝）
             clearTimeout(window._sentenceStopTimer);
             const nextT = sentenceVideoTime(lesson, idx + 1);
-            const dur = (nextT !== null ? nextT - t : 7) + 2.5;
+            const dur = (nextT !== null ? nextT - t : 7) + 5.5;
             window._sentenceStopTimer = setTimeout(() => {
                 const p = document.getElementById('unit-video-player');
                 if (!p || p.style.display === 'none') return;
