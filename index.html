@@ -1693,8 +1693,22 @@
         // 將 Google Drive / YouTube 連結轉成可嵌入播放的網址；其他連結回傳空字串（改用新分頁開啟）
         function getVideoEmbedUrl(url) {
             const drive = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
-            // 用原生播放器直接串流，避免 Drive 預覽頁的大黑邊與裁切問題
-            if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+            if (drive) {
+                // 教育部課文影片前段是手語詞彙，預設從「課文」段落開始播放
+                const textStart = {
+                    '1WgOs1vkX4C33-QXhQUkuShVwi4KlrtwR': 258, '1D0RMk4oil7s_4KTNBghPHK7Hdw0A9AK3': 233,
+                    '10qsdgiVQmfUEPm1mgUePJOJay85CYgrt': 153, '1ZYirUs8yfgcXhyKXHSnUrMHfp3mJbDUt': 178,
+                    '189QmGryNEFmK8fBKrz231NRG6DuDnkB_': 158, '1mQ4aRijPELP12vTLgczW3L4KlY2aPqDQ': 273,
+                    '1m-rPZZwHLNQLHezeI4PN3Ka4CyOy9Nvb': 168, '1Kw8dtF4p3wby7UI8VwRa3HJ-s0JOTSPj': 173,
+                    '1griXcbZYKkv7P8L6oWwKPn4ZPkg84C8V': 183, '1F-4kJB8euZ9jeTZFtChQjZQSmLKEgIaM': 228,
+                    '1_yQ8aqvlKkseanXc2VXEMiD_GcZOm4mA': 223, '1kDwIV7v4X8hm59EC2CjmOj5kv8TN0hsB': 208,
+                    '13O8VumKb1eEQQC9a_PA-ez73cgNqyCtw': 258, '1YR8C4p9r888KL7aFTtl2CuUYDO3AkegT': 218,
+                    '11Qem4u84r5zaKqgioF6w1CM9eOGFxRYo': 268
+                };
+                const manual = url.match(/[#?&]t=(\d+)/);
+                const start = manual ? Number(manual[1]) : textStart[drive[1]];
+                return `https://drive.google.com/file/d/${drive[1]}/preview` + (start ? `#t=${start}` : '');
+            }
             const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
             if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
             return '';
