@@ -1736,11 +1736,26 @@
             player.style.display = 'block';
             if (label) label.textContent = '收合課文影片';
             document.getElementById('unit-video-area')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // 打完這一句自動停：用下一句起始時間推算本句長度（加載入緩衝）
+            clearTimeout(window._sentenceStopTimer);
+            const nextT = sentenceVideoTime(lesson, idx + 1);
+            const dur = (nextT !== null ? nextT - t : 7) + 2.5;
+            window._sentenceStopTimer = setTimeout(() => {
+                const p = document.getElementById('unit-video-player');
+                if (!p || p.style.display === 'none') return;
+                const hasNext = nextT !== null;
+                p.innerHTML = `<div style="border-radius:1rem;background:#064e3b;color:#fff;padding:1.4rem 1rem;text-align:center;">
+                    <div style="font-weight:900;font-size:1.05rem;margin-bottom:.9rem;">第 ${idx + 1} 句播完了，跟著打一次看看</div>
+                    <button onclick="playSentenceVideo(${idx})" style="background:#dc2626;color:#fff;border:none;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;cursor:pointer;margin:0 .3rem;">再看一次這一句</button>
+                    ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1})" style="background:#fff;color:#065f46;border:none;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;cursor:pointer;margin:0 .3rem;">下一句 ▶</button>` : ''}
+                </div>`;
+            }, dur * 1000);
         }
         function toggleUnitVideoPlayer() {
             const player = document.getElementById('unit-video-player');
             const label = document.getElementById('unit-video-toggle-label');
             if (!player) return;
+            clearTimeout(window._sentenceStopTimer);
             const open = player.style.display !== 'none' && player.innerHTML !== '';
             if (open) {
                 player.style.display = 'none';
