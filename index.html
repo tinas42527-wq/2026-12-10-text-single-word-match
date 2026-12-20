@@ -3542,12 +3542,13 @@
                         else scrub(o[k]);
                     });
                 })(cloudCopy);
+                (cloudCopy.books || []).forEach(bk => (bk.lessons || []).forEach(u => (u.sentences || []).forEach(sn => { delete sn.highlights; })));
                 const res = await fetch(`${RTDB_URL}/bookshelf.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(cloudCopy)
                 });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
+                if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (await res.text()).slice(0, 200));
                 showCloudBadge('雲端已連線', true);
             } catch (e) {
                 console.error('課文同步失敗：', e);
