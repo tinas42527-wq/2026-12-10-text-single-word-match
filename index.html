@@ -1722,7 +1722,7 @@
             const arr = m && SENTENCE_VIDEO_TIMES[m[1]];
             return arr && typeof arr[idx] === 'number' ? arr[idx] : null;
         }
-        function playSentenceVideo(idx) {
+        function playSentenceVideo(idx, autoplay) {
             const lesson = LESSONS_DATA.find(l => l.unit === currentUnit) || LESSONS_DATA[0];
             if (!lesson || !lesson.videoUrl) return;
             const t = sentenceVideoTime(lesson, idx);
@@ -1731,7 +1731,8 @@
             const player = document.getElementById('unit-video-player');
             const label = document.getElementById('unit-video-toggle-label');
             if (!player) return;
-            const embed = getVideoEmbedUrl(lesson.videoUrl.split('#')[0] + '#t=' + t);
+            let embed = getVideoEmbedUrl(lesson.videoUrl.split('#')[0] + '#t=' + t);
+            if (autoplay) embed = embed.replace('#t=', '?autoplay=1#t=');
             player.dataset.embed = embed;
             player.innerHTML = `<div style="position:relative;overflow:hidden;border-radius:1rem;background:#000;aspect-ratio:4/3;"><iframe src="${esc(embed)}" style="position:absolute;left:0;top:0;width:300%;height:300%;border:0;background:#000;transform:scale(0.3333);transform-origin:top left;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片" onload="startSentenceStopTimer(${idx})"></iframe></div>`;
             player.style.display = 'block';
@@ -1757,8 +1758,8 @@
                     <div style="font-weight:900;font-size:1.12rem;letter-spacing:.02em;">第 ${idx + 1} 句播完了</div>
                     <div style="opacity:.85;font-size:.9rem;margin:.35rem 0 1.15rem;">換你跟著打一次看看</div>
                     <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
-                        <button onclick="playSentenceVideo(${idx})" style="background:#fff;color:#065f46;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);">↻ 再看一次</button>
-                        ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1})" style="background:#dc2626;color:#fff;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(220,38,38,.4);">下一句 ▶</button>` : ''}
+                        <button onclick="playSentenceVideo(${idx}, true)" style="background:#fff;color:#065f46;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);">↻ 再看一次</button>
+                        ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1}, true)" style="background:#dc2626;color:#fff;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(220,38,38,.4);">下一句 ▶</button>` : ''}
                     </div>
                 </div>`;
             }, dur * 1000);
