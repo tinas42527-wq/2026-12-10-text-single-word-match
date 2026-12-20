@@ -276,6 +276,7 @@
                 font-size: 1.25rem !important;
                 line-height: 1.75 !important;
             }
+            [id^="sentence-card-"] { content-visibility: auto; contain-intrinsic-size: auto 140px; }
             #sentence-card-0, [id^="sentence-card-"] {
                 padding: 0.875rem !important;
                 border-radius: 1.1rem !important;
@@ -2025,7 +2026,7 @@
         }
 
         // ---- 詞彙閃卡：分批渲染 + 事件委派 + 防抖，避免一次畫出數百張 3D 卡片 ----
-        const GRID_CHUNK = 36;
+        const GRID_CHUNK = 18;
         let _gridDirty = true, _gridRaf = 0, _gridT = 0, _gridList = [], _gridShown = 0, _gridIO = null;
 
         function debouncedVocabGrid() { clearTimeout(_gridT); _gridT = setTimeout(renderVocabGrid, 180); }
@@ -3166,7 +3167,7 @@
             renderVocabGrid();
             selectReaderUnit(currentUnit);
             if (lastInspected) inspectToken(lastInspected.unitNum, lastInspected.sentenceIdx, lastInspected.tokenKey);
-            renderImgModal();
+            if (!document.getElementById('img-modal')?.classList.contains('hidden')) renderImgModal();
             if (typeof renderPairTool === 'function' && !document.getElementById('tab-pair')?.classList.contains('hidden')) renderPairTool();
         }
 
@@ -3460,8 +3461,12 @@
             try {
                 showCloudBadge('讀取雲端中...', true);
 
-                // 讀取書櫃
-                const bookRes = await fetch(`${RTDB_URL}/bookshelf.json`);
+                // 書櫃、圖片、配對三份資料平行下載，縮短等待
+                const [bookRes, imgRes, assignRes] = await Promise.all([
+                    fetch(`${RTDB_URL}/bookshelf.json`),
+                    fetch(`${RTDB_URL}/images.json`),
+                    fetch(`${RTDB_URL}/imgAssign.json`)
+                ]);
                 if (bookRes.ok) {
                     const cloudShelf = await bookRes.json();
                     if (cloudShelf && Array.isArray(cloudShelf.books) && cloudShelf.books.length) {
@@ -3475,8 +3480,6 @@
                     }
                 }
 
-                // 讀取圖片庫
-                const imgRes = await fetch(`${RTDB_URL}/images.json`);
                 if (imgRes.ok) {
                     const cloudImgs = await imgRes.json();
                     if (cloudImgs && typeof cloudImgs === 'object') {
@@ -3496,8 +3499,6 @@
                     }
                 }
 
-                // 讀取手動指定對應
-                const assignRes = await fetch(`${RTDB_URL}/imgAssign.json`);
                 if (assignRes.ok) {
                     const cloudAssign = await assignRes.json();
                     if (cloudAssign && typeof cloudAssign === 'object') {
