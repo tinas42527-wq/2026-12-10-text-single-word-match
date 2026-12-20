@@ -1711,7 +1711,7 @@
             } else {
                 const src = player.dataset.embed || '';
                 // Drive 預覽播放器需要比 16:9 更高的框，影片才不會被上方黑邊擠壓
-                player.innerHTML = `<iframe src="${esc(src)}" style="width:100%;aspect-ratio:4/3;max-height:75vh;border:0;border-radius:1rem;background:#000;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片"></iframe>`;
+                player.innerHTML = `<div style="overflow:hidden;border-radius:1rem;background:#000;aspect-ratio:16/10;"><iframe src="${esc(src)}" style="width:100%;aspect-ratio:4/3;border:0;background:#000;display:block;margin-top:-16%;" allow="autoplay; fullscreen" allowfullscreen title="本單元課文影片"></iframe></div>`;
                 player.style.display = 'block';
                 if (label) label.textContent = '收合課文影片';
             }
