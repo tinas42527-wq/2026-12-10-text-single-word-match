@@ -330,13 +330,30 @@
                 display: none !important;
             }
         }
+
+        /* 學生唯讀模式：隱藏所有編輯/上傳/刪除入口（教師密碼解鎖後移除 readonly-mode） */
+        body.readonly-mode [onclick*="toggleLessonModal(true)"],
+        body.readonly-mode [onclick*="toggleImgModal(true)"],
+        body.readonly-mode [onclick*="openNewBookModal"],
+        body.readonly-mode [onclick*="deleteBookFromShelf"],
+        body.readonly-mode [onclick*="openAppendUnitModal"],
+        body.readonly-mode [onclick*="openSentenceEditor"],
+        body.readonly-mode [onclick*="renameCurrentUnit"],
+        body.readonly-mode [onclick*="deleteCurrentUnit"],
+        body.readonly-mode [data-tab="pair"],
+        body.readonly-mode .sentence-tools-wrap,
+        body.readonly-mode [data-act="pick"],
+        body.readonly-mode [data-act="unlink"],
+        body.readonly-mode [data-act="del-img"] {
+            display: none !important;
+        }
         @keyframes fadeSlideDown {
             from { opacity: 0; transform: translateY(-8px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-900">
+<body class="readonly-mode min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-900">
 
     <!-- 頂部導覽列 -->
     <header class="bg-white/95 border-b-2 border-emerald-200 sticky top-0 z-40 shadow-sm">
@@ -398,6 +415,9 @@
                     </button>
                     <button onclick="toggleImgModal(true)" class="ml-1 px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-sm whitespace-nowrap flex items-center gap-1.5 border border-sky-300 transition" title="上傳手語詞彙圖片">
                         <i class="fa-solid fa-image text-sky-600"></i> 詞彙圖片 <span id="img-stat-badge" class="text-xs bg-white/80 px-1.5 rounded-full">0/0</span>
+                    </button>
+                    <button id="teacher-mode-btn" onclick="toggleTeacherMode()" class="ml-1 px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm whitespace-nowrap flex items-center gap-1.5 border border-gray-300 transition" title="教師輸入密碼後可編輯內容">
+                        <i class="fa-solid fa-lock text-gray-500"></i> <span id="teacher-mode-label">教師</span>
                     </button>
                 </nav>
             </div>
@@ -1520,6 +1540,49 @@
             if (tabId === 'pair') renderPairTool();
             window.scrollTo({ top: 0 });
         }
+
+
+        // ===== 學生唯讀 / 教師密碼模式 =====
+        // 預設唯讀：學生只能閱讀；教師輸入密碼解鎖後才顯示編輯功能並允許雲端寫入。
+        let teacherMode = false;
+        try { teacherMode = sessionStorage.getItem('tsl-teacher-mode') === '1'; } catch (e) {}
+        function teacherHash(str) {
+            let h = 2166136261;
+            const t = 'tsl-teacher:' + str;
+            for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+            return h;
+        }
+        function applyTeacherMode() {
+            document.body.classList.toggle('readonly-mode', !teacherMode);
+            const label = document.getElementById('teacher-mode-label');
+            if (label) label.textContent = teacherMode ? '鎖定' : '教師';
+            const btn = document.getElementById('teacher-mode-btn');
+            if (btn) btn.title = teacherMode ? '目前為教師編輯模式，點此回到學生唯讀' : '教師輸入密碼後可編輯內容';
+            if (!teacherMode) {
+                const pairTab = document.getElementById('tab-pair');
+                if (pairTab && !pairTab.classList.contains('hidden')) switchTab('reader');
+            }
+        }
+        function toggleTeacherMode() {
+            if (teacherMode) {
+                teacherMode = false;
+                try { sessionStorage.removeItem('tsl-teacher-mode'); } catch (e) {}
+                applyTeacherMode();
+                alert('已回到學生唯讀模式。');
+                return;
+            }
+            const pw = prompt('請輸入教師密碼：');
+            if (pw === null) return;
+            if (teacherHash(pw.trim()) === 1318609527) {
+                teacherMode = true;
+                try { sessionStorage.setItem('tsl-teacher-mode', '1'); } catch (e) {}
+                applyTeacherMode();
+                alert('教師模式已解鎖，現在可以編輯內容。');
+            } else {
+                alert('密碼不正確，維持學生唯讀模式。');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', applyTeacherMode);
 
         function toggleSymbolModal(show) {
             const modal = document.getElementById('symbol-modal');
@@ -3177,6 +3240,7 @@
         const _origSaveBook = saveCustomBookState;
         saveCustomBookState = async function () {
             await _origSaveBook();
+            if (!teacherMode) return; // 學生唯讀：不寫入雲端
             try {
                 showCloudBadge('同步課文中...', true);
                 const res = await fetch(`${RTDB_URL}/bookshelf.json`, {
@@ -3195,6 +3259,7 @@
         // 2. 覆寫「詞彙圖片」儲存 -> 同步到雲端
         const _origIdbImgPut = idbImgPut;
         idbImgPut = async function (rec) {
+            if (!teacherMode) return; // 學生唯讀：不接受圖片上傳
             await _origIdbImgPut(rec);
             if (!rec.blob) return;
             try {
@@ -3222,6 +3287,7 @@
         // 3. 覆寫「刪除單張圖片」
         const _origIdbImgDel = idbImgDel;
         idbImgDel = async function (id) {
+            if (!teacherMode) return; // 學生唯讀：不刪除圖片
             await _origIdbImgDel(id);
             try {
                 await fetch(`${RTDB_URL}/images/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
@@ -3233,6 +3299,7 @@
         // 4. 覆寫「清除全部圖片」
         const _origIdbImgClear = idbImgClear;
         idbImgClear = async function () {
+            if (!teacherMode) return; // 學生唯讀：不清除圖片
             await _origIdbImgClear();
             try {
                 await fetch(`${RTDB_URL}/images.json`, { method: 'DELETE' });
@@ -3244,6 +3311,7 @@
         // 5. 覆寫「手動指定圖片對應」
         const _origSaveAssign = saveAssign;
         saveAssign = function () {
+            if (!teacherMode) return; // 學生唯讀：不改圖片配對
             _origSaveAssign();
             fetch(`${RTDB_URL}/imgAssign.json`, {
                 method: 'PUT',
