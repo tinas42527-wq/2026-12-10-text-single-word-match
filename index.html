@@ -1744,10 +1744,14 @@
                 const p = document.getElementById('unit-video-player');
                 if (!p || p.style.display === 'none') return;
                 const hasNext = nextT !== null;
-                p.innerHTML = `<div style="border-radius:1rem;background:#064e3b;color:#fff;padding:1.4rem 1rem;text-align:center;">
-                    <div style="font-weight:900;font-size:1.05rem;margin-bottom:.9rem;">第 ${idx + 1} 句播完了，跟著打一次看看</div>
-                    <button onclick="playSentenceVideo(${idx})" style="background:#dc2626;color:#fff;border:none;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;cursor:pointer;margin:0 .3rem;">再看一次這一句</button>
-                    ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1})" style="background:#fff;color:#065f46;border:none;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;cursor:pointer;margin:0 .3rem;">下一句 ▶</button>` : ''}
+                p.innerHTML = `<div style="border-radius:1.25rem;background:linear-gradient(145deg,#065f46,#047857 55%,#059669);color:#fff;padding:1.6rem 1.2rem 1.4rem;text-align:center;box-shadow:0 10px 28px rgba(6,95,70,.28);">
+                    <div style="width:3.2rem;height:3.2rem;margin:0 auto .8rem;border-radius:9999px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:1.35rem;">✓</div>
+                    <div style="font-weight:900;font-size:1.12rem;letter-spacing:.02em;">第 ${idx + 1} 句播完了</div>
+                    <div style="opacity:.85;font-size:.9rem;margin:.35rem 0 1.15rem;">換你跟著打一次看看</div>
+                    <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
+                        <button onclick="playSentenceVideo(${idx})" style="background:#fff;color:#065f46;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);">↻ 再看一次</button>
+                        ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1})" style="background:#dc2626;color:#fff;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(220,38,38,.4);">下一句 ▶</button>` : ''}
+                    </div>
                 </div>`;
             }, dur * 1000);
         }
