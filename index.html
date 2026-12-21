@@ -1754,7 +1754,7 @@
             const container = document.getElementById('reader-unit-tabs');
             container.innerHTML = LESSONS_DATA.map(lesson => `
                 <button onclick="selectReaderUnit(${Number(lesson.unit)})" id="reader-unit-btn-${Number(lesson.unit)}"
-                    class="px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm transition border-2 ${lesson.unit === currentUnit ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'}">
+                    style="padding:.45rem .95rem;font-size:.85rem;" class="rounded-full font-bold transition border-2 ${lesson.unit === currentUnit ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'}">
                     ${esc(toChineseUnitLabel(lesson.unit))}
                 </button>
             `).join('');
