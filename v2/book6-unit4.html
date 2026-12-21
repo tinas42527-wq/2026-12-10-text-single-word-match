@@ -13,7 +13,17 @@ button.on{background:var(--ac);color:#fff}
 #vwrap iframe{width:300%;height:300%;border:0;transform:scale(.3333);transform-origin:top left}
 .sent{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px dashed #ecd9ec}
 .sent .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#f3e6f5;display:grid;place-items:center;font-weight:700}
-.gloss{font-size:19px;font-weight:700}.zh{opacity:.8;margin-top:2px}
+.gloss{font-size:19px;font-weight:700;line-height:1.9}.zh{opacity:.8;margin-top:2px}
+.tok{cursor:pointer;border-radius:7px;padding:1px 3px}
+.tok.has{color:var(--ac);background:#f7ecfa;box-shadow:inset 0 -2px 0 var(--ac)}
+.tok:active,.tok:focus{background:#ecd9f5;outline:none}
+#pop{position:fixed;inset:0;background:rgba(40,25,45,.72);display:none;place-items:center;z-index:10;padding:16px}
+#pop .box{background:#fff;border-radius:20px;padding:16px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:0 10px 34px rgba(60,30,80,.35)}
+#pop .badge{display:inline-block;background:#f3e6f5;color:#7a4a8a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+#pop .word{font-size:28px;font-weight:800;margin:8px 0}
+#pop img{width:100%;max-height:56vh;object-fit:contain;background:#fdf7fa;border-radius:14px}
+#pop .noimg{padding:44px 0;color:#a08aa8;font-size:18px;background:#fdf7fa;border-radius:14px}
+#pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}
 body.hidezh .zh{display:none}
 .play{margin-left:auto;flex:0 0 auto}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
@@ -40,22 +50,28 @@ select{font-size:15px;padding:8px;border-radius:10px;border:1px solid #d9c2dd}
 <button onclick="playFrom(0)">從頭播放</button><span id="vmsg" class="sub"></span></div>
 <div id="done" class="row" style="margin-top:8px"></div></section>
 <section class="card"><div class="row"><h2 style="margin:0">課文</h2>
-<button onclick="document.body.classList.toggle('hidezh');this.textContent=document.body.classList.contains('hidezh')?'顯示中文翻譯':'隱藏中文翻譯'">隱藏中文翻譯</button></div>
-<div class="sent"><div class="n">1</div><div><div class="gloss">我 狗 牽(狗) 去 公園 玩，</div><div class="zh">我帶著小狗去公園玩，</div></div><button class="play" onclick="playSent(0)">▶ 影片</button></div><div class="sent"><div class="n">2</div><div><div class="gloss">公園 那裡 狗 朋友 多。</div><div class="zh">公園裡有好多小狗的朋友。</div></div><button class="play" onclick="playSent(1)">▶ 影片</button></div><div class="sent"><div class="n">3</div><div><div class="gloss">草地 狗 (狗)跑(到處跑)，</div><div class="zh">小狗在草地上四處奔跑，</div></div><button class="play" onclick="playSent(2)">▶ 影片</button></div><div class="sent"><div class="n">4</div><div><div class="gloss">喘 累，</div><div class="zh">跑得又喘又累，</div></div><button class="play" onclick="playSent(3)">▶ 影片</button></div><div class="sent"><div class="n">5</div><div><div class="gloss">狗狗在公園玩</div><div class="zh">草地 狗 (狗)趴(在草地上)+ +，</div></div><button class="play" onclick="playSent(4)">▶ 影片</button></div><div class="sent"><div class="n">6</div><div><div class="gloss">樹下 狗 (狗)趴(在樹下)+ +，</div><div class="zh">有些趴在樹下，</div></div><button class="play" onclick="playSent(5)">▶ 影片</button></div><div class="sent"><div class="n">7</div><div><div class="gloss">微風吹，</div><div class="zh">吹著微風，</div></div><button class="play" onclick="playSent(6)">▶ 影片</button></div><div class="sent"><div class="n">8</div><div><div class="gloss">睡覺 舒服。</div><div class="zh">舒服的睡著。</div></div><button class="play" onclick="playSent(7)">▶ 影片</button></div></section>
-<section class="card"><h2>手語詞彙（15）</h2><div class="vgrid"><div class="vcard" onclick="showImg('我')"><img data-w="我" alt="我"><div class="w">我</div></div><div class="vcard" onclick="showImg('狗')"><img data-w="狗" alt="狗"><div class="w">狗</div></div><div class="vcard" onclick="showImg('去')"><img data-w="去" alt="去"><div class="w">去</div></div><div class="vcard" onclick="showImg('公園')"><img data-w="公園" alt="公園"><div class="w">公園</div></div><div class="vcard" onclick="showImg('玩')"><img data-w="玩" alt="玩"><div class="w">玩</div></div><div class="vcard" onclick="showImg('那裡')"><img data-w="那裡" alt="那裡"><div class="w">那裡</div></div><div class="vcard" onclick="showImg('朋友')"><img data-w="朋友" alt="朋友"><div class="w">朋友</div></div><div class="vcard" onclick="showImg('多')"><img data-w="多" alt="多"><div class="w">多</div></div><div class="vcard" onclick="showImg('草地')"><img data-w="草地" alt="草地"><div class="w">草地</div></div><div class="vcard" onclick="showImg('喘')"><img data-w="喘" alt="喘"><div class="w">喘</div></div><div class="vcard" onclick="showImg('累')"><img data-w="累" alt="累"><div class="w">累</div></div><div class="vcard" onclick="showImg('樹下')"><img data-w="樹下" alt="樹下"><div class="w">樹下</div></div><div class="vcard" onclick="showImg('微風吹')"><img data-w="微風吹" alt="微風吹"><div class="w">微風吹</div></div><div class="vcard" onclick="showImg('睡覺')"><img data-w="睡覺" alt="睡覺"><div class="w">睡覺</div></div><div class="vcard" onclick="showImg('舒服')"><img data-w="舒服" alt="舒服"><div class="w">舒服</div></div></div></section>
+<button onclick="document.body.classList.toggle('hidezh');this.textContent=document.body.classList.contains('hidezh')?'顯示中文翻譯':'隱藏中文翻譯'">隱藏中文翻譯</button>
+<span class="sub">點課文詞彙看圖片</span></div>
+<div class="sent"><div class="n">1</div><div><div class="gloss"><span class="tok has" data-w="我" role="button" tabindex="0" title="點看圖片">我</span> <span class="tok has" data-w="狗" role="button" tabindex="0" title="點看圖片">狗</span> <span class="tok" data-w="牽(狗)" role="button" tabindex="0" title="點看圖片">牽(狗)</span> <span class="tok has" data-w="去" role="button" tabindex="0" title="點看圖片">去</span> <span class="tok has" data-w="公園" role="button" tabindex="0" title="點看圖片">公園</span> <span class="tok has" data-w="玩" role="button" tabindex="0" title="點看圖片">玩，</span></div><div class="zh">我帶著小狗去公園玩，</div></div><button class="play" onclick="playSent(0)">▶ 影片</button></div><div class="sent"><div class="n">2</div><div><div class="gloss"><span class="tok has" data-w="公園" role="button" tabindex="0" title="點看圖片">公園</span> <span class="tok has" data-w="那裡" role="button" tabindex="0" title="點看圖片">那裡</span> <span class="tok has" data-w="狗" role="button" tabindex="0" title="點看圖片">狗</span> <span class="tok has" data-w="朋友" role="button" tabindex="0" title="點看圖片">朋友</span> <span class="tok has" data-w="多" role="button" tabindex="0" title="點看圖片">多。</span></div><div class="zh">公園裡有好多小狗的朋友。</div></div><button class="play" onclick="playSent(1)">▶ 影片</button></div><div class="sent"><div class="n">3</div><div><div class="gloss"><span class="tok has" data-w="草地" role="button" tabindex="0" title="點看圖片">草地</span> <span class="tok has" data-w="狗" role="button" tabindex="0" title="點看圖片">狗</span> <span class="tok" data-w="(狗)跑(到處跑)" role="button" tabindex="0" title="點看圖片">(狗)跑(到處跑)，</span></div><div class="zh">小狗在草地上四處奔跑，</div></div><button class="play" onclick="playSent(2)">▶ 影片</button></div><div class="sent"><div class="n">4</div><div><div class="gloss"><span class="tok has" data-w="喘" role="button" tabindex="0" title="點看圖片">喘</span> <span class="tok has" data-w="累" role="button" tabindex="0" title="點看圖片">累，</span></div><div class="zh">跑得又喘又累，</div></div><button class="play" onclick="playSent(3)">▶ 影片</button></div><div class="sent"><div class="n">5</div><div><div class="gloss"><span class="tok" data-w="狗狗在公園玩" role="button" tabindex="0" title="點看圖片">狗狗在公園玩</span></div><div class="zh">草地 狗 (狗)趴(在草地上)+ +，</div></div><button class="play" onclick="playSent(4)">▶ 影片</button></div><div class="sent"><div class="n">6</div><div><div class="gloss"><span class="tok has" data-w="樹下" role="button" tabindex="0" title="點看圖片">樹下</span> <span class="tok has" data-w="狗" role="button" tabindex="0" title="點看圖片">狗</span> <span class="tok" data-w="(狗)趴(在樹下)" role="button" tabindex="0" title="點看圖片">(狗)趴(在樹下)+</span> <span class="tok" data-w="" role="button" tabindex="0" title="點看圖片">+，</span></div><div class="zh">有些趴在樹下，</div></div><button class="play" onclick="playSent(5)">▶ 影片</button></div><div class="sent"><div class="n">7</div><div><div class="gloss"><span class="tok has" data-w="微風吹" role="button" tabindex="0" title="點看圖片">微風吹，</span></div><div class="zh">吹著微風，</div></div><button class="play" onclick="playSent(6)">▶ 影片</button></div><div class="sent"><div class="n">8</div><div><div class="gloss"><span class="tok has" data-w="睡覺" role="button" tabindex="0" title="點看圖片">睡覺</span> <span class="tok has" data-w="舒服" role="button" tabindex="0" title="點看圖片">舒服。</span></div><div class="zh">舒服的睡著。</div></div><button class="play" onclick="playSent(7)">▶ 影片</button></div></section>
+<section class="card"><h2>手語詞彙（15）</h2><div class="vgrid"><div class="vcard" onclick="showImg('我')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="我" alt="我"><div class="w">我</div></div><div class="vcard" onclick="showImg('狗')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="狗" alt="狗"><div class="w">狗</div></div><div class="vcard" onclick="showImg('去')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="去" alt="去"><div class="w">去</div></div><div class="vcard" onclick="showImg('公園')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="公園" alt="公園"><div class="w">公園</div></div><div class="vcard" onclick="showImg('玩')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="玩" alt="玩"><div class="w">玩</div></div><div class="vcard" onclick="showImg('那裡')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="那裡" alt="那裡"><div class="w">那裡</div></div><div class="vcard" onclick="showImg('朋友')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="朋友" alt="朋友"><div class="w">朋友</div></div><div class="vcard" onclick="showImg('多')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="多" alt="多"><div class="w">多</div></div><div class="vcard" onclick="showImg('草地')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="草地" alt="草地"><div class="w">草地</div></div><div class="vcard" onclick="showImg('喘')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="喘" alt="喘"><div class="w">喘</div></div><div class="vcard" onclick="showImg('累')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="累" alt="累"><div class="w">累</div></div><div class="vcard" onclick="showImg('樹下')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="樹下" alt="樹下"><div class="w">樹下</div></div><div class="vcard" onclick="showImg('微風吹')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="微風吹" alt="微風吹"><div class="w">微風吹</div></div><div class="vcard" onclick="showImg('睡覺')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="睡覺" alt="睡覺"><div class="w">睡覺</div></div><div class="vcard" onclick="showImg('舒服')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="舒服" alt="舒服"><div class="w">舒服</div></div></div></section>
 <section class="card"><h2>測驗</h2><div class="row">
 <button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'img2zh')">看圖片選中文</button>
 <button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'zh2img')">看中文選圖片</button></div>
 <div id="quiz"><p class="sub">選一種題型開始（10 題）</p></div></section>
 <p style="text-align:center"><a class="btn" href="index.html">← 回入口網站</a></p>
 </main>
-<div id="light" onclick="this.style.display='none'"><div><img id="lightimg"><div class="cap" id="lightcap"></div></div></div>
+<div id="pop" onclick="if(event.target===this)closePop()"><div class="box">
+<button class="x" onclick="closePop()" aria-label="關閉">✕</button>
+<div class="badge" id="popbadge"></div><div class="word" id="popword"></div>
+<div id="popbody"><div class="noimg">載入中…</div></div></div></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";let _idx=null;
 const ALIAS={"生病": "生病病", "病": "生病病", "醫生": "醫生醫師", "醫師": "醫生醫師", "看醫生": "看醫生就醫", "就醫": "看醫生就醫", "好像": "好像像", "像": "好像像", "告訴(我)": "告訴我", "(狗)走路": "狗走路", "照顧(我)": "照顧我", "帶(物品)": "帶", "要(確定的表情)": "要", "陪(我)去": "陪去", "快樂": "快樂開心", "開心": "快樂開心", "飛盤": "玩飛盤", "跑來跑去": "跑到處跑", "決定": "確定", "國外": "外國", "戴眼鏡": "眼鏡"};
 async function loadIdx(){if(_idx)return _idx;const r=await fetch(FB+"/imagesIndex.json");const d=await r.json();_idx={};
  for(const v of Object.values(d||{}))for(const n of (v.names||[]))if(!_idx[n])_idx[n]=v.id;return _idx;}
-async function imgUrl(word){const idx=await loadIdx();const id=idx[word]||idx[ALIAS[word]||""];if(!id)return null;
+async function imgUrl(word){const idx=await loadIdx();
+ const cand=[word,ALIAS[word],word.replace(/\+{1,}$/,""),word.replace(/\([^)]*\)/g,""),ALIAS[word.replace(/\([^)]*\)/g,"")],word.replace(/[()]/g,"")];
+ let id=null;for(const c of cand){if(c&&idx[c]){id=idx[c];break;}}if(!id)return null;
  const r=await fetch(FB+"/images/"+id+".json");const d=await r.json();
  return typeof d==="string"?d:(d&&(d.data||d.dataUrl||d.url||d.src))||null;}
 const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
@@ -97,8 +113,18 @@ function playSent(i){cur=i;embed(TIMES[i]);document.getElementById("vwrap").scro
   document.getElementById("done").innerHTML='<button onclick="playSent('+i+')">↻ 重播這一句</button>'+
   (i+1<TIMES.length?'<button class="on" onclick="playSent('+(i+1)+')">下一句 ▶</button>':"");},
   Math.max(1500,(end-TIMES[i])*1000));}
-async function showImg(w){const u=await imgUrl(w);if(!u)return;
- document.getElementById("lightimg").src=u;document.getElementById("lightcap").textContent=w;
- document.getElementById("light").style.display="grid";}
+const UNIT_LABEL="第6冊第4單元";
+function closePop(){document.getElementById("pop").style.display="none";}
+async function showImg(w){const pop=document.getElementById("pop");
+ document.getElementById("popbadge").textContent=UNIT_LABEL;
+ document.getElementById("popword").textContent=w;
+ document.getElementById("popbody").innerHTML='<div class="noimg">載入中…</div>';
+ pop.style.display="grid";
+ const u=await imgUrl(w);
+ document.getElementById("popbody").innerHTML=u?'<img src="'+u+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>';}
+document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t)showImg(t.dataset.w);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
+ const t=e.target.closest&&e.target.closest(".tok");
+ if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showImg(t.dataset.w);}});
 lazyImgs();
 </script></body></html>

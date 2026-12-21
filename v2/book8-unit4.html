@@ -13,7 +13,17 @@ button.on{background:var(--ac);color:#fff}
 #vwrap iframe{width:300%;height:300%;border:0;transform:scale(.3333);transform-origin:top left}
 .sent{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px dashed #ecd9ec}
 .sent .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#f3e6f5;display:grid;place-items:center;font-weight:700}
-.gloss{font-size:19px;font-weight:700}.zh{opacity:.8;margin-top:2px}
+.gloss{font-size:19px;font-weight:700;line-height:1.9}.zh{opacity:.8;margin-top:2px}
+.tok{cursor:pointer;border-radius:7px;padding:1px 3px}
+.tok.has{color:var(--ac);background:#f7ecfa;box-shadow:inset 0 -2px 0 var(--ac)}
+.tok:active,.tok:focus{background:#ecd9f5;outline:none}
+#pop{position:fixed;inset:0;background:rgba(40,25,45,.72);display:none;place-items:center;z-index:10;padding:16px}
+#pop .box{background:#fff;border-radius:20px;padding:16px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:0 10px 34px rgba(60,30,80,.35)}
+#pop .badge{display:inline-block;background:#f3e6f5;color:#7a4a8a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+#pop .word{font-size:28px;font-weight:800;margin:8px 0}
+#pop img{width:100%;max-height:56vh;object-fit:contain;background:#fdf7fa;border-radius:14px}
+#pop .noimg{padding:44px 0;color:#a08aa8;font-size:18px;background:#fdf7fa;border-radius:14px}
+#pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}
 body.hidezh .zh{display:none}
 .play{margin-left:auto;flex:0 0 auto}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
@@ -40,22 +50,28 @@ select{font-size:15px;padding:8px;border-radius:10px;border:1px solid #d9c2dd}
 <button onclick="playFrom(0)">從頭播放</button><span id="vmsg" class="sub"></span></div>
 <div id="done" class="row" style="margin-top:8px"></div></section>
 <section class="card"><div class="row"><h2 style="margin:0">課文</h2>
-<button onclick="document.body.classList.toggle('hidezh');this.textContent=document.body.classList.contains('hidezh')?'顯示中文翻譯':'隱藏中文翻譯'">隱藏中文翻譯</button></div>
-<div class="sent"><div class="n">1</div><div><div class="gloss">晚餐 完，</div><div class="zh">晚餐結束，</div></div><button class="play" onclick="playSent(0)">▶ 影片</button></div><div class="sent"><div class="n">2</div><div><div class="gloss">爸爸 去 算 多少錢，</div><div class="zh">爸爸去結帳，</div></div><button class="play" onclick="playSent(1)">▶ 影片</button></div><div class="sent"><div class="n">3</div><div><div class="gloss">服務生 告訴 他：</div><div class="zh">服務生告訴他：</div></div><button class="play" onclick="playSent(2)">▶ 影片</button></div><div class="sent"><div class="n">4</div><div><div class="gloss">「全部 九百五十元。」</div><div class="zh">「一共九百五十元。」</div></div><button class="play" onclick="playSent(3)">▶ 影片</button></div><div class="sent"><div class="n">5</div><div><div class="gloss">「你 刷卡 付錢 什麼？」</div><div class="zh">「你要刷卡還是付現？」</div></div><button class="play" onclick="playSent(4)">▶ 影片</button></div><div class="sent"><div class="n">6</div><div><div class="gloss">爸爸 刷卡， 簽名 完， 發票 拿。</div><div class="zh">爸爸刷卡，簽好了名，拿取發票。</div></div><button class="play" onclick="playSent(5)">▶ 影片</button></div><div class="sent"><div class="n">7</div><div><div class="gloss">晚餐 豐盛 好吃，</div><div class="zh">晚餐豐盛又好吃，</div></div><button class="play" onclick="playSent(6)">▶ 影片</button></div><div class="sent"><div class="n">8</div><div><div class="gloss">謝謝 爸爸。</div><div class="zh">謝謝爸爸。</div></div><button class="play" onclick="playSent(7)">▶ 影片</button></div></section>
-<section class="card"><h2>手語詞彙（18）</h2><div class="vgrid"><div class="vcard" onclick="showImg('完')"><img data-w="完" alt="完"><div class="w">完</div></div><div class="vcard" onclick="showImg('去')"><img data-w="去" alt="去"><div class="w">去</div></div><div class="vcard" onclick="showImg('算')"><img data-w="算" alt="算"><div class="w">算</div></div><div class="vcard" onclick="showImg('多少錢')"><img data-w="多少錢" alt="多少錢"><div class="w">多少錢</div></div><div class="vcard" onclick="showImg('他')"><img data-w="他" alt="他"><div class="w">他</div></div><div class="vcard" onclick="showImg('全部')"><img data-w="全部" alt="全部"><div class="w">全部</div></div><div class="vcard" onclick="showImg('九百五十元')"><img data-w="九百五十元" alt="九百五十元"><div class="w">九百五十元</div></div><div class="vcard" onclick="showImg('你')"><img data-w="你" alt="你"><div class="w">你</div></div><div class="vcard" onclick="showImg('刷卡')"><img data-w="刷卡" alt="刷卡"><div class="w">刷卡</div></div><div class="vcard" onclick="showImg('付錢')"><img data-w="付錢" alt="付錢"><div class="w">付錢</div></div><div class="vcard" onclick="showImg('什麼')"><img data-w="什麼" alt="什麼"><div class="w">什麼</div></div><div class="vcard" onclick="showImg('爸爸')"><img data-w="爸爸" alt="爸爸"><div class="w">爸爸</div></div><div class="vcard" onclick="showImg('簽名')"><img data-w="簽名" alt="簽名"><div class="w">簽名</div></div><div class="vcard" onclick="showImg('發票')"><img data-w="發票" alt="發票"><div class="w">發票</div></div><div class="vcard" onclick="showImg('拿')"><img data-w="拿" alt="拿"><div class="w">拿</div></div><div class="vcard" onclick="showImg('晚餐')"><img data-w="晚餐" alt="晚餐"><div class="w">晚餐</div></div><div class="vcard" onclick="showImg('豐盛')"><img data-w="豐盛" alt="豐盛"><div class="w">豐盛</div></div><div class="vcard" onclick="showImg('謝謝')"><img data-w="謝謝" alt="謝謝"><div class="w">謝謝</div></div></div></section>
+<button onclick="document.body.classList.toggle('hidezh');this.textContent=document.body.classList.contains('hidezh')?'顯示中文翻譯':'隱藏中文翻譯'">隱藏中文翻譯</button>
+<span class="sub">點課文詞彙看圖片</span></div>
+<div class="sent"><div class="n">1</div><div><div class="gloss"><span class="tok has" data-w="晚餐" role="button" tabindex="0" title="點看圖片">晚餐</span> <span class="tok has" data-w="完" role="button" tabindex="0" title="點看圖片">完，</span></div><div class="zh">晚餐結束，</div></div><button class="play" onclick="playSent(0)">▶ 影片</button></div><div class="sent"><div class="n">2</div><div><div class="gloss"><span class="tok has" data-w="爸爸" role="button" tabindex="0" title="點看圖片">爸爸</span> <span class="tok has" data-w="去" role="button" tabindex="0" title="點看圖片">去</span> <span class="tok has" data-w="算" role="button" tabindex="0" title="點看圖片">算</span> <span class="tok has" data-w="多少錢" role="button" tabindex="0" title="點看圖片">多少錢，</span></div><div class="zh">爸爸去結帳，</div></div><button class="play" onclick="playSent(1)">▶ 影片</button></div><div class="sent"><div class="n">3</div><div><div class="gloss"><span class="tok has" data-w="服務生" role="button" tabindex="0" title="點看圖片">服務生</span> <span class="tok" data-w="告訴" role="button" tabindex="0" title="點看圖片">告訴</span> <span class="tok has" data-w="他" role="button" tabindex="0" title="點看圖片">他：</span></div><div class="zh">服務生告訴他：</div></div><button class="play" onclick="playSent(2)">▶ 影片</button></div><div class="sent"><div class="n">4</div><div><div class="gloss"><span class="tok has" data-w="全部" role="button" tabindex="0" title="點看圖片">「全部</span> <span class="tok has" data-w="九百五十元" role="button" tabindex="0" title="點看圖片">九百五十元。」</span></div><div class="zh">「一共九百五十元。」</div></div><button class="play" onclick="playSent(3)">▶ 影片</button></div><div class="sent"><div class="n">5</div><div><div class="gloss"><span class="tok has" data-w="你" role="button" tabindex="0" title="點看圖片">「你</span> <span class="tok has" data-w="刷卡" role="button" tabindex="0" title="點看圖片">刷卡</span> <span class="tok has" data-w="付錢" role="button" tabindex="0" title="點看圖片">付錢</span> <span class="tok has" data-w="什麼" role="button" tabindex="0" title="點看圖片">什麼？」</span></div><div class="zh">「你要刷卡還是付現？」</div></div><button class="play" onclick="playSent(4)">▶ 影片</button></div><div class="sent"><div class="n">6</div><div><div class="gloss"><span class="tok has" data-w="爸爸" role="button" tabindex="0" title="點看圖片">爸爸</span> <span class="tok has" data-w="刷卡" role="button" tabindex="0" title="點看圖片">刷卡，</span> <span class="tok has" data-w="簽名" role="button" tabindex="0" title="點看圖片">簽名</span> <span class="tok has" data-w="完" role="button" tabindex="0" title="點看圖片">完，</span> <span class="tok has" data-w="發票" role="button" tabindex="0" title="點看圖片">發票</span> <span class="tok has" data-w="拿" role="button" tabindex="0" title="點看圖片">拿。</span></div><div class="zh">爸爸刷卡，簽好了名，拿取發票。</div></div><button class="play" onclick="playSent(5)">▶ 影片</button></div><div class="sent"><div class="n">7</div><div><div class="gloss"><span class="tok has" data-w="晚餐" role="button" tabindex="0" title="點看圖片">晚餐</span> <span class="tok has" data-w="豐盛" role="button" tabindex="0" title="點看圖片">豐盛</span> <span class="tok" data-w="好吃" role="button" tabindex="0" title="點看圖片">好吃，</span></div><div class="zh">晚餐豐盛又好吃，</div></div><button class="play" onclick="playSent(6)">▶ 影片</button></div><div class="sent"><div class="n">8</div><div><div class="gloss"><span class="tok has" data-w="謝謝" role="button" tabindex="0" title="點看圖片">謝謝</span> <span class="tok has" data-w="爸爸" role="button" tabindex="0" title="點看圖片">爸爸。</span></div><div class="zh">謝謝爸爸。</div></div><button class="play" onclick="playSent(7)">▶ 影片</button></div></section>
+<section class="card"><h2>手語詞彙（19）</h2><div class="vgrid"><div class="vcard" onclick="showImg('晚餐')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="晚餐" alt="晚餐"><div class="w">晚餐</div></div><div class="vcard" onclick="showImg('完')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="完" alt="完"><div class="w">完</div></div><div class="vcard" onclick="showImg('爸爸')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="爸爸" alt="爸爸"><div class="w">爸爸</div></div><div class="vcard" onclick="showImg('去')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="去" alt="去"><div class="w">去</div></div><div class="vcard" onclick="showImg('算')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="算" alt="算"><div class="w">算</div></div><div class="vcard" onclick="showImg('多少錢')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="多少錢" alt="多少錢"><div class="w">多少錢</div></div><div class="vcard" onclick="showImg('服務生')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="服務生" alt="服務生"><div class="w">服務生</div></div><div class="vcard" onclick="showImg('他')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="他" alt="他"><div class="w">他</div></div><div class="vcard" onclick="showImg('全部')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="全部" alt="全部"><div class="w">全部</div></div><div class="vcard" onclick="showImg('九百五十元')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="九百五十元" alt="九百五十元"><div class="w">九百五十元</div></div><div class="vcard" onclick="showImg('你')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="你" alt="你"><div class="w">你</div></div><div class="vcard" onclick="showImg('刷卡')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="刷卡" alt="刷卡"><div class="w">刷卡</div></div><div class="vcard" onclick="showImg('付錢')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="付錢" alt="付錢"><div class="w">付錢</div></div><div class="vcard" onclick="showImg('什麼')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="什麼" alt="什麼"><div class="w">什麼</div></div><div class="vcard" onclick="showImg('簽名')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="簽名" alt="簽名"><div class="w">簽名</div></div><div class="vcard" onclick="showImg('發票')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="發票" alt="發票"><div class="w">發票</div></div><div class="vcard" onclick="showImg('拿')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="拿" alt="拿"><div class="w">拿</div></div><div class="vcard" onclick="showImg('豐盛')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="豐盛" alt="豐盛"><div class="w">豐盛</div></div><div class="vcard" onclick="showImg('謝謝')"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-w="謝謝" alt="謝謝"><div class="w">謝謝</div></div></div></section>
 <section class="card"><h2>測驗</h2><div class="row">
 <button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'img2zh')">看圖片選中文</button>
 <button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'zh2img')">看中文選圖片</button></div>
 <div id="quiz"><p class="sub">選一種題型開始（10 題）</p></div></section>
 <p style="text-align:center"><a class="btn" href="index.html">← 回入口網站</a></p>
 </main>
-<div id="light" onclick="this.style.display='none'"><div><img id="lightimg"><div class="cap" id="lightcap"></div></div></div>
+<div id="pop" onclick="if(event.target===this)closePop()"><div class="box">
+<button class="x" onclick="closePop()" aria-label="關閉">✕</button>
+<div class="badge" id="popbadge"></div><div class="word" id="popword"></div>
+<div id="popbody"><div class="noimg">載入中…</div></div></div></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";let _idx=null;
 const ALIAS={"生病": "生病病", "病": "生病病", "醫生": "醫生醫師", "醫師": "醫生醫師", "看醫生": "看醫生就醫", "就醫": "看醫生就醫", "好像": "好像像", "像": "好像像", "告訴(我)": "告訴我", "(狗)走路": "狗走路", "照顧(我)": "照顧我", "帶(物品)": "帶", "要(確定的表情)": "要", "陪(我)去": "陪去", "快樂": "快樂開心", "開心": "快樂開心", "飛盤": "玩飛盤", "跑來跑去": "跑到處跑", "決定": "確定", "國外": "外國", "戴眼鏡": "眼鏡"};
 async function loadIdx(){if(_idx)return _idx;const r=await fetch(FB+"/imagesIndex.json");const d=await r.json();_idx={};
  for(const v of Object.values(d||{}))for(const n of (v.names||[]))if(!_idx[n])_idx[n]=v.id;return _idx;}
-async function imgUrl(word){const idx=await loadIdx();const id=idx[word]||idx[ALIAS[word]||""];if(!id)return null;
+async function imgUrl(word){const idx=await loadIdx();
+ const cand=[word,ALIAS[word],word.replace(/\+{1,}$/,""),word.replace(/\([^)]*\)/g,""),ALIAS[word.replace(/\([^)]*\)/g,"")],word.replace(/[()]/g,"")];
+ let id=null;for(const c of cand){if(c&&idx[c]){id=idx[c];break;}}if(!id)return null;
  const r=await fetch(FB+"/images/"+id+".json");const d=await r.json();
  return typeof d==="string"?d:(d&&(d.data||d.dataUrl||d.url||d.src))||null;}
 const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
@@ -84,7 +100,7 @@ function startQuiz(mount,words,type){
  }
  render();}
 
-const VIDEO="1zIrb9B9OW_GiOg8l422ZhBAgSYC5dyXD",TIMES=[193.6, 196.2, 200.3, 202.4, 205.2, 210.5, 217.8, 221.2],VOCAB=["完", "去", "算", "多少錢", "他", "全部", "九百五十元", "你", "刷卡", "付錢", "什麼", "爸爸", "簽名", "發票", "拿", "晚餐", "豐盛", "謝謝"];
+const VIDEO="1zIrb9B9OW_GiOg8l422ZhBAgSYC5dyXD",TIMES=[193.6, 196.2, 200.3, 202.4, 205.2, 210.5, 217.8, 221.2],VOCAB=["晚餐", "完", "爸爸", "去", "算", "多少錢", "服務生", "他", "全部", "九百五十元", "你", "刷卡", "付錢", "什麼", "簽名", "發票", "拿", "豐盛", "謝謝"];
 let timer=null,cur=-1;
 function embed(t){document.getElementById("vwrap").innerHTML=
  '<iframe allow="autoplay; fullscreen" allowfullscreen src="https://drive.google.com/file/d/'+VIDEO+'/preview#t='+Math.floor(t)+'"></iframe>';
@@ -97,8 +113,18 @@ function playSent(i){cur=i;embed(TIMES[i]);document.getElementById("vwrap").scro
   document.getElementById("done").innerHTML='<button onclick="playSent('+i+')">↻ 重播這一句</button>'+
   (i+1<TIMES.length?'<button class="on" onclick="playSent('+(i+1)+')">下一句 ▶</button>':"");},
   Math.max(1500,(end-TIMES[i])*1000));}
-async function showImg(w){const u=await imgUrl(w);if(!u)return;
- document.getElementById("lightimg").src=u;document.getElementById("lightcap").textContent=w;
- document.getElementById("light").style.display="grid";}
+const UNIT_LABEL="第8冊第4單元";
+function closePop(){document.getElementById("pop").style.display="none";}
+async function showImg(w){const pop=document.getElementById("pop");
+ document.getElementById("popbadge").textContent=UNIT_LABEL;
+ document.getElementById("popword").textContent=w;
+ document.getElementById("popbody").innerHTML='<div class="noimg">載入中…</div>';
+ pop.style.display="grid";
+ const u=await imgUrl(w);
+ document.getElementById("popbody").innerHTML=u?'<img src="'+u+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>';}
+document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t)showImg(t.dataset.w);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
+ const t=e.target.closest&&e.target.closest(".tok");
+ if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showImg(t.dataset.w);}});
 lazyImgs();
 </script></body></html>
