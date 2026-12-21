@@ -1617,11 +1617,11 @@
             const q = quizState.qs[quizState.idx];
             quizState.answered = false;
             let prompt = '';
-            if (q.type === 'img2zh') prompt = `<div style="font-weight:900;font-size:1.6rem;margin-bottom:.8rem;">這張圖片的手語詞彙是？</div><div style="position:relative;max-width:300px;margin:0 auto;overflow:hidden;border-radius:1rem;border:2px solid #d1fae5;"><img src="${getImgUrlForVocab(q.answer)}" style="width:100%;display:block;"></div>`;
+            if (q.type === 'img2zh') prompt = `<div style="font-weight:900;font-size:1.6rem;margin-bottom:.8rem;">這張圖片的手語詞彙是？</div><div style="position:relative;max-width:300px;margin:0 auto;overflow:hidden;border-radius:1rem;border:2px solid #d1fae5;"><img data-lazy-img="${esc(getImgIdForVocab(q.answer))}" src="${getImgUrlForVocab(q.answer)}" style="width:100%;display:block;"></div>`;
             else if (q.type === 'zh2img') prompt = `<div style="font-weight:900;font-size:1.6rem;margin-bottom:.8rem;">「${esc(q.answer.id)}」的手語圖片是哪一張？</div>`;
             else prompt = `<div style="font-weight:900;margin-bottom:.8rem;">句子挖空：選出正確詞彙</div><div style="font-size:1.25rem;font-weight:700;line-height:1.8;">${esc(q.cloze.tsl.replace(q.answer.id, '＿＿＿'))}</div><div style="color:#6b7280;font-size:.9rem;">${esc(q.cloze.zh || '')}</div>`;
             const opts = q.options.map((o, i) => q.type === 'zh2img'
-                ? `<button data-quiz-opt="${i}" onclick="answerQuiz(${i})" style="border:2px solid #d1fae5;border-radius:1rem;padding:.4rem;background:#fff;cursor:pointer;"><span style="position:relative;display:block;overflow:hidden;border-radius:.7rem;"><img src="${getImgUrlForVocab(o)}" style="width:100%;display:block;"></span></button>`
+                ? `<button data-quiz-opt="${i}" onclick="answerQuiz(${i})" style="border:2px solid #d1fae5;border-radius:1rem;padding:.4rem;background:#fff;cursor:pointer;"><span style="position:relative;display:block;overflow:hidden;border-radius:.7rem;"><img data-lazy-img="${esc(getImgIdForVocab(o))}" src="${getImgUrlForVocab(o)}" style="width:100%;display:block;"></span></button>`
                 : `<button data-quiz-opt="${i}" onclick="answerQuiz(${i})" style="border:2px solid #d1fae5;border-radius:1rem;padding:.9rem;background:#fff;cursor:pointer;font-weight:900;font-size:1.05rem;">${esc(o.id)}</button>`).join('');
             document.getElementById('quiz-area').innerHTML = `
                 <div style="display:flex;justify-content:space-between;color:#6b7280;font-size:.85rem;font-weight:700;margin-bottom:.8rem;"><span>第 ${quizState.idx + 1} / ${quizState.qs.length} 題</span><span>答對 ${quizState.score}</span></div>
@@ -2230,7 +2230,7 @@
                             </div>
                             <div class="text-center my-auto">
                                 ${m
-                                    ? `<img src="${m.rec.url}" alt="${esc(v.word)}" loading="lazy" decoding="async" title="圖片：${esc(m.rec.src || '')}" class="mx-auto max-h-28 max-w-full object-contain rounded-xl mb-1.5 bg-white">`
+                                    ? `<img data-lazy-img="${esc(m.rec.id)}" src="${m.rec.url || LAZY_IMG_PLACEHOLDER}" alt="${esc(v.word)}" loading="lazy" decoding="async" title="圖片：${esc(m.rec.src || '')}" class="mx-auto max-h-28 max-w-full object-contain rounded-xl mb-1.5 bg-white">`
                                     : `<button data-act="pick" class="mx-auto mb-1.5 px-2.5 py-1 rounded-lg border-2 border-dashed border-sky-300 text-sky-600 text-[11px] font-bold hover:bg-sky-50"><i class="fa-solid fa-image mr-1"></i>上傳「${vid}」圖片</button>`}
                                 <div class="${m ? 'text-xl' : 'text-2xl sm:text-3xl'} font-black text-emerald-950 tsl-gloss mb-1.5">${esc(v.word)}</div>
                                 ${getArrowBadge(v.arrow)}
@@ -3122,7 +3122,9 @@
             if (nid && IMG_BANK.has(nid)) return { rec: IMG_BANK.get(nid), how: 'name' };
             return null;
         }
-        function getImgUrlForVocab(v) { const m = imgMatchFor(v); return m ? m.rec.url : null; }
+        const LAZY_IMG_PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+        function getImgUrlForVocab(v) { const m = imgMatchFor(v); return m ? (m.rec.url || LAZY_IMG_PLACEHOLDER) : null; }
+        function getImgIdForVocab(v) { const m = imgMatchFor(v); return m ? m.rec.id : ''; }
         function hasImgFor(ref) { return !!getImgUrlForVocab(findVocabByRef(ref)); }
 
         function bumpImgVersion() { imgVersion++; _combinedCache = null; }
@@ -3150,7 +3152,7 @@
         function inspectorImg(v) {
             const m = imgMatchFor(v);
             if (m) {
-                return `<img src="${m.rec.url}" alt="${esc(v.word)}" decoding="async" class="mt-2 w-full max-h-56 object-contain rounded-2xl border-2 border-emerald-100 bg-white">`;
+                return `<img data-lazy-img="${esc(m.rec.id)}" src="${m.rec.url || LAZY_IMG_PLACEHOLDER}" alt="${esc(v.word)}" decoding="async" class="mt-2 w-full max-h-56 object-contain rounded-2xl border-2 border-emerald-100 bg-white">`;
             }
             return `<button data-act="pick" data-vid="${esc(v.id)}" class="mt-2 px-3 py-1.5 rounded-xl border-2 border-dashed border-sky-300 text-sky-600 text-xs font-bold hover:bg-sky-50"><i class="fa-solid fa-image mr-1"></i>上傳「${esc(v.id)}」的圖片</button>`;
         }
@@ -3335,7 +3337,7 @@
                 const opts = '<option value="">指定給哪個課文詞彙…（不指定則留在總庫）</option>' + sorted.map(x =>
                     `<option value="${esc(x.v.id)}">${near(x) ? '【相近】' : ''}${x.has ? '✓ ' : ''}第${x.v.unit}單元・${esc(x.v.id)}</option>`).join('');
                 return `<div class="flex items-center gap-2 p-2 rounded-2xl border border-amber-200 bg-amber-50/60">
-                    <img src="${rec.url}" decoding="async" class="w-14 h-14 object-contain rounded-lg bg-white border">
+                    <img data-lazy-img="${esc(rec.id)}" src="${rec.url || LAZY_IMG_PLACEHOLDER}" decoding="async" class="w-14 h-14 object-contain rounded-lg bg-white border">
                     <div class="flex-1 min-w-0">
                         <div class="text-xs font-bold text-gray-700 truncate" title="${esc(rec.src)}">${esc(rec.src)}</div>
                         <select data-pending="${i}" class="mt-1 w-full text-xs rounded-lg border border-amber-300 py-1">${opts}</select>
@@ -3351,7 +3353,7 @@
                     ? `<span class="text-[10px] font-bold px-1 rounded bg-amber-100 text-amber-800" title="手動指定的圖片：${esc(m.rec.src)}">手動指定</span>`
                     : `<span class="text-[10px] font-bold px-1 rounded bg-emerald-100 text-emerald-800">檔名相同</span>`);
                 return `<div class="rounded-2xl border-2 ${m ? 'border-emerald-300 bg-emerald-50/50' : 'border-gray-200 bg-white'} p-2 flex flex-col items-center text-center gap-1">
-                    <div class="h-16 w-full flex items-center justify-center">${m ? `<img src="${m.rec.url}" loading="lazy" decoding="async" class="max-h-16 max-w-full object-contain">` : '<span class="text-xs text-gray-400 font-bold">未上傳</span>'}</div>
+                    <div class="h-16 w-full flex items-center justify-center">${m ? `<img data-lazy-img="${esc(m.rec.id)}" src="${m.rec.url || LAZY_IMG_PLACEHOLDER}" loading="lazy" decoding="async" class="max-h-16 max-w-full object-contain">` : '<span class="text-xs text-gray-400 font-bold">未上傳</span>'}</div>
                     <div class="text-xs font-black tsl-gloss text-emerald-950 leading-tight">${esc(v.id)}</div>
                     ${badge}
                     <div class="flex gap-1">
@@ -3377,7 +3379,7 @@
                 const inCur = used.has(r.id);
                 const label = r.names[0] || r.src || '（無名稱）';
                 return `<div class="rounded-xl border ${inCur ? 'border-emerald-300 bg-emerald-50/40' : 'border-sky-200 bg-sky-50/30'} p-2 flex flex-col items-center text-center gap-1">
-                    <img src="${r.url}" loading="lazy" decoding="async" class="h-12 w-full object-contain bg-white rounded">
+                    <img data-lazy-img="${esc(r.id)}" src="${r.url || LAZY_IMG_PLACEHOLDER}" loading="lazy" decoding="async" class="h-12 w-full object-contain bg-white rounded">
                     <div class="text-xs font-black tsl-gloss text-gray-900 truncate w-full" title="${esc(r.src || label)}">${esc(label)}</div>
                     <div class="flex items-center justify-between w-full pt-0.5">
                         <span class="text-[10px] font-bold px-1.5 rounded ${inCur ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${inCur ? '本冊已配對' : '跨冊待機中'}</span>
@@ -3427,6 +3429,7 @@
                 scBook.textContent = JSON.stringify({ bookshelf: BOOKSHELF_DATA }).replace(/</g, '\\u003c');
                 mainScript.parentNode.insertBefore(scBook, mainScript);
 
+                if (typeof ensureAllLazyImages === 'function') await ensureAllLazyImages();
                 const items = [];
                 for (const r of IMG_BANK.values()) {
                     const data = r.blob ? await blobToDataUrl(r.blob) : r.url;
@@ -3664,6 +3667,11 @@
                     })
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
+                await fetch(`${RTDB_URL}/imagesIndex/${encodeURIComponent(rec.id)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: rec.id, names: rec.names || [], src: rec.src || '', legacy: !!rec.legacy })
+                }).catch(e => console.warn('圖片索引同步失敗：', e));
                 showCloudBadge('雲端已連線', true);
             } catch (e) {
                 console.error('圖片上傳失敗：', e);
@@ -3678,6 +3686,7 @@
             await _origIdbImgDel(id);
             try {
                 await fetch(`${RTDB_URL}/images/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
+                await fetch(`${RTDB_URL}/imagesIndex/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
             } catch (e) {
                 console.warn('刪除雲端圖片警告：', e);
             }
@@ -3690,6 +3699,7 @@
             await _origIdbImgClear();
             try {
                 await fetch(`${RTDB_URL}/images.json`, { method: 'DELETE' });
+                await fetch(`${RTDB_URL}/imagesIndex.json`, { method: 'DELETE' });
             } catch (e) {
                 console.error('清除雲端圖片失敗：', e);
             }
@@ -3707,6 +3717,60 @@
             }).catch(e => console.error('手動指定同步失敗：', e));
         };
 
+
+        // 5b. 圖片逐張載入：開站只讀輕量索引，圖片滑到/點到才下載單張，避免舊手機一次解析全部 base64
+        const _lazyImgPromises = new Map();
+        function ensureLazyImage(rec) {
+            if (!rec || rec.url) return Promise.resolve(rec);
+            if (_lazyImgPromises.has(rec.id)) return _lazyImgPromises.get(rec.id);
+            const pr = fetch(`${RTDB_URL}/images/${encodeURIComponent(rec.id)}.json`)
+                .then(r => r.ok ? r.json() : null)
+                .then(it => {
+                    if (it && it.data) {
+                        rec.url = it.data;
+                        rec.lazy = false;
+                        document.querySelectorAll(`img[data-lazy-img="${CSS.escape(rec.id)}"]`).forEach(im => { im.src = rec.url; });
+                    }
+                    return rec;
+                })
+                .catch(e => { console.warn('單張圖片載入失敗：', rec.id, e); return rec; })
+                .finally(() => _lazyImgPromises.delete(rec.id));
+            _lazyImgPromises.set(rec.id, pr);
+            return pr;
+        }
+        async function ensureAllLazyImages() {
+            const lazy = [...IMG_BANK.values()].filter(r => !r.url);
+            for (let i = 0; i < lazy.length; i += 6) {
+                await Promise.all(lazy.slice(i, i + 6).map(ensureLazyImage));
+            }
+        }
+        const _lazyImgObserver = ('IntersectionObserver' in window)
+            ? new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    _lazyImgObserver.unobserve(en.target);
+                    const rec = IMG_BANK.get(en.target.dataset.lazyImg);
+                    if (rec && !rec.url) ensureLazyImage(rec);
+                });
+            }, { rootMargin: '300px' })
+            : null;
+        function watchLazyImgs(root) {
+            (root || document).querySelectorAll('img[data-lazy-img]').forEach(im => {
+                const rec = IMG_BANK.get(im.dataset.lazyImg);
+                if (!rec) return;
+                if (rec.url) { if (im.src !== rec.url) im.src = rec.url; return; }
+                if (_lazyImgObserver) _lazyImgObserver.observe(im);
+                else ensureLazyImage(rec);
+            });
+        }
+        new MutationObserver(muts => {
+            muts.forEach(mu => mu.addedNodes.forEach(n => {
+                if (n.nodeType !== 1) return;
+                if (n.matches && n.matches('img[data-lazy-img]')) watchLazyImgs(n.parentNode || document);
+                else if (n.querySelector && n.querySelector('img[data-lazy-img]')) watchLazyImgs(n);
+            }));
+        }).observe(document.body, { childList: true, subtree: true });
+
         // 6. 網頁開啟時自動從雲端讀取最新課文與圖片
         async function syncFromRtdbOnStart() {
             try {
@@ -3714,7 +3778,7 @@
 
                 // 三份資料同時開始下載，但課文先到先顯示，不等較大的圖片資料
                 const bookPromise = fetch(`${RTDB_URL}/bookshelf.json`);
-                const imgPromise = new Promise(r => setTimeout(() => r(fetch(`${RTDB_URL}/images.json`)), 800));
+                const imgPromise = fetch(`${RTDB_URL}/imagesIndex.json`);
                 const assignPromise = fetch(`${RTDB_URL}/imgAssign.json`);
                 const bookRes = await bookPromise;
                 if (bookRes.ok) {
@@ -3726,7 +3790,8 @@
                         rebuildVocabularyFromLessons();
                         await loadMasteredState();
                         // 雲端書櫃若還留著誤植的舊冊，剔除後寫回雲端與本機，徹底移除
-                        if (purged) await saveCustomBookState();
+                        // 存進本機，下次打開先用本機書櫃立即顯示，雲端在背景更新（只寫本機 IndexedDB，不寫回雲端）
+                        await _origSaveBook();
                     }
                 }
 
@@ -3738,22 +3803,45 @@
                 showCloudBadge('雲端已連線', true);
 
                 const [imgRes, assignRes] = await Promise.all([imgPromise, assignPromise]);
-                if (imgRes.ok) {
-                    const cloudImgs = await imgRes.json();
-                    if (cloudImgs && typeof cloudImgs === 'object') {
-                        Object.values(cloudImgs).forEach(it => {
-                            if (!it || !it.data || IMG_TOMB.has(it.id)) return;
-                            const rec = {
-                                id: it.id,
-                                names: (it.names || []).filter(Boolean),
-                                src: it.src || '',
-                                url: it.data,
-                                embedded: true,
-                                legacy: !!it.legacy
-                            };
-                            IMG_BANK.set(rec.id, rec);
-                            indexRecord(rec);
-                        });
+                let cloudIndex = null;
+                if (imgRes.ok) cloudIndex = await imgRes.json();
+                if (cloudIndex && typeof cloudIndex === 'object' && Object.keys(cloudIndex).length) {
+                    // 輕量索引：先建佔位紀錄（詞彙底線/配對照常），圖片本體用到才逐張下載
+                    Object.values(cloudIndex).forEach(it => {
+                        if (!it || !it.id || IMG_TOMB.has(it.id)) return;
+                        if (IMG_BANK.has(it.id) && IMG_BANK.get(it.id).url) return;
+                        const rec = {
+                            id: it.id,
+                            names: (it.names || []).filter(Boolean),
+                            src: it.src || '',
+                            url: '',
+                            embedded: true,
+                            lazy: true,
+                            legacy: !!it.legacy
+                        };
+                        IMG_BANK.set(rec.id, rec);
+                        indexRecord(rec);
+                    });
+                } else {
+                    // 索引還沒建立時退回舊方式，確保圖片不會不見
+                    const fullRes = await fetch(`${RTDB_URL}/images.json`);
+                    if (fullRes.ok) {
+                        const cloudImgs = await fullRes.json();
+                        if (cloudImgs && typeof cloudImgs === 'object') {
+                            Object.values(cloudImgs).forEach(it => {
+                                if (!it || !it.data || IMG_TOMB.has(it.id)) return;
+                                const rec = {
+                                    id: it.id,
+                                    names: (it.names || []).filter(Boolean),
+                                    src: it.src || '',
+                                    url: it.data,
+                                    embedded: true,
+                                    legacy: !!it.legacy
+                                };
+                                IMG_BANK.set(rec.id, rec);
+                                indexRecord(rec);
+                            });
+                        }
                     }
                 }
 
@@ -3785,9 +3873,9 @@
             }
         });
 
-        window.addEventListener('load', () => {
-            setTimeout(syncFromRtdbOnStart, 500);
-        });
+        // 不等全部資源載完，DOM 好了就開始讀雲端，課文早點出現
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncFromRtdbOnStart);
+        else syncFromRtdbOnStart();
     </script>
 
 
@@ -3925,7 +4013,7 @@
                     const isActive = r.id === pairSelectedImgId;
                     return `
                         <div class="pair-img-card ${isActive ? 'active' : ''}" onclick="selectPairImage('${esc(r.id)}')">
-                            <img src="${r.url}" alt="${esc(label)}" loading="lazy" decoding="async">
+                            <img data-lazy-img="${esc(r.id)}" src="${r.url || LAZY_IMG_PLACEHOLDER}" alt="${esc(label)}" loading="lazy" decoding="async">
                             <div class="text-xs font-bold text-gray-800 truncate" title="${esc(r.src || label)}">${esc(label)}</div>
                             <div class="text-[11px] mt-0.5 ${cnt > 0 ? 'text-sky-700 font-black' : 'text-gray-400'}">已配對 ${cnt} 筆</div>
                         </div>`;
@@ -3961,7 +4049,7 @@
                                 ${m ? `<span class="px-1.5 py-0.5 rounded ${m.how === 'assign' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${m.how === 'assign' ? '手動' : '檔名相同'}</span>` : ''}
                             </div>
                             <div class="pair-vocab-thumb">
-                                ${m ? `<img src="${m.rec.url}" alt="${esc(v.id)}" loading="lazy" decoding="async">` : '尚未配對'}
+                                ${m ? `<img data-lazy-img="${esc(m.rec.id)}" src="${m.rec.url || LAZY_IMG_PLACEHOLDER}" alt="${esc(v.id)}" loading="lazy" decoding="async">` : '尚未配對'}
                             </div>
                             <div class="text-sm font-black tsl-gloss text-emerald-950 break-words">${esc(v.id)}</div>
                             <div class="w-full flex justify-center">
