@@ -1824,7 +1824,8 @@
                     '11Qem4u84r5zaKqgioF6w1CM9eOGFxRYo': 268
                 };
                 const manual = url.match(/[#?&]t=(\d+)/);
-                const start = manual ? Number(manual[1]) : textStart[drive[1]];
+                const autoTimes = (typeof SENTENCE_VIDEO_TIMES !== 'undefined') ? SENTENCE_VIDEO_TIMES[drive[1]] : null;
+                const start = manual ? Number(manual[1]) : (textStart[drive[1]] ?? (autoTimes && autoTimes.length ? Math.max(0, autoTimes[0] - 10) : undefined));
                 return `https://drive.google.com/file/d/${drive[1]}/preview` + (start ? `#t=${start}` : '');
             }
             const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);

@@ -29,7 +29,7 @@ def detect(fid, count):
             row = y*W*3
             for x in range(0,300):
                 j = row+x*3; r,g,b = f[j],f[j+1],f[j+2]
-                if r>230 and g>200 and b<120: cnt += 1
+                if (r>230 and g>200 and b<120) or (r>150 and g>195 and b<115 and g>=r): cnt += 1
         if cnt>1000 and not in_seg:
             segs.append(round(i/2-1)); in_seg = True
         elif cnt<=1000:
