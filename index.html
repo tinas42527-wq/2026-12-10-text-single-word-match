@@ -3714,7 +3714,7 @@
 
                 // 三份資料同時開始下載，但課文先到先顯示，不等較大的圖片資料
                 const bookPromise = fetch(`${RTDB_URL}/bookshelf.json`);
-                const imgPromise = fetch(`${RTDB_URL}/images.json`);
+                const imgPromise = new Promise(r => setTimeout(() => r(fetch(`${RTDB_URL}/images.json`)), 800));
                 const assignPromise = fetch(`${RTDB_URL}/imgAssign.json`);
                 const bookRes = await bookPromise;
                 if (bookRes.ok) {
