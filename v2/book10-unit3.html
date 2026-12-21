@@ -24,6 +24,10 @@ button.on{background:var(--ac);color:#fff}
 #pop img{width:100%;max-height:56vh;object-fit:contain;background:#fdf7fa;border-radius:14px}
 #pop .noimg{padding:44px 0;color:#a08aa8;font-size:18px;background:#fdf7fa;border-radius:14px}
 #pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}
+#pop .ex{margin-top:12px;background:#f7ecfa;border-radius:14px;padding:10px 12px;text-align:left}
+#pop .ex .lab{font-size:13px;font-weight:800;color:var(--ac)}
+#pop .ex .g{font-size:19px;font-weight:700;margin-top:2px}
+#pop .ex .z{opacity:.8;margin-top:2px}
 body.hidezh .zh{display:none}
 .play{margin-left:auto;flex:0 0 auto}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
@@ -63,7 +67,9 @@ select{font-size:15px;padding:8px;border-radius:10px;border:1px solid #d9c2dd}
 <div id="pop" onclick="if(event.target===this)closePop()"><div class="box">
 <button class="x" onclick="closePop()" aria-label="關閉">✕</button>
 <div class="badge" id="popbadge"></div><div class="word" id="popword"></div>
-<div id="popbody"><div class="noimg">載入中…</div></div></div></div>
+<div id="popbody"><div class="noimg">載入中…</div></div>
+<div class="ex"><div class="lab">例句</div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div></div>
+</div></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";let _idx=null;
 const ALIAS={"生病": "生病病", "病": "生病病", "醫生": "醫生醫師", "醫師": "醫生醫師", "看醫生": "看醫生就醫", "就醫": "看醫生就醫", "好像": "好像像", "像": "好像像", "告訴(我)": "告訴我", "(狗)走路": "狗走路", "照顧(我)": "照顧我", "帶(物品)": "帶", "要(確定的表情)": "要", "陪(我)去": "陪去", "快樂": "快樂開心", "開心": "快樂開心", "飛盤": "玩飛盤", "跑來跑去": "跑到處跑", "決定": "確定", "國外": "外國", "戴眼鏡": "眼鏡"};
@@ -101,6 +107,10 @@ function startQuiz(mount,words,type){
  render();}
 
 const VIDEO="13O8VumKb1eEQQC9a_PA-ez73cgNqyCtw",TIMES=[266.1, 274.1, 281.0, 287.8, 295.1, 300.3, 303.6, 310.4, 317.1, 322.8],VOCAB=["早上", "我們", "慶生會", "開始", "準備", "玉米濃湯", "媽媽", "煮", "要", "這兩個", "爸爸", "會", "客廳", "布置", "我", "哥哥", "我們兩個", "氣球", "二十", "有", "晚上", "朋友", "來", "聊天", "蛋糕", "吃", "一起", "可以", "妹妹", "腳踏車", "想", "玩具", "再", "生日", "快樂", "每天", "開心"];
+const LESSON=[["星期天 早上 我們 慶生會 開始 準備，", "星期天早上我們開始準備慶生會，"], ["玉米濃湯 媽媽 煮 要，", "媽媽要煮玉米濃湯，"], ["漢堡 披薩 這兩個 爸爸 準備 會。", "爸爸會準備漢堡和披薩。"], ["客廳 布置 我 哥哥 我們兩個 幫忙，", "哥哥和我幫忙布置客廳，"], ["氣球 二十 我 準備 有。", "我準備了二十個氣球。"], ["晚上 朋友 來，", "晚上朋友來，"], ["大家 聊天 蛋糕 吃++ 一起 可以。", "大家可以一起聊天、吃蛋糕。"], ["妹妹 爸爸 媽媽 腳踏車 (爸爸、 媽媽)送(妹妹) 想，", "爸爸和媽媽想要送妹妹腳踏車，"], ["妹妹 我 玩具 (我)送(妹妹) 要，", "我要送她玩具，"], ["再 祝福(她)： 「生日 快樂， 每天 開心！」", "並且祝福她：「生日快樂，天天開心！」"]];
+function exampleOf(w){const clean=t=>t.replace(/[，。！？、：；「」『』…]/g,"");
+ const s=LESSON.find(s=>s[0].split(/\s+/).some(t=>clean(t)===w))||LESSON.find(s=>s[0].includes(w));
+ return s||["我 "+w+"。","我"+w+"。"];}
 let timer=null,cur=-1;
 function embed(t){document.getElementById("vwrap").innerHTML=
  '<iframe allow="autoplay; fullscreen" allowfullscreen src="https://drive.google.com/file/d/'+VIDEO+'/preview#t='+Math.floor(t)+'"></iframe>';
@@ -118,6 +128,8 @@ function closePop(){document.getElementById("pop").style.display="none";}
 async function showImg(w){const pop=document.getElementById("pop");
  document.getElementById("popbadge").textContent=UNIT_LABEL;
  document.getElementById("popword").textContent=w;
+ const ex=exampleOf(w);document.getElementById("popExG").textContent=ex[0];
+ document.getElementById("popExZ").textContent=ex[1];
  document.getElementById("popbody").innerHTML='<div class="noimg">載入中…</div>';
  pop.style.display="grid";
  const u=await imgUrl(w);
