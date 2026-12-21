@@ -1764,12 +1764,9 @@
 
         function renderReaderUnitTabs() {
             const container = document.getElementById('reader-unit-tabs');
-            container.innerHTML = LESSONS_DATA.map(lesson => `
-                <button onclick="selectReaderUnit(${Number(lesson.unit)})" id="reader-unit-btn-${Number(lesson.unit)}"
-                    style="padding:.45rem .95rem;font-size:.85rem;" class="rounded-full font-bold transition border-2 ${lesson.unit === currentUnit ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'}">
-                    ${esc(toChineseUnitLabel(lesson.unit))}
-                </button>
-            `).join('');
+            container.innerHTML = `<select onchange="selectReaderUnit(Number(this.value))" style="padding:.5rem 2rem .5rem 1rem;border-radius:9999px;border:2px solid #bae6fd;background:linear-gradient(135deg,#e0f2fe,#f5f3ff);color:#075985;font-weight:800;font-size:.9rem;cursor:pointer;outline:none;">` +
+                LESSONS_DATA.map(lesson => `<option value="${Number(lesson.unit)}" ${lesson.unit === currentUnit ? 'selected' : ''}>${esc(toChineseUnitLabel(lesson.unit))}</option>`).join('') +
+                `</select>`;
         }
 
         function toggleSentenceTools(btn, event) {
