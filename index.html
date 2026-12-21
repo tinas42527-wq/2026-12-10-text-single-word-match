@@ -397,7 +397,7 @@
                                     </button>
                                 </div>
                                 <span id="header-book-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">教育部部編版教材 第10冊</span>
-                                <span id="header-progress-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">熟練詞彙: 0/0</span> <button id="nav-symbol-btn" onclick="toggleSymbolModal(true)" style="font-size:.75rem;font-weight:700;padding:.125rem .5rem;border-radius:9999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;cursor:pointer;" title="查看手語標記符號說明"><i class="fa-solid fa-circle-info"></i> 符號說明</button>
+                                <span id="header-progress-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">熟練詞彙: 0/0</span> <button id="nav-symbol-btn" onclick="toggleSymbolModal(true)" style="font-size:.75rem;font-weight:700;padding:.125rem .5rem;border-radius:9999px;background:#ede9fe;color:#6d5a8a;border:1px solid #d8c8ec;cursor:pointer;" title="查看手語標記符號說明"><i class="fa-solid fa-circle-info"></i> 符號說明</button>
                             </div>
                             <h1 id="header-main-title" class="text-xl sm:text-2xl font-black text-emerald-950 tracking-tight">妹妹過生日｜臺灣手語互動網</h1>
                         </div>
@@ -3712,12 +3712,11 @@
             try {
                 showCloudBadge('讀取雲端中...', true);
 
-                // 書櫃、圖片、配對三份資料平行下載，縮短等待
-                const [bookRes, imgRes, assignRes] = await Promise.all([
-                    fetch(`${RTDB_URL}/bookshelf.json`),
-                    fetch(`${RTDB_URL}/images.json`),
-                    fetch(`${RTDB_URL}/imgAssign.json`)
-                ]);
+                // 三份資料同時開始下載，但課文先到先顯示，不等較大的圖片資料
+                const bookPromise = fetch(`${RTDB_URL}/bookshelf.json`);
+                const imgPromise = fetch(`${RTDB_URL}/images.json`);
+                const assignPromise = fetch(`${RTDB_URL}/imgAssign.json`);
+                const bookRes = await bookPromise;
                 if (bookRes.ok) {
                     const cloudShelf = await bookRes.json();
                     if (cloudShelf && Array.isArray(cloudShelf.books) && cloudShelf.books.length) {
@@ -3731,6 +3730,14 @@
                     }
                 }
 
+                // 課文先顯示出來，學生不用等圖片下載完才看到單元
+                renderBookshelfUI();
+                renderReaderUnitTabs();
+                selectReaderUnit(LESSONS_DATA[0]?.unit || 1);
+                updateMasteredBadge();
+                showCloudBadge('雲端已連線', true);
+
+                const [imgRes, assignRes] = await Promise.all([imgPromise, assignPromise]);
                 if (imgRes.ok) {
                     const cloudImgs = await imgRes.json();
                     if (cloudImgs && typeof cloudImgs === 'object') {
