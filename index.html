@@ -1908,7 +1908,7 @@
             if (valid) {
                 const embed = getVideoEmbedUrl(url);
                 if (embed) {
-                    html += `<div style="display:flex;gap:.6rem;flex-wrap:wrap;"><button onclick="toggleUnitVideoPlayer()" style="flex:1;min-width:200px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.7rem 1rem;border-radius:1rem;border:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;cursor:pointer;"><i class="fa-solid fa-circle-play"></i> <span id="unit-video-toggle-label">觀看本單元課文影片</span></button>`;
+                    html += `<div style="display:flex;gap:.6rem;flex-wrap:nowrap;"><button onclick="toggleUnitVideoPlayer()" style="flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.7rem 1rem;border-radius:1rem;border:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;cursor:pointer;"><i class="fa-solid fa-circle-play"></i> <span id="unit-video-toggle-label">觀看本單元課文影片</span></button>`;
                     html += `<button onclick="playUnitVideoFromStart()" style="display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#fff;color:#dc2626;font-weight:900;padding:.7rem 1rem;border-radius:1rem;border:2px solid #dc2626;font-size:.95rem;cursor:pointer;white-space:nowrap;">⏮ 從頭播放</button></div>`;
                     html += `<div id="unit-video-player" data-embed="${esc(embed)}" style="display:none;margin-top:.7rem;"></div>`;
                 } else {
