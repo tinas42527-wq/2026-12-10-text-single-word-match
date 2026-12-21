@@ -1859,7 +1859,7 @@
             if (t === null) return;
             const nextT = sentenceVideoTime(lesson, idx + 1);
             // 播放器載入完成才計時；緩衝涵蓋學生點播放的時間，確保整句打完
-            const dur = (nextT !== null ? nextT - t : 7) + 4;
+            const dur = (nextT !== null ? nextT - t : 7) + 1.5;
             clearTimeout(window._sentenceStopTimer);
             window._sentenceStopTimer = setTimeout(() => {
                 const p = document.getElementById('unit-video-player');
