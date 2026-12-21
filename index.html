@@ -680,7 +680,7 @@
             <input id="teacher-pw-input" type="password" autocomplete="off" placeholder="教師密碼"
                    style="width:100%;box-sizing:border-box;padding:.7rem .9rem;border:2px solid #a7f3d0;border-radius:.9rem;font-size:1rem;outline:none;"
                    onkeydown="if(event.key==='Enter')submitTeacherPassword()">
-            <p id="teacher-pw-error" style="display:none;color:#e11d48;font-size:.8rem;font-weight:700;margin-top:.5rem;">密碼不正確，請再試一次。</p>
+            <p id="teacher-pw-error" style="display:none;color:#7c3aed;font-size:.8rem;font-weight:700;margin-top:.5rem;">密碼不正確，請再試一次。</p>
             <div style="display:flex;gap:.5rem;margin-top:1.1rem;">
                 <button onclick="closeTeacherPassword()" style="flex:1;padding:.65rem;border-radius:.9rem;background:#f3f4f6;color:#374151;font-weight:700;">取消</button>
                 <button onclick="submitTeacherPassword()" style="flex:1;padding:.65rem;border-radius:.9rem;background:#059669;color:#fff;font-weight:900;">解鎖</button>
@@ -1641,12 +1641,12 @@
             if (correct) quizState.score++; else quizState.wrong.push(q.answer);
             document.querySelectorAll('[data-quiz-opt]').forEach((btn, bi) => {
                 if (q.options[bi].id === q.answer.id) { btn.style.borderColor = '#059669'; btn.style.background = '#ecfdf5'; }
-                else if (bi === i) { btn.style.borderColor = '#dc2626'; btn.style.background = '#fef2f2'; }
+                else if (bi === i) { btn.style.borderColor = '#a78bfa'; btn.style.background = '#fef2f2'; }
                 btn.disabled = true;
             });
             const last = quizState.idx === quizState.qs.length - 1;
             document.getElementById('quiz-feedback').innerHTML = `
-                <div style="font-weight:900;color:${correct ? '#059669' : '#dc2626'};margin-bottom:.8rem;">${correct ? '✓ 答對了！' : '✗ 答錯了，正確答案是「' + esc(q.answer.id) + '」'}</div>
+                <div style="font-weight:900;color:${correct ? '#059669' : '#a78bfa'};margin-bottom:.8rem;">${correct ? '✓ 答對了！' : '✗ 答錯了，正確答案是「' + esc(q.answer.id) + '」'}</div>
                 <button onclick="${last ? 'finishQuiz()' : 'quizState.idx++;renderQuizQuestion()'}" style="background:#059669;color:#fff;border:none;font-weight:900;padding:.75rem 1.8rem;border-radius:9999px;cursor:pointer;">${last ? '看結果' : '下一題 ▶'}</button>`;
         }
         function finishQuiz() {
@@ -1657,8 +1657,8 @@
                     <div style="font-size:2.6rem;">${score === total ? '🏆' : '🎯'}</div>
                     <div style="font-weight:900;font-size:1.5rem;margin:.6rem 0;">${score} / ${total}</div>
                     <p style="color:#6b7280;margin-bottom:1.1rem;">${msg}</p>
-                    ${wrong.length ? `<div style="margin-bottom:1.1rem;"><div style="font-weight:900;margin-bottom:.5rem;">答錯的詞彙</div>${wrong.map(v => `<span style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:9999px;padding:.3rem .8rem;margin:.2rem;font-weight:700;">${esc(v.id)}</span>`).join('')}</div>
-                    <button onclick="startQuiz(quizState.wrong)" style="background:#dc2626;color:#fff;border:none;font-weight:900;padding:.8rem 1.6rem;border-radius:9999px;cursor:pointer;margin:.2rem;">錯題重練（${wrong.length} 題）</button>` : ''}
+                    ${wrong.length ? `<div style="margin-bottom:1.1rem;"><div style="font-weight:900;margin-bottom:.5rem;">答錯的詞彙</div>${wrong.map(v => `<span style="display:inline-block;background:#fef2f2;color:#8b5cf6;border:1px solid #fecaca;border-radius:9999px;padding:.3rem .8rem;margin:.2rem;font-weight:700;">${esc(v.id)}</span>`).join('')}</div>
+                    <button onclick="startQuiz(quizState.wrong)" style="background:#a78bfa;color:#fff;border:none;font-weight:900;padding:.8rem 1.6rem;border-radius:9999px;cursor:pointer;margin:.2rem;">錯題重練（${wrong.length} 題）</button>` : ''}
                     <button onclick="startQuiz()" style="background:#059669;color:#fff;border:none;font-weight:900;padding:.8rem 1.6rem;border-radius:9999px;cursor:pointer;margin:.2rem;">再測一次</button>
                 </div>`;
         }
@@ -1877,7 +1877,7 @@
                     <div style="opacity:.85;font-size:.9rem;margin:.35rem 0 1.15rem;">換你跟著打一次看看</div>
                     <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
                         <button onclick="playSentenceVideo(${idx}, true)" style="background:#fff;color:#065f46;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);">↻ 再看一次</button>
-                        ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1}, true)" style="background:#dc2626;color:#fff;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(220,38,38,.4);">下一句 ▶</button>` : ''}
+                        ${hasNext ? `<button onclick="playSentenceVideo(${idx + 1}, true)" style="background:#a78bfa;color:#fff;border:none;font-weight:900;font-size:.95rem;padding:.7rem 1.25rem;border-radius:9999px;cursor:pointer;box-shadow:0 4px 14px rgba(167,139,250,.4);">下一句 ▶</button>` : ''}
                     </div>
                 </div>`;
             }, dur * 1000);
@@ -1921,11 +1921,11 @@
             if (valid) {
                 const embed = getVideoEmbedUrl(url);
                 if (embed) {
-                    html += `<div style="display:flex;gap:.6rem;flex-wrap:nowrap;"><button onclick="toggleUnitVideoPlayer()" style="flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,#fb7185,#f43f5e);color:#fff;font-weight:800;padding:.55rem .9rem;border-radius:.9rem;border:none;box-shadow:0 3px 8px rgba(244,63,94,.25);font-size:.88rem;cursor:pointer;"><i class="fa-solid fa-circle-play"></i> <span id="unit-video-toggle-label">觀看課文影片</span></button>`;
-                    html += `<button onclick="playUnitVideoFromStart()" style="display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#fff1f2;color:#e11d48;font-weight:800;padding:.55rem .9rem;border-radius:.9rem;border:1.5px solid #fda4af;font-size:.88rem;cursor:pointer;white-space:nowrap;">⏮ 從頭播放</button></div>`;
+                    html += `<div style="display:flex;gap:.6rem;flex-wrap:nowrap;"><button onclick="toggleUnitVideoPlayer()" style="flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,#c4b5fd,#a78bfa);color:#fff;font-weight:800;padding:.55rem .9rem;border-radius:.9rem;border:none;box-shadow:0 3px 8px rgba(167,139,250,.35);font-size:.88rem;cursor:pointer;"><i class="fa-solid fa-circle-play"></i> <span id="unit-video-toggle-label">觀看課文影片</span></button>`;
+                    html += `<button onclick="playUnitVideoFromStart()" style="display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#f5f3ff;color:#7c3aed;font-weight:800;padding:.55rem .9rem;border-radius:.9rem;border:1.5px solid #c4b5fd;font-size:.88rem;cursor:pointer;white-space:nowrap;">⏮ 從頭播放</button></div>`;
                     html += `<div id="unit-video-player" data-embed="${esc(embed)}" style="display:none;margin-top:.7rem;"></div>`;
                 } else {
-                    html += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.5rem;background:#dc2626;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;text-decoration:none;box-shadow:0 4px 10px rgba(220,38,38,.3);font-size:.95rem;"><i class="fa-solid fa-circle-play"></i> 觀看課文影片</a>`;
+                    html += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.5rem;background:#a78bfa;color:#fff;font-weight:900;padding:.65rem 1.1rem;border-radius:1rem;text-decoration:none;box-shadow:0 4px 10px rgba(167,139,250,.3);font-size:.95rem;"><i class="fa-solid fa-circle-play"></i> 觀看課文影片</a>`;
                 }
             }
             html += `<button data-teacher-only onclick="editUnitVideo()" style="margin-left:.5rem;padding:.55rem .9rem;border-radius:1rem;background:#fff7ed;border:2px dashed #fdba74;color:#9a3412;font-weight:700;font-size:.8rem;">${valid ? '修改影片連結' : '＋ 設定課文影片連結'}</button>`;
@@ -2013,7 +2013,7 @@
                         <div class="flex items-start gap-3">
                             <div class="flex flex-col items-center gap-1.5 shrink-0 mt-1">
                                 <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center">${idx + 1}</span>
-                                ${sentenceVideoTime(lesson, idx) !== null ? `<button type="button" onclick="playSentenceVideo(${idx})" title="從這一句開始播放課文影片" aria-label="從這一句開始播放課文影片" style="width:1.75rem;height:1.75rem;border-radius:9999px;background:#dc2626;color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;box-shadow:0 2px 6px rgba(220,38,38,.35)"><i class="fa-solid fa-play"></i></button>` : ''}
+                                ${sentenceVideoTime(lesson, idx) !== null ? `<button type="button" onclick="playSentenceVideo(${idx})" title="從這一句開始播放課文影片" aria-label="從這一句開始播放課文影片" style="width:1.75rem;height:1.75rem;border-radius:9999px;background:#a78bfa;color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;box-shadow:0 2px 6px rgba(167,139,250,.4)"><i class="fa-solid fa-play"></i></button>` : ''}
                             </div>
                             <div class="flex-1 space-y-1.5 min-w-0">
                                 <div class="tsl-gloss text-xl sm:text-2xl font-bold text-gray-900 leading-relaxed">
