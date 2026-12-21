@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第10冊第2單元｜妹妹過生日</title><style>:root{--ac:#2a7a8a}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#4a3a4a;background:#fdf7fa}
+header{padding:22px 18px 14px;text-align:center}
+h1{margin:4px 0;font-size:26px}.sub{opacity:.75;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:10px 14px 40px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(160,120,160,.12)}
+button,.btn{border:0;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;background:#f3e6f5;color:#5a3a6a;text-decoration:none;display:inline-block}
+button.on{background:var(--ac);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#vwrap{aspect-ratio:4/3;background:#2b2230;border-radius:14px;overflow:hidden;position:relative}
+#vwrap iframe{width:300%;height:300%;border:0;transform:scale(.3333);transform-origin:top left}
+.sent{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px dashed #ecd9ec}
+.sent .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#f3e6f5;display:grid;place-items:center;font-weight:700}
+.gloss{font-size:19px;font-weight:700}.zh{opacity:.8;margin-top:2px}
+body.hidezh .zh{display:none}
+.play{margin-left:auto;flex:0 0 auto}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.vcard{background:#fdf7fa;border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+.vcard img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}
+.vcard .w{font-weight:700;margin-top:4px}
+#light{position:fixed;inset:0;background:rgba(40,25,45,.85);display:none;place-items:center;z-index:9}
+#light img{max-width:92vw;max-height:82vh;background:#fff;border-radius:14px}
+#light .cap{color:#fff;text-align:center;font-size:20px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.opt{background:#fdf7fa;border:2px solid #ecd9ec;border-radius:14px;padding:10px;cursor:pointer;text-align:center;font-size:17px}
+.opt img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}
+.opt.right{border-color:#4caf7d;background:#e6f6ec}.opt.wrong{border-color:#e07a9a;background:#fdeaf1}
+select{font-size:15px;padding:8px;border-radius:10px;border:1px solid #d9c2dd}
+.book{margin:18px 0}.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.unit{display:block;border-radius:16px;padding:14px;text-decoration:none;color:#4a3a4a;box-shadow:0 2px 8px rgba(160,120,160,.15)}
+.unit b{font-size:18px}.unit span{display:block;opacity:.75;font-size:13px;margin-top:3px}
+</style></head><body>
+<header style="background:linear-gradient(135deg,#dff3f7,#c4e9e4 55%,#d8ecf9)"><div class="sub">臺灣手語第10冊《妹妹過生日》・浪漫藍綠</div>
+<h1>第 2 單元</h1><a class="btn" href="index.html">← 回入口網站</a></header>
+<main>
+<section class="card"><h2>課文影片</h2><div id="vwrap"><div style="color:#fff;display:grid;place-items:center;height:100%">點下面按鈕載入影片</div></div>
+<div class="row" style="margin-top:10px"><button class="on" onclick="playFrom(208)">觀看課文影片</button>
+<button onclick="playFrom(0)">從頭播放</button><span id="vmsg" class="sub"></span></div>
+<div id="done" class="row" style="margin-top:8px"></div></section>
+<section class="card"><div class="row"><h2 style="margin:0">課文</h2>
+<button onclick="document.body.classList.toggle('hidezh');this.textContent=document.body.classList.contains('hidezh')?'顯示中文翻譯':'隱藏中文翻譯'">隱藏中文翻譯</button></div>
+<div class="sent"><div class="n">1</div><div><div class="gloss">星期日 妹妹 八歲 生日，</div><div class="zh">星期天是妹妹八歲的生日，</div></div><button class="play" onclick="playSent(0)">▶ 影片</button></div><div class="sent"><div class="n">2</div><div><div class="gloss">她 蛋糕 自己 選 要。</div><div class="zh">她要自己選蛋糕。</div></div><button class="play" onclick="playSent(1)">▶ 影片</button></div><div class="sent"><div class="n">3</div><div><div class="gloss">麵包店 蛋糕 各式各樣 有，</div><div class="zh">麵包店裡有各式各樣的蛋糕，</div></div><button class="play" onclick="playSent(2)">▶ 影片</button></div><div class="sent"><div class="n">4</div><div><div class="gloss">奶油 草莓 巧克力 全部 有，</div><div class="zh">奶油、草莓和巧克力全部都有，</div></div><button class="play" onclick="playSent(3)">▶ 影片</button></div><div class="sent"><div class="n">5</div><div><div class="gloss">她 草莓 蛋糕 決定 買。</div><div class="zh">她決定要買草莓蛋糕。</div></div><button class="play" onclick="playSent(4)">▶ 影片</button></div><div class="sent"><div class="n">6</div><div><div class="gloss">蛋糕 吋 八 媽媽 想 買，</div><div class="zh">媽媽想買八吋的蛋糕，</div></div><button class="play" onclick="playSent(5)">▶ 影片</button></div><div class="sent"><div class="n">7</div><div><div class="gloss">妹妹 想到 朋友 家 來 會，</div><div class="zh">妹妹想到朋友會來家裡，</div></div><button class="play" onclick="playSent(6)">▶ 影片</button></div><div class="sent"><div class="n">8</div><div><div class="gloss">蛋糕 吋 八 小，</div><div class="zh">八吋的蛋糕太小了，</div></div><button class="play" onclick="playSent(7)">▶ 影片</button></div><div class="sent"><div class="n">9</div><div><div class="gloss">吋 十二 大，</div><div class="zh">十二吋的蛋糕太大了，</div></div><button class="play" onclick="playSent(8)">▶ 影片</button></div><div class="sent"><div class="n">10</div><div><div class="gloss">吋 十 適合 棒。</div><div class="zh">十吋的蛋糕剛剛好。</div></div><button class="play" onclick="playSent(9)">▶ 影片</button></div><div class="sent"><div class="n">11</div><div><div class="gloss">付錢， 妹妹 老闆 問(妹妹)：</div><div class="zh">付錢時，老闆問妹妹：</div></div><button class="play" onclick="playSent(10)">▶ 影片</button></div><div class="sent"><div class="n">12</div><div><div class="gloss">「你 現在 幾歲？」</div><div class="zh">「你今年幾歲？」</div></div><button class="play" onclick="playSent(11)">▶ 影片</button></div><div class="sent"><div class="n">13</div><div><div class="gloss">妹妹 回答：</div><div class="zh">妹妹回答：</div></div><button class="play" onclick="playSent(12)">▶ 影片</button></div><div class="sent"><div class="n">14</div><div><div class="gloss">「我 現在 八歲， 蠟燭 八 要。」</div><div class="zh">「我今年八歲，我需要八根蠟燭。」</div></div><button class="play" onclick="playSent(13)">▶ 影片</button></div></section>
+<section class="card"><h2>手語詞彙（39）</h2><div class="vgrid"><div class="vcard" onclick="showImg('妹妹')"><img data-w="妹妹" alt="妹妹"><div class="w">妹妹</div></div><div class="vcard" onclick="showImg('八歲')"><img data-w="八歲" alt="八歲"><div class="w">八歲</div></div><div class="vcard" onclick="showImg('生日')"><img data-w="生日" alt="生日"><div class="w">生日</div></div><div class="vcard" onclick="showImg('蛋糕')"><img data-w="蛋糕" alt="蛋糕"><div class="w">蛋糕</div></div><div class="vcard" onclick="showImg('自己')"><img data-w="自己" alt="自己"><div class="w">自己</div></div><div class="vcard" onclick="showImg('選')"><img data-w="選" alt="選"><div class="w">選</div></div><div class="vcard" onclick="showImg('要')"><img data-w="要" alt="要"><div class="w">要</div></div><div class="vcard" onclick="showImg('麵包店')"><img data-w="麵包店" alt="麵包店"><div class="w">麵包店</div></div><div class="vcard" onclick="showImg('各式各樣')"><img data-w="各式各樣" alt="各式各樣"><div class="w">各式各樣</div></div><div class="vcard" onclick="showImg('有')"><img data-w="有" alt="有"><div class="w">有</div></div><div class="vcard" onclick="showImg('奶油')"><img data-w="奶油" alt="奶油"><div class="w">奶油</div></div><div class="vcard" onclick="showImg('草莓')"><img data-w="草莓" alt="草莓"><div class="w">草莓</div></div><div class="vcard" onclick="showImg('巧克力')"><img data-w="巧克力" alt="巧克力"><div class="w">巧克力</div></div><div class="vcard" onclick="showImg('全部')"><img data-w="全部" alt="全部"><div class="w">全部</div></div><div class="vcard" onclick="showImg('決定')"><img data-w="決定" alt="決定"><div class="w">決定</div></div><div class="vcard" onclick="showImg('買')"><img data-w="買" alt="買"><div class="w">買</div></div><div class="vcard" onclick="showImg('吋')"><img data-w="吋" alt="吋"><div class="w">吋</div></div><div class="vcard" onclick="showImg('八')"><img data-w="八" alt="八"><div class="w">八</div></div><div class="vcard" onclick="showImg('媽媽')"><img data-w="媽媽" alt="媽媽"><div class="w">媽媽</div></div><div class="vcard" onclick="showImg('想')"><img data-w="想" alt="想"><div class="w">想</div></div><div class="vcard" onclick="showImg('想到')"><img data-w="想到" alt="想到"><div class="w">想到</div></div><div class="vcard" onclick="showImg('朋友')"><img data-w="朋友" alt="朋友"><div class="w">朋友</div></div><div class="vcard" onclick="showImg('家')"><img data-w="家" alt="家"><div class="w">家</div></div><div class="vcard" onclick="showImg('來')"><img data-w="來" alt="來"><div class="w">來</div></div><div class="vcard" onclick="showImg('會')"><img data-w="會" alt="會"><div class="w">會</div></div><div class="vcard" onclick="showImg('小')"><img data-w="小" alt="小"><div class="w">小</div></div><div class="vcard" onclick="showImg('十二')"><img data-w="十二" alt="十二"><div class="w">十二</div></div><div class="vcard" onclick="showImg('大')"><img data-w="大" alt="大"><div class="w">大</div></div><div class="vcard" onclick="showImg('十')"><img data-w="十" alt="十"><div class="w">十</div></div><div class="vcard" onclick="showImg('適合')"><img data-w="適合" alt="適合"><div class="w">適合</div></div><div class="vcard" onclick="showImg('棒')"><img data-w="棒" alt="棒"><div class="w">棒</div></div><div class="vcard" onclick="showImg('付錢')"><img data-w="付錢" alt="付錢"><div class="w">付錢</div></div><div class="vcard" onclick="showImg('老闆')"><img data-w="老闆" alt="老闆"><div class="w">老闆</div></div><div class="vcard" onclick="showImg('你')"><img data-w="你" alt="你"><div class="w">你</div></div><div class="vcard" onclick="showImg('現在')"><img data-w="現在" alt="現在"><div class="w">現在</div></div><div class="vcard" onclick="showImg('幾歲')"><img data-w="幾歲" alt="幾歲"><div class="w">幾歲</div></div><div class="vcard" onclick="showImg('回答')"><img data-w="回答" alt="回答"><div class="w">回答</div></div><div class="vcard" onclick="showImg('我')"><img data-w="我" alt="我"><div class="w">我</div></div><div class="vcard" onclick="showImg('蠟燭')"><img data-w="蠟燭" alt="蠟燭"><div class="w">蠟燭</div></div></div></section>
+<section class="card"><h2>測驗</h2><div class="row">
+<button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'img2zh')">看圖片選中文</button>
+<button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'zh2img')">看中文選圖片</button></div>
+<div id="quiz"><p class="sub">選一種題型開始（10 題）</p></div></section>
+<p style="text-align:center"><a class="btn" href="index.html">← 回入口網站</a></p>
+</main>
+<div id="light" onclick="this.style.display='none'"><div><img id="lightimg"><div class="cap" id="lightcap"></div></div></div>
+<script>
+const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";let _idx=null;
+const ALIAS={"生病": "生病病", "病": "生病病", "醫生": "醫生醫師", "醫師": "醫生醫師", "看醫生": "看醫生就醫", "就醫": "看醫生就醫", "好像": "好像像", "像": "好像像", "告訴(我)": "告訴我", "(狗)走路": "狗走路", "照顧(我)": "照顧我", "帶(物品)": "帶", "要(確定的表情)": "要", "陪(我)去": "陪去", "快樂": "快樂開心", "開心": "快樂開心", "飛盤": "玩飛盤", "跑來跑去": "跑到處跑", "決定": "確定", "國外": "外國", "戴眼鏡": "眼鏡"};
+async function loadIdx(){if(_idx)return _idx;const r=await fetch(FB+"/imagesIndex.json");const d=await r.json();_idx={};
+ for(const v of Object.values(d||{}))for(const n of (v.names||[]))if(!_idx[n])_idx[n]=v.id;return _idx;}
+async function imgUrl(word){const idx=await loadIdx();const id=idx[word]||idx[ALIAS[word]||""];if(!id)return null;
+ const r=await fetch(FB+"/images/"+id+".json");const d=await r.json();
+ return typeof d==="string"?d:(d&&(d.data||d.dataUrl||d.url||d.src))||null;}
+const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ const u=await imgUrl(e.target.dataset.w);if(u)e.target.src=u;else e.target.alt="尚無圖片";});},{rootMargin:"200px"});
+function lazyImgs(root){(root||document).querySelectorAll("img[data-w]").forEach(im=>io.observe(im));}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* quiz: words[], type 'img2zh'|'zh2img', mount element */
+function startQuiz(mount,words,type){
+ const pool=shuffle(words).slice(0,Math.min(10,words.length));let qi=0,score=0;
+ function render(){
+  if(qi>=pool.length){mount.innerHTML="<p style='font-size:19px'>完成！得分 "+score+" / "+pool.length+"</p>"+
+   "<button onclick='location.reload()'>再測一次</button>";return;}
+  const ans=pool[qi];const opts=shuffle([ans,...shuffle(words.filter(w=>w!==ans)).slice(0,3)]);
+  let h="<p>第 "+(qi+1)+" / "+pool.length+" 題・得分 "+score+"</p>";
+  if(type==="img2zh")h+="<div style='text-align:center'><img data-w='"+ans+"' style='width:220px;max-width:80vw;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px'></div><p>這張圖片是哪個詞彙？</p>";
+  else h+="<p style='font-size:26px;font-weight:700;text-align:center'>"+ans+"</p><p>選出正確的圖片：</p>";
+  h+="<div class='opts'>"+opts.map(o=>"<div class='opt' data-o='"+o+"'>"+(type==="img2zh"?o:"<img data-w='"+o+"'>")+"</div>").join("")+"</div><p class='fb'></p>";
+  mount.innerHTML=h;lazyImgs(mount);
+  mount.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
+   const ok=el.dataset.o===ans;el.classList.add(ok?"right":"wrong");
+   if(ok)score++;else mount.querySelector("[data-o='"+ans+"']").classList.add("right");
+   mount.querySelector(".fb").textContent=ok?"答對了！":"正確答案："+ans;
+   mount.querySelectorAll(".opt").forEach(x=>x.onclick=null);
+   const b=document.createElement("button");b.textContent=qi+1<pool.length?"下一題":"看成績";
+   b.onclick=()=>{qi++;render();};mount.appendChild(b);});
+ }
+ render();}
+
+const VIDEO="1kDwIV7v4X8hm59EC2CjmOj5kv8TN0hsB",TIMES=[218.7, 224.6, 230.8, 235.6, 243.7, 249.9, 257.5, 263.9, 268.2, 271.8, 276.2, 280.2, 284.1, 286.1],VOCAB=["妹妹", "八歲", "生日", "蛋糕", "自己", "選", "要", "麵包店", "各式各樣", "有", "奶油", "草莓", "巧克力", "全部", "決定", "買", "吋", "八", "媽媽", "想", "想到", "朋友", "家", "來", "會", "小", "十二", "大", "十", "適合", "棒", "付錢", "老闆", "你", "現在", "幾歲", "回答", "我", "蠟燭"];
+let timer=null,cur=-1;
+function embed(t){document.getElementById("vwrap").innerHTML=
+ '<iframe allow="autoplay; fullscreen" allowfullscreen src="https://drive.google.com/file/d/'+VIDEO+'/preview#t='+Math.floor(t)+'"></iframe>';
+ document.getElementById("vmsg").textContent="載入後請按播放鍵";}
+function playFrom(t){clearTimeout(timer);document.getElementById("done").innerHTML="";embed(t);}
+function playSent(i){cur=i;embed(TIMES[i]);document.getElementById("vwrap").scrollIntoView({behavior:"smooth"});
+ const end=(TIMES[i+1]!==undefined?TIMES[i+1]:TIMES[i]+6)+1.5;
+ clearTimeout(timer);document.getElementById("done").innerHTML="";
+ timer=setTimeout(()=>{document.getElementById("vwrap").innerHTML='<div style="color:#fff;display:grid;place-items:center;height:100%">第 '+(i+1)+' 句播完了</div>';
+  document.getElementById("done").innerHTML='<button onclick="playSent('+i+')">↻ 重播這一句</button>'+
+  (i+1<TIMES.length?'<button class="on" onclick="playSent('+(i+1)+')">下一句 ▶</button>':"");},
+  Math.max(1500,(end-TIMES[i])*1000));}
+async function showImg(w){const u=await imgUrl(w);if(!u)return;
+ document.getElementById("lightimg").src=u;document.getElementById("lightcap").textContent=w;
+ document.getElementById("light").style.display="grid";}
+lazyImgs();
+</script></body></html>

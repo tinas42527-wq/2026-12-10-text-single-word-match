@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第9冊第5單元｜狗狗生病了</title><style>:root{--ac:#7a4fc2}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#4a3a4a;background:#fdf7fa}
+header{padding:22px 18px 14px;text-align:center}
+h1{margin:4px 0;font-size:26px}.sub{opacity:.75;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:10px 14px 40px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(160,120,160,.12)}
+button,.btn{border:0;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;background:#f3e6f5;color:#5a3a6a;text-decoration:none;display:inline-block}
+button.on{background:var(--ac);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#vwrap{aspect-ratio:4/3;background:#2b2230;border-radius:14px;overflow:hidden;position:relative}
+#vwrap iframe{width:300%;height:300%;border:0;transform:scale(.3333);transform-origin:top left}
+.sent{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px dashed #ecd9ec}
+.sent .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#f3e6f5;display:grid;place-items:center;font-weight:700}
+.gloss{font-size:19px;font-weight:700}.zh{opacity:.8;margin-top:2px}
+body.hidezh .zh{display:none}
+.play{margin-left:auto;flex:0 0 auto}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.vcard{background:#fdf7fa;border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+.vcard img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}
+.vcard .w{font-weight:700;margin-top:4px}
+#light{position:fixed;inset:0;background:rgba(40,25,45,.85);display:none;place-items:center;z-index:9}
+#light img{max-width:92vw;max-height:82vh;background:#fff;border-radius:14px}
+#light .cap{color:#fff;text-align:center;font-size:20px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.opt{background:#fdf7fa;border:2px solid #ecd9ec;border-radius:14px;padding:10px;cursor:pointer;text-align:center;font-size:17px}
+.opt img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}
+.opt.right{border-color:#4caf7d;background:#e6f6ec}.opt.wrong{border-color:#e07a9a;background:#fdeaf1}
+select{font-size:15px;padding:8px;border-radius:10px;border:1px solid #d9c2dd}
+.book{margin:18px 0}.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.unit{display:block;border-radius:16px;padding:14px;text-decoration:none;color:#4a3a4a;box-shadow:0 2px 8px rgba(160,120,160,.15)}
+.unit b{font-size:18px}.unit span{display:block;opacity:.75;font-size:13px;margin-top:3px}
+</style></head><body>
+<header style="background:linear-gradient(135deg,#efe6fb,#e2d4f7 55%,#ffd9e8)"><div class="sub">臺灣手語第9冊《狗狗生病了》・浪漫粉紫</div>
+<h1>第 5 單元</h1><a class="btn" href="index.html">← 回入口網站</a></header>
+<main>
+<section class="card"><h2>課文影片</h2><div id="vwrap"><div style="color:#fff;display:grid;place-items:center;height:100%">點下面按鈕載入影片</div></div>
+<div class="row" style="margin-top:10px"><button class="on" onclick="playFrom(224)">觀看課文影片</button>
+<button onclick="playFrom(0)">從頭播放</button><span id="vmsg" class="sub"></span></div>
+<div id="done" class="row" style="margin-top:8px"></div></section>
+<section class="card"><div class="row"><h2 style="margin:0">課文</h2>
+<button onclick="document.body.classList.toggle('hidezh');this.textContent=document.body.classList.contains('hidezh')?'顯示中文翻譯':'隱藏中文翻譯'">隱藏中文翻譯</button></div>
+<div class="sent"><div class="n">1</div><div><div class="gloss">狗 病 痊癒，</div><div class="zh">小狗的病痊癒了，</div></div><button class="play" onclick="playSent(0)">▶ 影片</button></div><div class="sent"><div class="n">2</div><div><div class="gloss">現在 吃 喝 能，</div><div class="zh">現在能吃能喝，</div></div><button class="play" onclick="playSent(1)">▶ 影片</button></div><div class="sent"><div class="n">3</div><div><div class="gloss">(狗)跑來跑去 可以， 以前 一樣。</div><div class="zh">可以跑來跑去，跟以前一樣。</div></div><button class="play" onclick="playSent(2)">▶ 影片</button></div><div class="sent"><div class="n">4</div><div><div class="gloss">狗 生病 期間，</div><div class="zh">小狗生病的時候，</div></div><button class="play" onclick="playSent(3)">▶ 影片</button></div><div class="sent"><div class="n">5</div><div><div class="gloss">公園 陪(我)去 散步 玩飛盤 沒有辦法，</div><div class="zh">沒有辦法陪我去公園散步和玩飛盤，</div></div><button class="play" onclick="playSent(4)">▶ 影片</button></div><div class="sent"><div class="n">6</div><div><div class="gloss">我 感覺 無聊。</div><div class="zh">我感覺好無聊。</div></div><button class="play" onclick="playSent(5)">▶ 影片</button></div><div class="sent"><div class="n">7</div><div><div class="gloss">狗 恢復 健康，</div><div class="zh">小狗已經恢復健康，</div></div><button class="play" onclick="playSent(6)">▶ 影片</button></div><div class="sent"><div class="n">8</div><div><div class="gloss">現在 公園 牠 陪(我)去 玩 可以。</div><div class="zh">現在牠可以陪我去公園玩了。</div></div><button class="play" onclick="playSent(7)">▶ 影片</button></div><div class="sent"><div class="n">9</div><div><div class="gloss">我們兩個 追來追去，</div><div class="zh">我們兩個追來追去，</div></div><button class="play" onclick="playSent(8)">▶ 影片</button></div><div class="sent"><div class="n">10</div><div><div class="gloss">我 照顧(牠)， (牠)照顧(我) 偶爾，</div><div class="zh">我照顧牠，有時牠照顧我，</div></div><button class="play" onclick="playSent(9)">▶ 影片</button></div><div class="sent"><div class="n">11</div><div><div class="gloss">這 生活 快樂 棒！</div><div class="zh">這樣的生活好快樂！</div></div><button class="play" onclick="playSent(10)">▶ 影片</button></div></section>
+<section class="card"><h2>手語詞彙（31）</h2><div class="vgrid"><div class="vcard" onclick="showImg('狗')"><img data-w="狗" alt="狗"><div class="w">狗</div></div><div class="vcard" onclick="showImg('病')"><img data-w="病" alt="病"><div class="w">病</div></div><div class="vcard" onclick="showImg('痊癒')"><img data-w="痊癒" alt="痊癒"><div class="w">痊癒</div></div><div class="vcard" onclick="showImg('現在')"><img data-w="現在" alt="現在"><div class="w">現在</div></div><div class="vcard" onclick="showImg('吃')"><img data-w="吃" alt="吃"><div class="w">吃</div></div><div class="vcard" onclick="showImg('喝')"><img data-w="喝" alt="喝"><div class="w">喝</div></div><div class="vcard" onclick="showImg('能')"><img data-w="能" alt="能"><div class="w">能</div></div><div class="vcard" onclick="showImg('可以')"><img data-w="可以" alt="可以"><div class="w">可以</div></div><div class="vcard" onclick="showImg('以前')"><img data-w="以前" alt="以前"><div class="w">以前</div></div><div class="vcard" onclick="showImg('一樣')"><img data-w="一樣" alt="一樣"><div class="w">一樣</div></div><div class="vcard" onclick="showImg('生病')"><img data-w="生病" alt="生病"><div class="w">生病</div></div><div class="vcard" onclick="showImg('期間')"><img data-w="期間" alt="期間"><div class="w">期間</div></div><div class="vcard" onclick="showImg('公園')"><img data-w="公園" alt="公園"><div class="w">公園</div></div><div class="vcard" onclick="showImg('陪(我)去')"><img data-w="陪(我)去" alt="陪(我)去"><div class="w">陪(我)去</div></div><div class="vcard" onclick="showImg('散步')"><img data-w="散步" alt="散步"><div class="w">散步</div></div><div class="vcard" onclick="showImg('玩飛盤')"><img data-w="玩飛盤" alt="玩飛盤"><div class="w">玩飛盤</div></div><div class="vcard" onclick="showImg('沒有辦法')"><img data-w="沒有辦法" alt="沒有辦法"><div class="w">沒有辦法</div></div><div class="vcard" onclick="showImg('我')"><img data-w="我" alt="我"><div class="w">我</div></div><div class="vcard" onclick="showImg('感覺')"><img data-w="感覺" alt="感覺"><div class="w">感覺</div></div><div class="vcard" onclick="showImg('無聊')"><img data-w="無聊" alt="無聊"><div class="w">無聊</div></div><div class="vcard" onclick="showImg('恢復')"><img data-w="恢復" alt="恢復"><div class="w">恢復</div></div><div class="vcard" onclick="showImg('健康')"><img data-w="健康" alt="健康"><div class="w">健康</div></div><div class="vcard" onclick="showImg('牠')"><img data-w="牠" alt="牠"><div class="w">牠</div></div><div class="vcard" onclick="showImg('玩')"><img data-w="玩" alt="玩"><div class="w">玩</div></div><div class="vcard" onclick="showImg('我們兩個')"><img data-w="我們兩個" alt="我們兩個"><div class="w">我們兩個</div></div><div class="vcard" onclick="showImg('追來追去')"><img data-w="追來追去" alt="追來追去"><div class="w">追來追去</div></div><div class="vcard" onclick="showImg('偶爾')"><img data-w="偶爾" alt="偶爾"><div class="w">偶爾</div></div><div class="vcard" onclick="showImg('這')"><img data-w="這" alt="這"><div class="w">這</div></div><div class="vcard" onclick="showImg('生活')"><img data-w="生活" alt="生活"><div class="w">生活</div></div><div class="vcard" onclick="showImg('快樂')"><img data-w="快樂" alt="快樂"><div class="w">快樂</div></div><div class="vcard" onclick="showImg('棒')"><img data-w="棒" alt="棒"><div class="w">棒</div></div></div></section>
+<section class="card"><h2>測驗</h2><div class="row">
+<button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'img2zh')">看圖片選中文</button>
+<button onclick="startQuiz(document.getElementById('quiz'),VOCAB,'zh2img')">看中文選圖片</button></div>
+<div id="quiz"><p class="sub">選一種題型開始（10 題）</p></div></section>
+<p style="text-align:center"><a class="btn" href="index.html">← 回入口網站</a></p>
+</main>
+<div id="light" onclick="this.style.display='none'"><div><img id="lightimg"><div class="cap" id="lightcap"></div></div></div>
+<script>
+const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";let _idx=null;
+const ALIAS={"生病": "生病病", "病": "生病病", "醫生": "醫生醫師", "醫師": "醫生醫師", "看醫生": "看醫生就醫", "就醫": "看醫生就醫", "好像": "好像像", "像": "好像像", "告訴(我)": "告訴我", "(狗)走路": "狗走路", "照顧(我)": "照顧我", "帶(物品)": "帶", "要(確定的表情)": "要", "陪(我)去": "陪去", "快樂": "快樂開心", "開心": "快樂開心", "飛盤": "玩飛盤", "跑來跑去": "跑到處跑", "決定": "確定", "國外": "外國", "戴眼鏡": "眼鏡"};
+async function loadIdx(){if(_idx)return _idx;const r=await fetch(FB+"/imagesIndex.json");const d=await r.json();_idx={};
+ for(const v of Object.values(d||{}))for(const n of (v.names||[]))if(!_idx[n])_idx[n]=v.id;return _idx;}
+async function imgUrl(word){const idx=await loadIdx();const id=idx[word]||idx[ALIAS[word]||""];if(!id)return null;
+ const r=await fetch(FB+"/images/"+id+".json");const d=await r.json();
+ return typeof d==="string"?d:(d&&(d.data||d.dataUrl||d.url||d.src))||null;}
+const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ const u=await imgUrl(e.target.dataset.w);if(u)e.target.src=u;else e.target.alt="尚無圖片";});},{rootMargin:"200px"});
+function lazyImgs(root){(root||document).querySelectorAll("img[data-w]").forEach(im=>io.observe(im));}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* quiz: words[], type 'img2zh'|'zh2img', mount element */
+function startQuiz(mount,words,type){
+ const pool=shuffle(words).slice(0,Math.min(10,words.length));let qi=0,score=0;
+ function render(){
+  if(qi>=pool.length){mount.innerHTML="<p style='font-size:19px'>完成！得分 "+score+" / "+pool.length+"</p>"+
+   "<button onclick='location.reload()'>再測一次</button>";return;}
+  const ans=pool[qi];const opts=shuffle([ans,...shuffle(words.filter(w=>w!==ans)).slice(0,3)]);
+  let h="<p>第 "+(qi+1)+" / "+pool.length+" 題・得分 "+score+"</p>";
+  if(type==="img2zh")h+="<div style='text-align:center'><img data-w='"+ans+"' style='width:220px;max-width:80vw;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px'></div><p>這張圖片是哪個詞彙？</p>";
+  else h+="<p style='font-size:26px;font-weight:700;text-align:center'>"+ans+"</p><p>選出正確的圖片：</p>";
+  h+="<div class='opts'>"+opts.map(o=>"<div class='opt' data-o='"+o+"'>"+(type==="img2zh"?o:"<img data-w='"+o+"'>")+"</div>").join("")+"</div><p class='fb'></p>";
+  mount.innerHTML=h;lazyImgs(mount);
+  mount.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
+   const ok=el.dataset.o===ans;el.classList.add(ok?"right":"wrong");
+   if(ok)score++;else mount.querySelector("[data-o='"+ans+"']").classList.add("right");
+   mount.querySelector(".fb").textContent=ok?"答對了！":"正確答案："+ans;
+   mount.querySelectorAll(".opt").forEach(x=>x.onclick=null);
+   const b=document.createElement("button");b.textContent=qi+1<pool.length?"下一題":"看成績";
+   b.onclick=()=>{qi++;render();};mount.appendChild(b);});
+ }
+ render();}
+
+const VIDEO="1F-4kJB8euZ9jeTZFtChQjZQSmLKEgIaM",TIMES=[234.7, 237.8, 247.6, 251.5, 263.0, 266.2, 276.4, 281.9, 292.0, 295.0, 304.9],VOCAB=["狗", "病", "痊癒", "現在", "吃", "喝", "能", "可以", "以前", "一樣", "生病", "期間", "公園", "陪(我)去", "散步", "玩飛盤", "沒有辦法", "我", "感覺", "無聊", "恢復", "健康", "牠", "玩", "我們兩個", "追來追去", "偶爾", "這", "生活", "快樂", "棒"];
+let timer=null,cur=-1;
+function embed(t){document.getElementById("vwrap").innerHTML=
+ '<iframe allow="autoplay; fullscreen" allowfullscreen src="https://drive.google.com/file/d/'+VIDEO+'/preview#t='+Math.floor(t)+'"></iframe>';
+ document.getElementById("vmsg").textContent="載入後請按播放鍵";}
+function playFrom(t){clearTimeout(timer);document.getElementById("done").innerHTML="";embed(t);}
+function playSent(i){cur=i;embed(TIMES[i]);document.getElementById("vwrap").scrollIntoView({behavior:"smooth"});
+ const end=(TIMES[i+1]!==undefined?TIMES[i+1]:TIMES[i]+6)+1.5;
+ clearTimeout(timer);document.getElementById("done").innerHTML="";
+ timer=setTimeout(()=>{document.getElementById("vwrap").innerHTML='<div style="color:#fff;display:grid;place-items:center;height:100%">第 '+(i+1)+' 句播完了</div>';
+  document.getElementById("done").innerHTML='<button onclick="playSent('+i+')">↻ 重播這一句</button>'+
+  (i+1<TIMES.length?'<button class="on" onclick="playSent('+(i+1)+')">下一句 ▶</button>':"");},
+  Math.max(1500,(end-TIMES[i])*1000));}
+async function showImg(w){const u=await imgUrl(w);if(!u)return;
+ document.getElementById("lightimg").src=u;document.getElementById("lightcap").textContent=w;
+ document.getElementById("light").style.display="grid";}
+lazyImgs();
+</script></body></html>
