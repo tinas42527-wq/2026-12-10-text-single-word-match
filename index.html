@@ -338,7 +338,6 @@
         body.readonly-mode [onclick*="toggleImgModal(true)"],
         body.readonly-mode [onclick*="openNewBookModal"],
         body.readonly-mode [onclick*="deleteBookFromShelf"],
-        body.readonly-mode [onclick*="openAppendUnitModal"],
         body.readonly-mode [onclick*="openSentenceEditor"],
         body.readonly-mode [onclick*="renameCurrentUnit"],
         body.readonly-mode [onclick*="deleteCurrentUnit"],
@@ -456,7 +455,7 @@
         #main-nav button { flex:0 0 auto; white-space:nowrap; }
         .reader-controls { display:flex; flex-direction:column; gap:.5rem; min-width:min(560px,100%); }
         .reader-control-row { display:flex; align-items:center; gap:.45rem; flex-wrap:nowrap; }
-        .reader-control-row:last-child { flex-wrap:wrap; }
+        .reader-control-row:last-child { flex-wrap:nowrap; }
         .book-switcher-wrap { display:flex; align-items:center; gap:.4rem; flex:1 1 auto; min-width:0; background:#f3eef9; border:1px solid #d8c7e8; border-radius:9999px; padding:.28rem .35rem .28rem .7rem; }
         #bookshelf-switcher { flex:1 1 auto; min-width:0; max-width:none !important; background:transparent !important; border:0 !important; font-size:.86rem; font-weight:800; color:#5e548e; outline:none; cursor:pointer; text-overflow:ellipsis; }
         #reader-unit-tabs { flex:1 1 auto; min-width:0; }
@@ -549,9 +548,6 @@
                             <button onclick="toggleChineseTranslation()" id="toggle-zh-btn" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-sm flex items-center gap-2 transition">
                                 <i class="fa-solid fa-eye" id="toggle-zh-icon"></i>
                                 <span id="toggle-zh-text">隱藏中文翻譯</span>
-                            </button>
-                            <button onclick="openAppendUnitModal()" class="teacher-mini-btn" title="在目前冊別中追加新單元（保留原本所有單元）">
-                                <i class="fa-solid fa-folder-plus"></i> 新增單元
                             </button>
                         </div>
                     </div>
@@ -1425,18 +1421,6 @@
             document.getElementById('lesson-paste-textarea').value = "";
             document.getElementById('lesson-import-report').classList.add('hidden');
             setTimeout(() => document.getElementById('import-book-title').focus(), 80);
-        }
-
-        function openAppendUnitModal() {
-            toggleLessonModal(true);
-            const radio = document.querySelector('input[name="import-mode"][value="append"]');
-            if (radio) radio.checked = true;
-            document.getElementById('import-book-badge').value = BOOK_META.badge;
-            document.getElementById('import-book-title').value = BOOK_META.title;
-            const nextUnitNum = LESSONS_DATA.reduce((m, u) => Math.max(m, u.unit), 0) + 1;
-            document.getElementById('lesson-paste-textarea').value = `# 第${nextUnitNum}單元：新單元名稱\n`;
-            document.getElementById('lesson-import-report').classList.add('hidden');
-            setTimeout(() => document.getElementById('lesson-paste-textarea').focus(), 80);
         }
 
         async function renameCurrentUnit() {
