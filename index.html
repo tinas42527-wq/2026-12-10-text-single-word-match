@@ -703,6 +703,26 @@ header,#hud{background:linear-gradient(90deg,#e0f8ec,#d9f2dc 55%,#afeebf)!import
 .hbtn,.tbtn,.pbtn,.cat-pill,.tpill{background:linear-gradient(135deg,#e0f8ec,#d9f2dc)!important;color:#333876!important}
 .gbtn,.abtn-primary,.lockbtn,button[class*='bg-blue-600'],button[class*='bg-emerald-600'],button[class*='bg-teal-600'],button[class*='bg-purple-600'],button[class*='bg-indigo-600']{background:linear-gradient(135deg,#afeebf,#94dcc4)!important;color:#333876!important;border-color:#94dcc4!important}
 </style>
+<style id="img-fill-uniform-20261226">/* 圖片統一 2026-12-26：框填滿、主體不裁切（contain+同色底）、同類同比例；僅 CSS */
+img{object-fit:contain;object-position:center}
+img[data-lazy-img]{background:#fff}
+.vcard img[data-lazy-img]{display:block;width:100%;height:7rem;max-height:7rem}
+img[class*="max-h-56"]{display:block;width:100%;aspect-ratio:4/3;height:auto;max-height:14rem}
+.quiz-prompt-img{width:min(420px,100%);aspect-ratio:4/3;max-height:min(30dvh,300px);background:#fff}
+.quiz-prompt-img img{width:100%;height:100%;max-width:none;max-height:none}
+.quiz-opt-img{padding:.25rem}
+.quiz-opt-img>span{aspect-ratio:4/3;max-height:min(22dvh,215px);background:#fff}
+.quiz-opt-img img{width:100%;height:100%;max-width:none;max-height:none}
+@media(min-width:900px){.quiz-prompt-img{max-height:min(27dvh,290px)}.quiz-opt-img>span{max-height:min(27dvh,255px)}}
+@media(max-width:767px){.quiz-prompt-img{max-height:min(28dvh,270px)}.quiz-opt-img>span{max-height:min(21dvh,195px)}}
+.pair-img-card img{display:block;width:100%;height:86px}
+.pair-vocab-thumb{overflow:hidden;padding:0;background:#fff}
+.pair-vocab-thumb img{display:block;width:100%;height:100%;max-width:none;max-height:none}
+#img-vocab-list img{display:block;width:100%;height:100%;max-width:none;max-height:none}
+#img-all-bank-list img{display:block;width:100%;aspect-ratio:4/3;height:auto;max-height:none}
+#img-pending-list img{display:block;flex:none}
+
+</style>
 </head>
 <body class="readonly-mode min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-900"><a href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #bcd8c8;border-radius:999px;background:rgba(255,255,255,.92);color:#2e7d5b;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(70,110,160,.08);position:relative;z-index:50">←回總入口</a>
 
